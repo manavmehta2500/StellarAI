@@ -63,6 +63,13 @@ class UiTests(unittest.TestCase):
         self.assertIn('<div>Stellar · Local</div>', self.html)
         self.assertNotRegex(self.html, r'\bStella\b')
 
+    def test_server_product_names(self):
+        web = (ROOT / 'web_ui.py').read_text(encoding='utf-8')
+        mcp = (ROOT / 'mcp_server.py').read_text(encoding='utf-8')
+        self.assertIn("PRODUCT='Stellar'", web)
+        self.assertIn("PRODUCT = 'Stellar'", mcp)
+        self.assertIn('FastMCP(PRODUCT)', mcp)
+
     def test_product_scope_is_not_roblox_only(self):
         self.assertIn('coding, design, and understanding', self.html)
         self.assertIn('Everything runs on this machine', self.html)
