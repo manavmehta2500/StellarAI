@@ -1,0 +1,7 @@
+{
+  "bridge_token": "CHANGE-ME-TO-A-LONG-RANDOM-SECRET",
+  "bridge_host": "127.0.0.1",
+  "bridge_port": 8765,
+  "uses_pretrained_model": false,
+  "cloud_api": false
+}

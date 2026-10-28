@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+vision_data/
+VISION_SMOKE_TEST.json
+.DS_Store
+Thumbs.db
