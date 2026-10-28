@@ -1,0 +1,5 @@
+torch>=2.5
+numpy>=1.26
+pillow>=10.0
+mcp>=1.9,<2
+pyinstaller>=6.0

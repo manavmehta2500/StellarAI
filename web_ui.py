@@ -1,0 +1,140 @@
+"""Loopback-only browser UI for Stellar, the local assistant.
+
+Everything the user sends stays on this machine: prompts, attachments, chat history and
+project context are handled in-process by the bundled models. Only an explicitly typed
+search query can leave the machine, and only when the user turns web search on.
+"""
+from __future__ import annotations
+import base64, json, os, shutil, subprocess, sys, tempfile, threading, webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+from assistant import LocalAssistant
+from knowledge import find_notes, search_live_creator_docs, search_web
+from bridge import start_bridge
+from vision_inference import caption_image_data, vision_status
+
+ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
+UI=ROOT/'ui'/'index.html'
+PRODUCT='Stellar'
+VERSION='5.5.0'
+
+class AppServer(ThreadingHTTPServer):
+    daemon_threads=True
+    allow_reuse_address=True
+
+def run():
+    engine=LocalAssistant()
+    bridge=start_bridge(engine)
+    class Handler(BaseHTTPRequestHandler):
+        def _json(self,status,obj):
+            raw=json.dumps(obj,ensure_ascii=False).encode('utf-8')
+            self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8')
+            self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
+        def _read(self,limit=9_000_000):
+            n=int(self.headers.get('Content-Length','0'))
+            if n<1 or n>limit: raise ValueError('Request is empty or too large (limit 9 MB).')
+            return json.loads(self.rfile.read(n).decode('utf-8'))
+        def do_GET(self):
+            route=urlparse(self.path).path
+            if route=='/':
+                try: raw=UI.read_bytes()
+                except OSError: self.send_error(404,'UI files are missing'); return
+                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(raw)
+            elif route=='/api/status':
+                meta=engine.metadata
+                self._json(200,{'trained':engine.model is not None,'steps':meta.get('trained_steps',0),'params':891904,'device':engine.device,'bridge':bool(bridge),'web':'Bing public web search (explicit opt-in)','vision':vision_status(),'vision_models':[{'id':name,'name':f'{name.title()} 5.5','ready':ready} for name,ready in vision_status().items()],'product':PRODUCT,'version':VERSION,'image_note':'Three independent scratch-trained local captioners (Celeron, Basite, Cerix 5.5); experimental, trained on generic photos, and not a general visual understanding system.'})
+            else:self.send_error(404)
+        def do_POST(self):
+            route=urlparse(self.path).path
+            try: data=self._read()
+            except Exception as exc:self._json(400,{'error':str(exc)}); return
+            try:
+                if route=='/api/search':
+                    query=str(data.get('query','')).strip()[:300]
+                    kind=data.get('kind','offline')
+                    result={'offline':find_notes,'creator':search_live_creator_docs,'web':search_web}.get(kind,find_notes)(query)
+                    self._json(200,{'result':result,'kind':kind,'query':query}); return
+                if route!='/api/ask':self._json(404,{'error':'Unknown endpoint'}); return
+                question=str(data.get('question','')).strip()[:3000]
+                if not question and not data.get('images'): self._json(400,{'error':'Write a question or attach an image.'}); return
+                profile=data.get('profile','basite')
+                effort=data.get('effort','medium')
+                profile_limits={'celer':64,'celeron':64,'basite':120,'cerix':210}
+                effort_scale={'low':0.55,'medium':1.0,'high':1.45,'extra':1.9,'max':2.4}
+                budget=min(520,max(32,int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))))
+                context=str(data.get('context',''))[:14000]
+                image_notes=[]; ocr_notes=[]; vision_captions=[]; tesseract=shutil.which('tesseract')
+                vision_profile='celeron' if profile=='celer' else profile
+                for image in data.get('images',[])[:4]:
+                    name=str(image.get('name','image'))[:100]
+                    mime=str(image.get('type',''))
+                    encoded=str(image.get('data',''))
+                    if not mime.startswith('image/') or len(encoded)>2_500_000:continue
+                    try:
+                        visual=caption_image_data(vision_profile,encoded)
+                        if visual:
+                            tag_names=', '.join(t['label'] for t in visual.get('visual_tags',[]))
+                            note=f"Image {name}, {vision_profile.title()} scratch-trained visual caption (experimental): {visual.get('caption','')}; weak visual-tag guesses: {tag_names}"
+                            image_notes.append(note)
+                            vision_captions.append({'name':name,**visual})
+                    except Exception as exc:
+                        print(f'[vision] {type(exc).__name__}: {exc}',file=sys.stderr)
+                    if tesseract:
+                        try:
+                            binary=base64.b64decode(encoded.split(',',1)[-1],validate=False)
+                            suffix=Path(name).suffix or '.png'
+                            with tempfile.NamedTemporaryFile(suffix=suffix,delete=False) as tmp:
+                                tmp.write(binary); path=tmp.name
+                            try:
+                                p=subprocess.run([tesseract,path,'stdout'],capture_output=True,text=True,timeout=12,check=False)
+                                text=p.stdout.strip()
+                                if text:ocr_notes.append(f'Image {name}, local OCR text:\n{text[:3500]}')
+                            finally:os.unlink(path)
+                        except Exception:pass
+                if image_notes or ocr_notes:context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
+                search_result=''
+                if data.get('web_search') and question:
+                    # Only the explicit question is sent to public search; no memory, code, or project context.
+                    search_result=search_web(question)
+                    if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):
+                        creator=search_live_creator_docs(question)
+                        if creator:search_result+='\n\nRoblox Creator Hub results:\n'+creator
+                    context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
+                answer=engine.ask(question or 'Please inspect the attached file.',context,max_new_tokens=budget)
+                refs=''
+                if profile=='cerix' and effort in ('high','extra','max') and question:
+                    refs=find_notes(question)
+                image_notice=''
+                if vision_captions:
+                    caption_lines='\n'.join('- **'+x['name']+'**: '+(x.get('caption') or '(no sentence caption)')+(' · visual tag guesses: '+', '.join(t['label'] for t in x.get('visual_tags',[])) if x.get('visual_tags') else '') for x in vision_captions)
+                    image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated. Captions and tags are rough guesses and may be wrong.'
+                elif data.get('images'):
+                    image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
+                if ocr_notes:
+                    image_notice+='\n\nLocal OCR also found text, which can be misread and does not explain visual layout.'
+                if search_result:
+                    answer+='\n\n---\n**Live web results** (shown as retrieved; verify the sources):\n\n'+search_result
+                if refs and profile=='cerix' and effort in ('high','extra','max'):
+                    answer+='\n\n---\n**Additional local references**\n\n'+refs[:2600]
+                answer+=image_notice
+                self._json(200,{'answer':answer,'profile':profile,'effort':effort,'searched_web':bool(search_result),'ocr':bool(ocr_notes),'vision':bool(vision_captions)})
+            except Exception as exc:self._json(500,{'error':f'{type(exc).__name__}: {exc}'})
+        def log_message(self,fmt,*args):print('[Stellar UI] '+fmt%args,file=sys.stderr)
+    # A stable port keeps browser localStorage history at the same origin across launches.
+    port=int(os.getenv('STELLAR_UI_PORT','8766') or 8766)
+    # Loopback by default. Set STELLAR_UI_HOST=0.0.0.0 only inside a disposable sandbox
+    # where you deliberately want the local UI reachable from another container.
+    host=os.getenv('STELLAR_UI_HOST','127.0.0.1').strip() or '127.0.0.1'
+    server=AppServer((host,port),Handler)
+    display_host='127.0.0.1' if host in ('0.0.0.0','') else host
+    url=f'http://{display_host}:{server.server_address[1]}/'
+    print(f'{PRODUCT} {VERSION} is ready at {url}\nClose this window or press Ctrl+C to stop the local server.')
+    if os.getenv('STELLAR_NO_OPEN', os.getenv('ROBLOX_OWN_NO_OPEN','')) != '1':
+        threading.Timer(0.8,lambda:webbrowser.open(url)).start()
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()
+
+if __name__=='__main__':run()

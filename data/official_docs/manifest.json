@@ -1,0 +1,1562 @@
+[
+  {
+    "url": "https://create.roblox.com/docs/cloud/reference/features/luau-execution.md",
+    "file": "data/official_docs/docs/cloud/reference/features/luau-execution.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation.md",
+    "file": "data/official_docs/docs/en-us/animation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/capture.md",
+    "file": "data/official_docs/docs/en-us/animation/capture.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/curve-editor.md",
+    "file": "data/official_docs/docs/en-us/animation/curve-editor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/editor.md",
+    "file": "data/official_docs/docs/en-us/animation/editor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/events.md",
+    "file": "data/official_docs/docs/en-us/animation/events.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/expressions.md",
+    "file": "data/official_docs/docs/en-us/animation/expressions.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/graph-editor-state-machine.md",
+    "file": "data/official_docs/docs/en-us/animation/graph-editor-state-machine.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/graph-editor.md",
+    "file": "data/official_docs/docs/en-us/animation/graph-editor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/inverse-kinematics.md",
+    "file": "data/official_docs/docs/en-us/animation/inverse-kinematics.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/animation/using.md",
+    "file": "data/official_docs/docs/en-us/animation/using.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/blender-configurations.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/blender-configurations.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/caging.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/caging.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/combine-head-geometry.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/combine-head-geometry.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/export-character.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/export-character.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/export-textures.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/export-textures.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/final-checks.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/final-checks.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/head-objects.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/head-objects.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/modeling-best-practices.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/modeling-best-practices.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/modeling-tips.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/modeling-tips.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/remove-extra-bones.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/remove-extra-bones.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/sculpting.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/sculpting.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/template-files.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/template-files.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/texturing-eyes.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/texturing-eyes.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/texturing-face.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/texturing-face.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/texturing-pbr.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/texturing-pbr.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/texturing-setup.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/texturing-setup.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/creating/verify-attachments.md",
+    "file": "data/official_docs/docs/en-us/art/characters/creating/verify-attachments.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/export-avatar-animations-from-maya.md",
+    "file": "data/official_docs/docs/en-us/art/characters/export-avatar-animations-from-maya.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/facial-animation/animate-heads.md",
+    "file": "data/official_docs/docs/en-us/art/characters/facial-animation/animate-heads.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/facial-animation/create-basic-heads.md",
+    "file": "data/official_docs/docs/en-us/art/characters/facial-animation/create-basic-heads.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/facial-animation/create-face-accessories.md",
+    "file": "data/official_docs/docs/en-us/art/characters/facial-animation/create-face-accessories.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/facial-animation/moods.md",
+    "file": "data/official_docs/docs/en-us/art/characters/facial-animation/moods.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/head-comparison.md",
+    "file": "data/official_docs/docs/en-us/art/characters/head-comparison.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/manually-update-catalog-heads.md",
+    "file": "data/official_docs/docs/en-us/art/characters/manually-update-catalog-heads.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/art/characters/validation-tool.md",
+    "file": "data/official_docs/docs/en-us/art/characters/validation-tool.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/avatar/animation-packs.md",
+    "file": "data/official_docs/docs/en-us/avatar/animation-packs.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters.md",
+    "file": "data/official_docs/docs/en-us/characters.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/adaptive-animation.md",
+    "file": "data/official_docs/docs/en-us/characters/adaptive-animation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/appearance.md",
+    "file": "data/official_docs/docs/en-us/characters/appearance.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/character-controller-library.md",
+    "file": "data/official_docs/docs/en-us/characters/character-controller-library.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/character-controller-library/custom-abilities.md",
+    "file": "data/official_docs/docs/en-us/characters/character-controller-library/custom-abilities.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/character-controller-library/quick-start.md",
+    "file": "data/official_docs/docs/en-us/characters/character-controller-library/quick-start.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/emotes.md",
+    "file": "data/official_docs/docs/en-us/characters/emotes.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/name-health-display.md",
+    "file": "data/official_docs/docs/en-us/characters/name-health-display.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/characters/pathfinding.md",
+    "file": "data/official_docs/docs/en-us/characters/pathfinding.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores-vs-memory-stores.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores-vs-memory-stores.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/best-practices.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/best-practices.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/data-stores-manager.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/data-stores-manager.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/error-codes-and-limits.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/observability.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/observability.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/player-data-purchasing.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/player-data-purchasing.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/right-to-be-forgotten.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/right-to-be-forgotten.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/cloud-services/data-stores/versioning-listing-and-caching.md",
+    "file": "data/official_docs/docs/en-us/cloud-services/data-stores/versioning-listing-and-caching.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/education/build-it-play-it-island-of-move/animations-and-feedback.md",
+    "file": "data/official_docs/docs/en-us/education/build-it-play-it-island-of-move/animations-and-feedback.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input.md",
+    "file": "data/official_docs/docs/en-us/input.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input/gamepad.md",
+    "file": "data/official_docs/docs/en-us/input/gamepad.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input/input-action-system.md",
+    "file": "data/official_docs/docs/en-us/input/input-action-system.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input/micro-gamepad.md",
+    "file": "data/official_docs/docs/en-us/input/micro-gamepad.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input/mobile.md",
+    "file": "data/official_docs/docs/en-us/input/mobile.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/input/mouse-and-keyboard.md",
+    "file": "data/official_docs/docs/en-us/input/mouse-and-keyboard.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau.md",
+    "file": "data/official_docs/docs/en-us/luau.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/booleans.md",
+    "file": "data/official_docs/docs/en-us/luau/booleans.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/comments.md",
+    "file": "data/official_docs/docs/en-us/luau/comments.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/control-structures.md",
+    "file": "data/official_docs/docs/en-us/luau/control-structures.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/enums.md",
+    "file": "data/official_docs/docs/en-us/luau/enums.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/functions.md",
+    "file": "data/official_docs/docs/en-us/luau/functions.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/luau-csharp-comparison.md",
+    "file": "data/official_docs/docs/en-us/luau/luau-csharp-comparison.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/metatables.md",
+    "file": "data/official_docs/docs/en-us/luau/metatables.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/native-code-gen.md",
+    "file": "data/official_docs/docs/en-us/luau/native-code-gen.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/nil.md",
+    "file": "data/official_docs/docs/en-us/luau/nil.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/numbers.md",
+    "file": "data/official_docs/docs/en-us/luau/numbers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/operators.md",
+    "file": "data/official_docs/docs/en-us/luau/operators.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/queues.md",
+    "file": "data/official_docs/docs/en-us/luau/queues.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/scope.md",
+    "file": "data/official_docs/docs/en-us/luau/scope.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/stacks.md",
+    "file": "data/official_docs/docs/en-us/luau/stacks.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/strings.md",
+    "file": "data/official_docs/docs/en-us/luau/strings.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/tables.md",
+    "file": "data/official_docs/docs/en-us/luau/tables.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/tuples.md",
+    "file": "data/official_docs/docs/en-us/luau/tuples.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/type-checking.md",
+    "file": "data/official_docs/docs/en-us/luau/type-checking.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/type-coercion.md",
+    "file": "data/official_docs/docs/en-us/luau/type-coercion.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/userdata.md",
+    "file": "data/official_docs/docs/en-us/luau/userdata.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/luau/variables.md",
+    "file": "data/official_docs/docs/en-us/luau/variables.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/design.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/design.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/identify.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/identify.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/improve.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/improve.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler/modes.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler/modes.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler/network.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler/network.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler/tag-table.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler/tag-table.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler/task-scheduler.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler/task-scheduler.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/microprofiler/use-microprofiler.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/microprofiler/use-microprofiler.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/monitor.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/monitor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/scene-analysis.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/scene-analysis.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/performance-optimization/test-on-hardware.md",
+    "file": "data/official_docs/docs/en-us/performance-optimization/test-on-hardware.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics.md",
+    "file": "data/official_docs/docs/en-us/physics.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/adaptive-timestepping.md",
+    "file": "data/official_docs/docs/en-us/physics/adaptive-timestepping.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/assemblies.md",
+    "file": "data/official_docs/docs/en-us/physics/assemblies.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/align-orientation.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/align-orientation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/align-position.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/align-position.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/angular-velocity.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/angular-velocity.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/animation.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/animation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/ball-socket.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/ball-socket.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/cylindrical.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/cylindrical.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/hinge.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/hinge.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/line-force.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/line-force.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/linear-velocity.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/linear-velocity.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/no-collision.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/no-collision.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/plane.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/plane.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/prismatic.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/prismatic.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/rigid.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/rigid.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/rod.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/rod.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/rope.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/rope.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/spring.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/spring.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/torque.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/torque.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/torsion-spring.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/torsion-spring.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/universal.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/universal.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/vector-force.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/vector-force.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/constraints/weld.md",
+    "file": "data/official_docs/docs/en-us/physics/constraints/weld.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/mechanical-constraints.md",
+    "file": "data/official_docs/docs/en-us/physics/mechanical-constraints.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/mover-constraints.md",
+    "file": "data/official_docs/docs/en-us/physics/mover-constraints.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/network-ownership.md",
+    "file": "data/official_docs/docs/en-us/physics/network-ownership.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/sleep-system.md",
+    "file": "data/official_docs/docs/en-us/physics/sleep-system.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/physics/units.md",
+    "file": "data/official_docs/docs/en-us/physics/units.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players.md",
+    "file": "data/official_docs/docs/en-us/players.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/avatar-context-menu.md",
+    "file": "data/official_docs/docs/en-us/players/avatar-context-menu.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/avatar-editor.md",
+    "file": "data/official_docs/docs/en-us/players/avatar-editor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/avatar-inspect-menu.md",
+    "file": "data/official_docs/docs/en-us/players/avatar-inspect-menu.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/disable-ui.md",
+    "file": "data/official_docs/docs/en-us/players/disable-ui.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/leaderboards.md",
+    "file": "data/official_docs/docs/en-us/players/leaderboards.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/loading-screens.md",
+    "file": "data/official_docs/docs/en-us/players/loading-screens.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/teams.md",
+    "file": "data/official_docs/docs/en-us/players/teams.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/tools.md",
+    "file": "data/official_docs/docs/en-us/players/tools.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/players/users.md",
+    "file": "data/official_docs/docs/en-us/players/users.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/production/game-design/ui-ux-design.md",
+    "file": "data/official_docs/docs/en-us/production/game-design/ui-ux-design.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/projects/client-server.md",
+    "file": "data/official_docs/docs/en-us/projects/client-server.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/projects/data-model.md",
+    "file": "data/official_docs/docs/en-us/projects/data-model.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/projects/server-authority.md",
+    "file": "data/official_docs/docs/en-us/projects/server-authority.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/projects/server-authority/techniques.md",
+    "file": "data/official_docs/docs/en-us/projects/server-authority/techniques.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Animator.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Animator.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/BasePart.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/BasePart.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/CollectionService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/CollectionService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ContextActionService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/ContextActionService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/DataStore.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/DataStore.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/HttpService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/HttpService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Humanoid.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Humanoid.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Part.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Part.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Player.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Player.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Players.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Players.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ProximityPrompt.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/ProximityPrompt.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ReplicatedStorage.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/ReplicatedStorage.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/RunService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/RunService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Script.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Script.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ServerScriptService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/ServerScriptService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ServerStorage.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/ServerStorage.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/TextButton.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/TextButton.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Tool.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Tool.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/TweenService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/TweenService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/UserInputService.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/UserInputService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Workspace.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/classes/Workspace.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/AnimationClipFromVideoStatus.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/AnimationClipFromVideoStatus.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/AnimationNodeBlendMode.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/AnimationNodeBlendMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/AnimationNodeType.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/AnimationNodeType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/AnimationPriority.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/AnimationPriority.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/AnimationValueNodeType.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/AnimationValueNodeType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/InputActionType.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/InputActionType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/InputBindingType.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/InputBindingType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/InputSink.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/InputSink.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/InputType.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/InputType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/LuauTypeCheckMode.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/LuauTypeCheckMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/PhysicsSteppingMethod.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/PhysicsSteppingMethod.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UICaptureMode.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UICaptureMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragDetectorBoundingBehavior.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragDetectorBoundingBehavior.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragDetectorDragRelativity.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragDetectorDragRelativity.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragDetectorDragSpace.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragDetectorDragSpace.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragDetectorDragStyle.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragDetectorDragStyle.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragDetectorResponseStyle.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragDetectorResponseStyle.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIDragSpeedAxisMapping.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIDragSpeedAxisMapping.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIFlexAlignment.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIFlexAlignment.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UIFlexMode.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UIFlexMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/UITheme.md",
+    "file": "data/official_docs/docs/en-us/reference/engine/enums/UITheme.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/resources/scripting-libraries.md",
+    "file": "data/official_docs/docs/en-us/resources/scripting-libraries.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting.md",
+    "file": "data/official_docs/docs/en-us/scripting.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/attributes.md",
+    "file": "data/official_docs/docs/en-us/scripting/attributes.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/capabilities.md",
+    "file": "data/official_docs/docs/en-us/scripting/capabilities.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/debounce.md",
+    "file": "data/official_docs/docs/en-us/scripting/debounce.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/events.md",
+    "file": "data/official_docs/docs/en-us/scripting/events.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/events/bindable.md",
+    "file": "data/official_docs/docs/en-us/scripting/events/bindable.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/events/deferred.md",
+    "file": "data/official_docs/docs/en-us/scripting/events/deferred.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/events/remote.md",
+    "file": "data/official_docs/docs/en-us/scripting/events/remote.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/locations.md",
+    "file": "data/official_docs/docs/en-us/scripting/locations.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/module.md",
+    "file": "data/official_docs/docs/en-us/scripting/module.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/multithreading.md",
+    "file": "data/official_docs/docs/en-us/scripting/multithreading.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/scheduler.md",
+    "file": "data/official_docs/docs/en-us/scripting/scheduler.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/access-control.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/access-control.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/client-server-boundary.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/client-server-boundary.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/defensive-design.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/defensive-design.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/device-trust.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/device-trust.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/network-ownership.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/network-ownership.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/security-tactics.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/security-tactics.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/server-side-detection.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/server-side-detection.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/security/third-party-vulnerabilities.md",
+    "file": "data/official_docs/docs/en-us/scripting/security/third-party-vulnerabilities.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/services.md",
+    "file": "data/official_docs/docs/en-us/scripting/services.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/sync.md",
+    "file": "data/official_docs/docs/en-us/scripting/sync.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/scripting/transparent-batching.md",
+    "file": "data/official_docs/docs/en-us/scripting/transparent-batching.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/curriculums/core/scripting/create-player-hazards.md",
+    "file": "data/official_docs/docs/en-us/tutorials/curriculums/core/scripting/create-player-hazards.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/curriculums/core/scripting/record-and-display-player-data.md",
+    "file": "data/official_docs/docs/en-us/tutorials/curriculums/core/scripting/record-and-display-player-data.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/curriculums/core/scripting/script-an-upgrade-button.md",
+    "file": "data/official_docs/docs/en-us/tutorials/curriculums/core/scripting/script-an-upgrade-button.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/curriculums/core/scripting/script-game-behavior.md",
+    "file": "data/official_docs/docs/en-us/tutorials/curriculums/core/scripting/script-game-behavior.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/animation/create-an-animation.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/animation/create-an-animation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/animation/play-character-animations.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/animation/play-character-animations.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/input-and-camera/control-the-users-camera.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/input-and-camera/control-the-users-camera.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/input-and-camera/detect-user-input.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/input-and-camera/detect-user-input.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/physics/build-a-ferris-wheel.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/physics/build-a-ferris-wheel.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/physics/build-a-hinged-door.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/physics/build-a-hinged-door.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/physics/create-elevators.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/physics/create-elevators.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/physics/create-moving-objects.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/physics/create-moving-objects.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/physics/create-spinning-objects.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/physics/create-spinning-objects.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/fading-trap.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/fading-trap.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/intro-to-scripting.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/intro-to-scripting.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/score-points.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/basic-scripting/score-points.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-player-tools.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/create-player-tools.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/hit-detection-with-lasers.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/hit-detection-with-lasers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/save-data.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/scripting/intermediate-scripting/save-data.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/ui/create-a-score-bar.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/ui/create-a-score-bar.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/ui/create-hud-meters.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/ui/create-hud-meters.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/ui/interactive-ui.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/ui/interactive-ui.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/tutorials/use-case-tutorials/ui/proximity-prompts.md",
+    "file": "data/official_docs/docs/en-us/tutorials/use-case-tutorials/ui/proximity-prompts.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui.md",
+    "file": "data/official_docs/docs/en-us/ui.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/2D-paths.md",
+    "file": "data/official_docs/docs/en-us/ui/2D-paths.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/3D-drag-detectors.md",
+    "file": "data/official_docs/docs/en-us/ui/3D-drag-detectors.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/9-slice.md",
+    "file": "data/official_docs/docs/en-us/ui/9-slice.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/animation.md",
+    "file": "data/official_docs/docs/en-us/ui/animation.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/appearance-modifiers.md",
+    "file": "data/official_docs/docs/en-us/ui/appearance-modifiers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/buttons.md",
+    "file": "data/official_docs/docs/en-us/ui/buttons.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/frames.md",
+    "file": "data/official_docs/docs/en-us/ui/frames.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/grid-table-layouts.md",
+    "file": "data/official_docs/docs/en-us/ui/grid-table-layouts.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/in-experience-containers.md",
+    "file": "data/official_docs/docs/en-us/ui/in-experience-containers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/labels.md",
+    "file": "data/official_docs/docs/en-us/ui/labels.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/list-flex-layouts.md",
+    "file": "data/official_docs/docs/en-us/ui/list-flex-layouts.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/on-screen-containers.md",
+    "file": "data/official_docs/docs/en-us/ui/on-screen-containers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/page-layouts.md",
+    "file": "data/official_docs/docs/en-us/ui/page-layouts.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/position-and-size.md",
+    "file": "data/official_docs/docs/en-us/ui/position-and-size.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/proximity-prompts.md",
+    "file": "data/official_docs/docs/en-us/ui/proximity-prompts.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/rich-text.md",
+    "file": "data/official_docs/docs/en-us/ui/rich-text.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/scrolling-frames.md",
+    "file": "data/official_docs/docs/en-us/ui/scrolling-frames.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/size-modifiers.md",
+    "file": "data/official_docs/docs/en-us/ui/size-modifiers.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/styling.md",
+    "file": "data/official_docs/docs/en-us/ui/styling.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/styling/compatibility.md",
+    "file": "data/official_docs/docs/en-us/ui/styling/compatibility.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/styling/css-comparisons.md",
+    "file": "data/official_docs/docs/en-us/ui/styling/css-comparisons.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/styling/editor.md",
+    "file": "data/official_docs/docs/en-us/ui/styling/editor.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/text-filtering.md",
+    "file": "data/official_docs/docs/en-us/ui/text-filtering.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/text-input.md",
+    "file": "data/official_docs/docs/en-us/ui/text-input.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/ui-drag-detectors.md",
+    "file": "data/official_docs/docs/en-us/ui/ui-drag-detectors.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/video-frames.md",
+    "file": "data/official_docs/docs/en-us/ui/video-frames.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/ui/viewport-frames.md",
+    "file": "data/official_docs/docs/en-us/ui/viewport-frames.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/camera.md",
+    "file": "data/official_docs/docs/en-us/workspace/camera.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/camera/free-camera.md",
+    "file": "data/official_docs/docs/en-us/workspace/camera/free-camera.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/cframes.md",
+    "file": "data/official_docs/docs/en-us/workspace/cframes.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/collisions.md",
+    "file": "data/official_docs/docs/en-us/workspace/collisions.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/raycasting.md",
+    "file": "data/official_docs/docs/en-us/workspace/raycasting.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/streaming.md",
+    "file": "data/official_docs/docs/en-us/workspace/streaming.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/streaming/frustum.md",
+    "file": "data/official_docs/docs/en-us/workspace/streaming/frustum.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/streaming/slim.md",
+    "file": "data/official_docs/docs/en-us/workspace/streaming/slim.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/en-us/workspace/streaming/techniques.md",
+    "file": "data/official_docs/docs/en-us/workspace/streaming/techniques.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Animator.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Animator.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart.md",
+    "file": "data/official_docs/docs/reference/engine/classes/BasePart.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/CollectionService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/CollectionService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ContextActionService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/ContextActionService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/DataStore.md",
+    "file": "data/official_docs/docs/reference/engine/classes/DataStore.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/HttpService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/HttpService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Humanoid.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Humanoid.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Part.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Part.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Player.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Player.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Players.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Players.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt.md",
+    "file": "data/official_docs/docs/reference/engine/classes/ProximityPrompt.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage.md",
+    "file": "data/official_docs/docs/reference/engine/classes/ReplicatedStorage.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/RunService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/RunService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Script.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Script.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ServerScriptService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/ServerScriptService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/ServerStorage.md",
+    "file": "data/official_docs/docs/reference/engine/classes/ServerStorage.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/TextButton.md",
+    "file": "data/official_docs/docs/reference/engine/classes/TextButton.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Tool.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Tool.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/TweenService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/TweenService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/UserInputService.md",
+    "file": "data/official_docs/docs/reference/engine/classes/UserInputService.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/classes/Workspace.md",
+    "file": "data/official_docs/docs/reference/engine/classes/Workspace.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/AnimationClipFromVideoStatus.md",
+    "file": "data/official_docs/docs/reference/engine/enums/AnimationClipFromVideoStatus.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/AnimationNodeBlendMode.md",
+    "file": "data/official_docs/docs/reference/engine/enums/AnimationNodeBlendMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType.md",
+    "file": "data/official_docs/docs/reference/engine/enums/AnimationNodeType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/AnimationPriority.md",
+    "file": "data/official_docs/docs/reference/engine/enums/AnimationPriority.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/AnimationValueNodeType.md",
+    "file": "data/official_docs/docs/reference/engine/enums/AnimationValueNodeType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/InputActionType.md",
+    "file": "data/official_docs/docs/reference/engine/enums/InputActionType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/InputBindingType.md",
+    "file": "data/official_docs/docs/reference/engine/enums/InputBindingType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/InputSink.md",
+    "file": "data/official_docs/docs/reference/engine/enums/InputSink.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/InputType.md",
+    "file": "data/official_docs/docs/reference/engine/enums/InputType.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/LuauTypeCheckMode.md",
+    "file": "data/official_docs/docs/reference/engine/enums/LuauTypeCheckMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/PhysicsSteppingMethod.md",
+    "file": "data/official_docs/docs/reference/engine/enums/PhysicsSteppingMethod.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UICaptureMode.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UICaptureMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragDetectorBoundingBehavior.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragDetectorBoundingBehavior.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragDetectorDragRelativity.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragDetectorDragRelativity.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragDetectorDragSpace.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragDetectorDragSpace.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragDetectorDragStyle.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragDetectorDragStyle.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragDetectorResponseStyle.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragDetectorResponseStyle.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIDragSpeedAxisMapping.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIDragSpeedAxisMapping.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIFlexAlignment.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIFlexAlignment.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UIFlexMode.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UIFlexMode.md",
+    "status": "downloaded"
+  },
+  {
+    "url": "https://create.roblox.com/docs/reference/engine/enums/UITheme.md",
+    "file": "data/official_docs/docs/reference/engine/enums/UITheme.md",
+    "status": "downloaded"
+  }
+]
