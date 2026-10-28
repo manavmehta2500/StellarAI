@@ -40,19 +40,29 @@ Required before tagging:
 ## 3. Build the archive
 
 ```bash
-python tools/make_release_zip.py --version 5.5.0
-# writes dist/Stellar-5.5.0.zip and prints a file manifest summary
+python tools/make_release_zip.py --version 5.5.0 --slim
+# writes dist/Stellar-5.5.0.zip plus release notes and prints the large files
 ```
+
+`--slim` leaves the `last.pt` resume copies out of the archive (they stay in the repository,
+so training can still be resumed); without the flag the archive carries both `best.pt` and
+`last.pt` for every profile.
 
 ## 4. Tag and publish
 
 ```bash
 git tag -a v5.5.0 -m "Stellar 5.5.0"
 git push origin main --follow-tags
-gh release create v5.5.0 dist/Stellar-5.5.0.zip \
+gh release create v5.5.0 --target <commit> \
   --title "Stellar 5.5.0" \
   --notes-file dist/RELEASE_NOTES-5.5.0.md
+gh release upload v5.5.0 dist/Stellar-5.5.0.zip
 ```
+
+`gh release upload` talks to `uploads.github.com`. If that host is blocked in your
+environment (as in some sandboxes), create the release with the tag and notes, then drag the
+ZIP onto the release page in a browser — or re-run the upload from a machine with normal
+network access. Never commit the archive into Git history.
 
 Release notes state plainly what works, what is experimental, and what is still weak. Do not
 promise visual understanding, frontier-model quality, or Roblox scene comprehension.

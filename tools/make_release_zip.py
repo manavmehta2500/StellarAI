@@ -7,7 +7,10 @@ checkpoints. Excludes anything that is regenerated, private, or too large for a 
   VISION_SMOKE_TEST.json  private user uploads  editor and OS clutter
 
 Usage:
-    python tools/make_release_zip.py --version 5.5.0 [--out dist]
+    python tools/make_release_zip.py --version 5.5.0 [--out dist] [--slim]
+
+`--slim` omits the `last.pt` resume copies. `best.pt` for all three profiles is always
+included; the repository keeps both files for anyone who wants to resume training.
 """
 from __future__ import annotations
 
@@ -36,7 +39,8 @@ Studio connectivity through MCP and the Studio bridge is optional.
 
 - Stellar {version} source: UI, local text model, retrieval, MCP server, Studio bridge/plugin.
 - `model.pt` — the 891,904-parameter text checkpoint (28,800 updates).
-- Three independent vision checkpoints: Celeron 5.5, Basite 5.5, Cerix 5.5.
+- Three independent vision checkpoints: Celeron 5.5, Basite 5.5, Cerix 5.5 (`best.pt`).
+  `last.pt` resume copies are kept in the Git repository, not in this archive.
 - Documentation: README, model card, training reports, data licences, privacy notes.
 
 ## Honest status
@@ -58,16 +62,21 @@ The raw training photos are not included. Restore them with
 """
 
 
-def included(path: Path) -> bool:
+SLIM_EXCLUDES = {'last.pt'}
+
+
+def included(path: Path, slim: bool = False) -> bool:
     if any(part in EXCLUDE_DIRS for part in path.parts):
         return False
     if path.name in EXCLUDE_FILES or path.suffix.lower() in EXCLUDE_SUFFIXES:
         return False
+    if slim and path.name in SLIM_EXCLUDES:
+        return False
     return True
 
 
-def collect() -> list[Path]:
-    files = [p for p in ROOT.rglob('*') if p.is_file() and included(p.relative_to(ROOT))]
+def collect(slim: bool = False) -> list[Path]:
+    files = [p for p in ROOT.rglob('*') if p.is_file() and included(p.relative_to(ROOT), slim)]
     return sorted(files, key=lambda p: p.as_posix())
 
 
@@ -75,6 +84,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--version', default='5.5.0')
     parser.add_argument('--out', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--slim', action='store_true', help='Omit last.pt resume copies to keep the archive small.')
     args = parser.parse_args()
 
     required = [ROOT / 'model.pt'] + [ROOT / 'vision_models' / p / 'best.pt' for p in ('celeron', 'basite', 'cerix')]
@@ -87,7 +97,7 @@ def main() -> None:
     notes.write_text(RELEASE_NOTES_TEMPLATE.format(version=args.version), encoding='utf-8')
 
     archive = args.out / f'Stellar-{args.version}.zip'
-    files = collect()
+    files = collect(slim=args.slim)
     prefix = f'Stellar-{args.version}'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
         for path in files:
