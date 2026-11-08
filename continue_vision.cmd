@@ -11,11 +11,9 @@ if errorlevel 1 (
   py -3 -m pip install numpy pillow
   if errorlevel 1 (echo Image library install failed.& pause& exit /b 1)
 )
-echo Ensuring the 5,000-image CC BY 4.0 subset is available.
-py -3 prepare_vizwiz_subset.py --count 5000 --workers 4
-if errorlevel 1 (echo Dataset preparation failed.& pause& exit /b 1)
-echo Resuming each profile from its own best vision checkpoint at below-normal priority; Roblox processes pause training.
-start "Stellar local vision continuation" /belownormal /wait py -3 -u train_vision.py --resume --continue-epochs celeron=4,basite=8,cerix=24
-if errorlevel 1 (echo Vision continuation failed.& pause& exit /b 1)
-echo Finished. Review VISION_TRAINING_REPORT.md and run evaluate_vision.py.
+echo Continuing all three profiles from their own checkpoints for 90 minutes.
+echo Training runs below normal priority and pauses while Roblox Player or Studio is open.
+start "Stellar vision continuation" /belownormal /wait py -3 -u train_vision_v2.py --plan --resume --minutes 90
+if errorlevel 1 (echo Continuation failed.& pause& exit /b 1)
+echo Finished. Review VISION_TRAINING_REPORT.md and run: py -3 evaluate_vision_v2.py
 pause

@@ -25,6 +25,27 @@ class RetrievalTests(unittest.TestCase):
                 result = find_notes(query)
                 self.assertRegex(result, r'roblox|Creator Hub', 'expected Roblox reference material')
 
+    def test_web_questions_never_return_roblox_docs(self):
+        """The official index is Roblox-only, so offering it for a CSS question is worse than
+        saying nothing: 'how do I centre a div in CSS?' used to return a Roblox page that merely
+        compares Roblox UI to CSS."""
+        for query in ('How do I center a div in CSS?',
+                      'css grid auto-fit cards',
+                      'javascript async await error handling'):
+            with self.subTest(query=query):
+                result = find_notes(query)
+                self.assertNotIn('create.roblox.com', result)
+                self.assertNotIn('Creator Hub', result)
+
+    def test_roblox_questions_still_reach_the_official_index(self):
+        result = find_notes('RemoteEvent client to server')
+        self.assertIn('roblox', result.lower())
+
+    def test_css_centring_is_actually_answered(self):
+        result = find_notes('How do I center a div in CSS?')
+        self.assertIn('general_notes.md', result)
+        self.assertIn('flex', result.lower())
+
     def test_empty_query_is_explained(self):
         self.assertIn('Enter a topic', find_notes('a b'))
 

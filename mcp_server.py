@@ -12,7 +12,13 @@ and are never uploaded.
 from pathlib import Path
 import base64, io, sys
 from PIL import Image
-from mcp.server.fastmcp import FastMCP
+try:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError as exc:  # mcp 2.x renamed the class and changed the API
+    raise SystemExit(
+        'Stellar needs the 1.x MCP SDK (pip install "mcp>=1.9,<2"). The installed 2.x release '
+        'renamed FastMCP to MCPServer and this server has not been ported yet.'
+    ) from exc
 from assistant import LocalAssistant
 from knowledge import find_notes, search_live_creator_docs, template
 from bridge import start_bridge

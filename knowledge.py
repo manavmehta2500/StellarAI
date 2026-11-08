@@ -16,6 +16,34 @@ ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 STOP={'the','and','for','how','what','does','make','can','with','from','your','this','that','are','is','do','i','a','to','in','my','it','use','using','roblox'}
 
+# The downloaded official-document index only contains Roblox Creator Hub pages. Offering it for
+# a web or general question is worse than offering nothing: "how do I centre a div in CSS?" was
+# answered with a Roblox page that merely compares Roblox UI to CSS. These sets decide when that
+# corpus is relevant.
+ROBLOX_TERMS={'roblox','luau','studio','remoteevent','remotefunction','datastore','modulescript',
+              'humanoid','screengui','rbx','brickcolor','cframe','udim2','terrain','place',
+              'marketplaceservice','teleport','proximityprompt','tool','workspace','instance',
+              'billboardgui','surfacegui','robloxstudio','guiservice','tween','raycast',
+              'collectionService','badge','robux','avatar','animation'}
+GENERAL_TERMS={'css','html','javascript','typescript','react','vue','svelte','div','flexbox',
+               'flex','grid','dom','npm','node','webpack','vite','python','django','flask',
+               'sql','postgres','rust','java','go','swift','kotlin','php','ruby','swiftui',
+               'accessibility','wcag','aria','contrast','typography','kerning','colour',
+               'color','dark','light','palette','spacing','layout','responsive','design',
+               'testing','pytest','unittest','git','commit','branch','merge','rebase','docker',
+               'api','rest','graphql','http','json','regex','recursion','algorithm','database',
+               'security','password','hashing','encryption','performance','memory','leak',
+               'profil','debugging','debugger','breakpoint','logging','documentation','readme'}
+
+def _domain(terms):
+    """Return 'roblox', 'general' or '' for a query's terms."""
+    lowered={t.lower() for t in terms}
+    if lowered & ROBLOX_TERMS:
+        return 'roblox'
+    if lowered & GENERAL_TERMS:
+        return 'general'
+    return ''
+
 @lru_cache(maxsize=1)
 def _base_chunks():
     result=[]
@@ -59,10 +87,17 @@ def find_notes(query:str)->str:
     # Covering more of the user's distinct terms matters more than raw term frequency,
     # so a generic note cannot outrank a section that actually addresses the question.
     ranked.sort(key=lambda item:(item[0],item[1]),reverse=True)
+    domain=_domain(terms)
     output=[f"[{filename}]\n{content[:2800]}" for _,_,filename,content in ranked[:2]]
-    output.extend(f"[Official Creator Hub: {path}]\n{text}" for path,text in _official_search(terms)[:4])
+    # Only reach for the Roblox Creator Hub corpus when the question is actually about Roblox,
+    # or when nothing local matched and it is at least plausible.
+    if domain=='roblox' or (domain=='' and not output):
+        output.extend(f"[Official Creator Hub: {path}]\n{text}" for path,text in _official_search(terms)[:4])
     if not output:
-        return 'No exact match in the bundled notes or downloaded official-document index. Try more specific terms, for example debugging, testing, git, accessibility, typography, or contrast for general work, or RemoteEvent, DataStore, ModuleScript, Luau typing, or replication for Roblox.'
+        hint=('RemoteEvent, DataStore, ModuleScript, Luau typing, or replication for Roblox.'
+              if domain=='roblox' else
+              'debugging, testing, git, accessibility, typography, contrast, layout, or CSS for general work.')
+        return f'No exact match in the bundled offline notes. Try more specific terms, for example {hint}'
     return '\n\n'.join(output)
 
 def search_live_creator_docs(query:str)->str:
