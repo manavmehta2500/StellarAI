@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from assistant import LocalAssistant
 from knowledge import find_notes, search_live_creator_docs, search_web
 from bridge import start_bridge
-from vision_inference import caption_image_data, vision_status
+from vision_inference import caption_image_data, cached_info, vision_status
 
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 UI=ROOT/'ui'/'index.html'
@@ -31,6 +31,7 @@ def run():
             raw=json.dumps(obj,ensure_ascii=False).encode('utf-8')
             self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8')
             self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.send_header('Access-Control-Allow-Headers','*')
             self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
         def _read(self,limit=9_000_000):
             n=int(self.headers.get('Content-Length','0'))
@@ -41,11 +42,18 @@ def run():
             if route=='/':
                 try: raw=UI.read_bytes()
                 except OSError: self.send_error(404,'UI files are missing'); return
-                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(raw)
+                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.send_header('Access-Control-Allow-Headers','*'); self.end_headers(); self.wfile.write(raw)
             elif route=='/api/status':
                 meta=engine.metadata
-                self._json(200,{'trained':engine.model is not None,'steps':meta.get('trained_steps',0),'params':891904,'device':engine.device,'bridge':bool(bridge),'web':'Bing public web search (explicit opt-in)','vision':vision_status(),'vision_models':[{'id':name,'name':f'{name.title()} 5.5','ready':ready} for name,ready in vision_status().items()],'product':PRODUCT,'version':VERSION,'image_note':'Three independent scratch-trained local captioners (Celeron, Basite, Cerix 5.5); experimental, trained on generic photos, and not a general visual understanding system.'})
+                self._json(200,{'trained':engine.model is not None,'steps':meta.get('trained_steps',0),'params':891904,'device':engine.device,'bridge':bool(bridge),'web':'Bing public web search (explicit opt-in)','vision':vision_status(),'vision_models':[{'id':name,'name':f'{name.title()} 5.5','ready':ready,**{k:v for k,v in cached_info(name).items() if k not in ('ready','profile')}} for name,ready in vision_status().items()],'product':PRODUCT,'version':VERSION,'image_note':'Three independent scratch-trained local captioners (Celeron, Basite, Cerix 5.5); experimental, trained only on a synthetic set of simple shapes and interface screens, and not a general visual understanding system.'})
             else:self.send_error(404)
+        def do_OPTIONS(self):
+            self.send_response(204)
+            self.send_header('Access-Control-Allow-Origin','*')
+            self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+            self.send_header('Access-Control-Allow-Headers','*')
+            self.send_header('Content-Length','0')
+            self.end_headers()
         def do_POST(self):
             route=urlparse(self.path).path
             try: data=self._read()
@@ -108,10 +116,14 @@ def run():
                     refs=find_notes(question)
                 image_notice=''
                 if vision_captions:
+                    trained_note='Training used only a synthetic set of simple shape scenes and interface screens rendered on this machine, so real photographs, small text and interface details are often misread and content can be hallucinated.' if any(x.get('dataset')=='synth' for x in vision_captions) else 'Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated.'
                     caption_lines='\n'.join('- **'+x['name']+'**: '+(x.get('caption') or '(no sentence caption)')+(' · visual tag guesses: '+', '.join(t['label'] for t in x.get('visual_tags',[])) if x.get('visual_tags') else '') for x in vision_captions)
-                    image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated. Captions and tags are rough guesses and may be wrong.'
+                    image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. '+trained_note+' Captions and tags are rough guesses and may be wrong.'
                 elif data.get('images'):
-                    image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
+                    if vision_status().get(vision_profile):
+                        image_notice='\n\n**Image note:** Image attached locally. The '+vision_profile.title()+' 5.5 vision checkpoint is still early in training and had nothing confident to say about this image, so no caption or tags were produced. Nothing was uploaded.'
+                    else:
+                        image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
                 if ocr_notes:
                     image_notice+='\n\nLocal OCR also found text, which can be misread and does not explain visual layout.'
                 if search_result:
@@ -123,10 +135,11 @@ def run():
             except Exception as exc:self._json(500,{'error':f'{type(exc).__name__}: {exc}'})
         def log_message(self,fmt,*args):print('[Stellar UI] '+fmt%args,file=sys.stderr)
     # A stable port keeps browser localStorage history at the same origin across launches.
-    port=int(os.getenv('STELLAR_UI_PORT','8766') or 8766)
-    # Loopback by default. Set STELLAR_UI_HOST=0.0.0.0 only inside a disposable sandbox
-    # where you deliberately want the local UI reachable from another container.
-    host=os.getenv('STELLAR_UI_HOST','127.0.0.1').strip() or '127.0.0.1'
+    # Preview in sandbox expects 8765; overridden by STELLAR_UI_PORT.
+    port=int(os.getenv('STELLAR_UI_PORT','8765') or 8765)
+    # Bind to 0.0.0.0 by default for sandbox preview (loopback still reachable there).
+    # Override with STELLAR_UI_HOST=127.0.0.1 if you want strict loopback only.
+    host=os.getenv('STELLAR_UI_HOST','0.0.0.0').strip() or '0.0.0.0'
     server=AppServer((host,port),Handler)
     display_host='127.0.0.1' if host in ('0.0.0.0','') else host
     url=f'http://{display_host}:{server.server_address[1]}/'

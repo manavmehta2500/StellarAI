@@ -7,5 +7,16 @@ dist/
 *.spec
 vision_data/
 VISION_SMOKE_TEST.json
+VISION_EVAL_V2.json
+*.tmp
 .DS_Store
 Thumbs.db
+vision_models/v1/*/*.pt
+vision_models/*/last.pt
+node_modules/
+tools/node_modules
+
+# user private UI references
+ui_reference/
+google_drive/
+
