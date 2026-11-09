@@ -264,7 +264,6 @@ function updateTrainUI(st){
   if(topDot) topDot.style.background=running?'#3dd68c':'#666';
   if(topText) topText.textContent=running?'Training: running':'Training: paused';
 }
-}
 function checkTraining(){fetch('/api/training/status').then(r=>r.json()).then(s=>updateTrainUI(s)).catch(()=>{});}
 function toggleTraining(){
   const tog=document.getElementById('trainToggle');
