@@ -22,6 +22,8 @@ if errorlevel 1 (
   py -3 -m pip install numpy pillow
   if errorlevel 1 goto install_failed
 )
+REM GitHub is source of truth — check for updates on open (like Claude) without blocking
+py -3 -c "import updater; print(updater.check_remote_version())" 2>nul
 py -3 desktop_app.py
 if errorlevel 1 pause
 exit /b

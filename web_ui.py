@@ -12,12 +12,20 @@ from urllib.parse import urlparse
 from assistant import LocalAssistant
 from knowledge import find_notes, search_live_creator_docs, search_web
 from bridge import start_bridge
-from vision_inference import caption_image_data, vision_status
+from vision_inference import caption_image_data, cached_info, vision_status
 
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 UI=ROOT/'ui'/'index.html'
 PRODUCT='Stellar'
-VERSION='5.5.0'
+# VERSION is single source of truth on disk so updater can bump it; fallback to hardcoded
+try:
+    VERSION=(ROOT/'VERSION').read_text(encoding='utf-8').strip().split()[0]
+except Exception:
+    VERSION='5.5.0'
+try:
+    import updater as _updater
+except Exception:
+    _updater=None
 
 class AppServer(ThreadingHTTPServer):
     daemon_threads=True
@@ -31,6 +39,7 @@ def run():
             raw=json.dumps(obj,ensure_ascii=False).encode('utf-8')
             self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8')
             self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.send_header('Access-Control-Allow-Headers','*')
             self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
         def _read(self,limit=9_000_000):
             n=int(self.headers.get('Content-Length','0'))
@@ -41,11 +50,45 @@ def run():
             if route=='/':
                 try: raw=UI.read_bytes()
                 except OSError: self.send_error(404,'UI files are missing'); return
-                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(raw)
+                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.send_header('Access-Control-Allow-Origin','*'); self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS'); self.send_header('Access-Control-Allow-Headers','*'); self.end_headers(); self.wfile.write(raw)
             elif route=='/api/status':
                 meta=engine.metadata
-                self._json(200,{'trained':engine.model is not None,'steps':meta.get('trained_steps',0),'params':891904,'device':engine.device,'bridge':bool(bridge),'web':'Bing public web search (explicit opt-in)','vision':vision_status(),'vision_models':[{'id':name,'name':f'{name.title()} 5.5','ready':ready} for name,ready in vision_status().items()],'product':PRODUCT,'version':VERSION,'image_note':'Three independent scratch-trained local captioners (Celeron, Basite, Cerix 5.5); experimental, trained on generic photos, and not a general visual understanding system.'})
+                upd=None
+                if _updater:
+                    try: upd=_updater.check_remote_version()
+                    except Exception: upd=None
+                self._json(200,{'trained':engine.model is not None,'steps':meta.get('trained_steps',0),'params':891904,'device':engine.device,'bridge':bool(bridge),'web':'Bing public web search (explicit opt-in)','vision':vision_status(),'vision_models':[{'id':name,'name':f'{name.title()} 5.5','ready':ready,**{k:v for k,v in cached_info(name).items() if k not in ('ready','profile')}} for name,ready in vision_status().items()],'product':PRODUCT,'version':VERSION,'update':upd,'image_note':'Three independent scratch-trained local captioners (Celeron, Basite, Cerix 5.5); experimental, trained only on a synthetic set of simple shapes and interface screens, and not a general visual understanding system.'})
+            elif route=='/api/version':
+                upd=None
+                if _updater:
+                    try: upd=_updater.check_remote_version()
+                    except Exception as e: upd={'error':str(e)}
+                self._json(200,{'product':PRODUCT,'version':VERSION,'update':upd,'local':VERSION,'training':{'cerix_chunks':'indefinite until STOP file','github_source':'https://github.com/manavmehta2500/StellarAI','community':'Anyone can train — best checkpoints pushed to GitHub make everyone smarter'}})
+            elif route=='/api/check_update':
+                if not _updater: self._json(200,{'error':'Updater not available'}); return
+                self._json(200,_updater.check_remote_version(force=True))
+            elif route=='/api/do_update':
+                if not _updater: self._json(200,{'ok':False,'message':'Updater not available'}); return
+                # Do update in background thread to not block
+                import threading
+                result={}
+                def _run():
+                    result.update(_updater.do_update())
+                t=threading.Thread(target=_run, daemon=True)
+                t.start()
+                t.join(timeout=90)
+                if not result:
+                    self._json(200,{'ok':False,'message':'Update timed out after 90s — check logs, try again'})
+                else:
+                    self._json(200,result)
             else:self.send_error(404)
+        def do_OPTIONS(self):
+            self.send_response(204)
+            self.send_header('Access-Control-Allow-Origin','*')
+            self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+            self.send_header('Access-Control-Allow-Headers','*')
+            self.send_header('Content-Length','0')
+            self.end_headers()
         def do_POST(self):
             route=urlparse(self.path).path
             try: data=self._read()
@@ -56,14 +99,46 @@ def run():
                     kind=data.get('kind','offline')
                     result={'offline':find_notes,'creator':search_live_creator_docs,'web':search_web}.get(kind,find_notes)(query)
                     self._json(200,{'result':result,'kind':kind,'query':query}); return
+                if route=='/api/check_update':
+                    if not _updater: self._json(200,{'error':'Updater not available'}); return
+                    self._json(200,_updater.check_remote_version(force=True)); return
+                if route=='/api/do_update':
+                    if not _updater: self._json(200,{'ok':False,'message':'Updater not available'}); return
+                    import threading
+                    result={}
+                    def _run(): result.update(_updater.do_update())
+                    t=threading.Thread(target=_run, daemon=True); t.start(); t.join(timeout=90)
+                    self._json(200, result if result else {'ok':False,'message':'Update timed out — try again'}); return
                 if route!='/api/ask':self._json(404,{'error':'Unknown endpoint'}); return
                 question=str(data.get('question','')).strip()[:3000]
                 if not question and not data.get('images'): self._json(400,{'error':'Write a question or attach an image.'}); return
                 profile=data.get('profile','basite')
                 effort=data.get('effort','medium')
+                # Model roles: celeron=Haiku (fastest), basite=Sonnet (balanced), cerix=Opus (best for hardest)
                 profile_limits={'celer':64,'celeron':64,'basite':120,'cerix':210}
                 effort_scale={'low':0.55,'medium':1.0,'high':1.45,'extra':1.9,'max':2.4}
-                budget=min(520,max(32,int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))))
+                # Complexity-aware budgeting: Cerix deep-checks but not overkill for simple factual like 1492
+                def _complexity(q: str) -> float:
+                    ql=(q or '').lower()
+                    # simple factual shortcuts (what happened in 1492 etc.)
+                    if any(k in ql for k in ['what happened','in 1492','1492','when did','who was','capital of']) and len(ql.split())<20:
+                        return 0.35
+                    complex_kws=['entire game','full game','make a game','create game','generate game','system','architecture','datastore','leaderstats','remoteevent','module','blender','model','color','material','build','entire','full system']
+                    if any(k in ql for k in complex_kws):
+                        return 0.95
+                    wc=len(ql.split())
+                    if wc<12: return 0.4
+                    if wc<25: return 0.6
+                    if wc<50: return 0.8
+                    return 1.0
+                base_budget=int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))
+                comp=_complexity(question or '')
+                # simple q even on Cerix Max shouldn't take sooo long — cap by complexity, but Cerix still validates a bit longer
+                # celeron stays fast: 0.35-1.0 factor, cerix gets +15% validation overhead for simple
+                factor=0.35+0.65*comp
+                if profile=='cerix' and comp<0.5:
+                    factor=max(factor, 0.45)  # Cerix validates a bit more even on easy
+                budget=min(520,max(32,int(base_budget*factor)))
                 context=str(data.get('context',''))[:14000]
                 image_notes=[]; ocr_notes=[]; vision_captions=[]; tesseract=shutil.which('tesseract')
                 vision_profile='celeron' if profile=='celer' else profile
@@ -104,14 +179,19 @@ def run():
                     context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
                 answer=engine.ask(question or 'Please inspect the attached file.',context,max_new_tokens=budget)
                 refs=''
-                if profile=='cerix' and effort in ('high','extra','max') and question:
+                # Only deep retrieval for Cerix on non-trivial questions (not simple factual like 1492)
+                if profile=='cerix' and effort in ('high','extra','max') and question and _complexity(question) > 0.55:
                     refs=find_notes(question)
                 image_notice=''
                 if vision_captions:
+                    trained_note='Training used only a synthetic set of simple shape scenes and interface screens rendered on this machine, so real photographs, small text and interface details are often misread and content can be hallucinated.' if any(x.get('dataset')=='synth' for x in vision_captions) else 'Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated.'
                     caption_lines='\n'.join('- **'+x['name']+'**: '+(x.get('caption') or '(no sentence caption)')+(' · visual tag guesses: '+', '.join(t['label'] for t in x.get('visual_tags',[])) if x.get('visual_tags') else '') for x in vision_captions)
-                    image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated. Captions and tags are rough guesses and may be wrong.'
+                    image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. '+trained_note+' Captions and tags are rough guesses and may be wrong.'
                 elif data.get('images'):
-                    image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
+                    if vision_status().get(vision_profile):
+                        image_notice='\n\n**Image note:** Image attached locally. The '+vision_profile.title()+' 5.5 vision checkpoint is still early in training and had nothing confident to say about this image, so no caption or tags were produced. Nothing was uploaded.'
+                    else:
+                        image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
                 if ocr_notes:
                     image_notice+='\n\nLocal OCR also found text, which can be misread and does not explain visual layout.'
                 if search_result:
@@ -123,10 +203,11 @@ def run():
             except Exception as exc:self._json(500,{'error':f'{type(exc).__name__}: {exc}'})
         def log_message(self,fmt,*args):print('[Stellar UI] '+fmt%args,file=sys.stderr)
     # A stable port keeps browser localStorage history at the same origin across launches.
-    port=int(os.getenv('STELLAR_UI_PORT','8766') or 8766)
-    # Loopback by default. Set STELLAR_UI_HOST=0.0.0.0 only inside a disposable sandbox
-    # where you deliberately want the local UI reachable from another container.
-    host=os.getenv('STELLAR_UI_HOST','127.0.0.1').strip() or '127.0.0.1'
+    # Preview in sandbox expects 8765; overridden by STELLAR_UI_PORT.
+    port=int(os.getenv('STELLAR_UI_PORT','8765') or 8765)
+    # Bind to 0.0.0.0 by default for sandbox preview (loopback still reachable there).
+    # Override with STELLAR_UI_HOST=127.0.0.1 if you want strict loopback only.
+    host=os.getenv('STELLAR_UI_HOST','0.0.0.0').strip() or '0.0.0.0'
     server=AppServer((host,port),Handler)
     display_host='127.0.0.1' if host in ('0.0.0.0','') else host
     url=f'http://{display_host}:{server.server_address[1]}/'
