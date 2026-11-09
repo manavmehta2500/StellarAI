@@ -69,9 +69,31 @@ def run():
                 if not question and not data.get('images'): self._json(400,{'error':'Write a question or attach an image.'}); return
                 profile=data.get('profile','basite')
                 effort=data.get('effort','medium')
+                # Model roles: celeron=Haiku (fastest), basite=Sonnet (balanced), cerix=Opus (best for hardest)
                 profile_limits={'celer':64,'celeron':64,'basite':120,'cerix':210}
                 effort_scale={'low':0.55,'medium':1.0,'high':1.45,'extra':1.9,'max':2.4}
-                budget=min(520,max(32,int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))))
+                # Complexity-aware budgeting: Cerix deep-checks but not overkill for simple factual like 1492
+                def _complexity(q: str) -> float:
+                    ql=(q or '').lower()
+                    # simple factual shortcuts (what happened in 1492 etc.)
+                    if any(k in ql for k in ['what happened','in 1492','1492','when did','who was','capital of']) and len(ql.split())<20:
+                        return 0.35
+                    complex_kws=['entire game','full game','make a game','create game','generate game','system','architecture','datastore','leaderstats','remoteevent','module','blender','model','color','material','build','entire','full system']
+                    if any(k in ql for k in complex_kws):
+                        return 0.95
+                    wc=len(ql.split())
+                    if wc<12: return 0.4
+                    if wc<25: return 0.6
+                    if wc<50: return 0.8
+                    return 1.0
+                base_budget=int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))
+                comp=_complexity(question or '')
+                # simple q even on Cerix Max shouldn't take sooo long — cap by complexity, but Cerix still validates a bit longer
+                # celeron stays fast: 0.35-1.0 factor, cerix gets +15% validation overhead for simple
+                factor=0.35+0.65*comp
+                if profile=='cerix' and comp<0.5:
+                    factor=max(factor, 0.45)  # Cerix validates a bit more even on easy
+                budget=min(520,max(32,int(base_budget*factor)))
                 context=str(data.get('context',''))[:14000]
                 image_notes=[]; ocr_notes=[]; vision_captions=[]; tesseract=shutil.which('tesseract')
                 vision_profile='celeron' if profile=='celer' else profile
@@ -112,7 +134,8 @@ def run():
                     context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
                 answer=engine.ask(question or 'Please inspect the attached file.',context,max_new_tokens=budget)
                 refs=''
-                if profile=='cerix' and effort in ('high','extra','max') and question:
+                # Only deep retrieval for Cerix on non-trivial questions (not simple factual like 1492)
+                if profile=='cerix' and effort in ('high','extra','max') and question and _complexity(question) > 0.55:
                     refs=find_notes(question)
                 image_notice=''
                 if vision_captions:

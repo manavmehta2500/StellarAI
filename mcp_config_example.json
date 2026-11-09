@@ -2,7 +2,13 @@
   "mcpServers": {
     "stellar": {
       "command": "C:\\Users\\YOURNAME\\path\\StellarMCP.exe",
-      "args": []
+      "args": [],
+      "description": "Stellar 5.5 local — auto-connects to Roblox Studio + supports multiple clients"
+    },
+    "blender": {
+      "command": "blender-mcp",
+      "args": [],
+      "description": "Example: Blender MCP alongside Stellar — both run simultaneously via standard MCP"
     }
   }
 }
