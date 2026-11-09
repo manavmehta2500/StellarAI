@@ -221,9 +221,18 @@ def run():
                         self.wfile.write(line.encode('utf-8'))
                         self.wfile.flush()
                     try:
-                        # Thinking open
+                        # Thinking open — natural, not technical, like Claude/Arena
                         sse('thinking_open', {'text':'Thinking...'})
-                        sse('thinking', {'text': f'Analyzing with {profile.title()} 5.5 ({effort}), complexity {comp:.2f}, budget {budget} tokens'})
+                        ql = (question or '').lower().strip()
+                        is_greeting = ql in ["hi","hello","hey","hey there","hi there","hiya","yo","sup"] or (ql in ["hi!","hello!","hey!"] )
+                        if is_greeting:
+                            sse('thinking', {'text': "User greeted — keep it short, warm, and ask how I can help. No tools needed."})
+                        elif comp < 0.45:
+                            sse('thinking', {'text': "Straightforward message — understand intent and reply directly, no extra reasoning needed."})
+                        elif comp > 0.75:
+                            sse('thinking', {'text': "This needs a bit more thought — consider the request, check context, plan the response."})
+                        else:
+                            sse('thinking', {'text': "Understand what user wants and craft a helpful answer."})
                         # Vision / OCR as tool
                         tesseract=__import__('shutil').which('tesseract')
                         vision_profile='celeron' if profile=='celer' else profile
@@ -244,9 +253,9 @@ def run():
                                 sse('tool', {'name':'vision','status':'error','text':str(exc)})
                         if image_notes or ocr_notes:
                             context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
-                        # Web search as tool
+                        # Web search as tool — skip for greetings like hi
                         search_result=''
-                        if data.get('web_search') and question:
+                        if data.get('web_search') and question and not is_greeting:
                             sse('tool', {'name':'search','status':'running','text':f'Searching web for: {question[:60]}...'})
                             search_result=search_web(question)
                             if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):
@@ -358,7 +367,9 @@ def run():
                         except Exception:pass
                 if image_notes or ocr_notes:context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
                 search_result=''
-                if data.get('web_search') and question:
+                # Skip web search for simple greetings
+                _is_greet2 = question.strip().lower() in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","hi!","hello!","hey!"]
+                if data.get('web_search') and question and not _is_greet2:
                     # Only the explicit question is sent to public search; no memory, code, or project context.
                     search_result=search_web(question)
                     if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):

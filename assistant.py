@@ -54,22 +54,33 @@ class LocalAssistant:
         is_simple = any(k in ql for k in ['what happened','in 1492','1492','when did','who was','capital of']) and len(ql.split())<20
         is_complex = any(k in ql for k in ['entire game','full game','make a game','create game','generate game','system','architecture','datastore','leaderstats','remoteevent','module','blender','model','color','material','build','entire'])
         comp = "simple factual" if is_simple else ("complex system" if is_complex else "general")
-        # Thinking preamble — like Claude's thinking block
+        # Thinking preamble — natural like Claude/Arena, not meta model talk
         yield {"type":"thinking_open","text":"Thinking..."}
-        if self.model is None:
-            yield {"type":"thinking","text":f"Local retrieval mode — model not trained yet. Nearest example score {score:.2f}"}
+        # Natural thinking — what Claude actually thinks, not system internals
+        q_clean = ql.strip()
+        is_greeting = q_clean in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","howdy"] or (len(q_clean.split())<=2 and q_clean in ["hi!","hello!","hey!"])
+        if is_greeting:
+            yield {"type":"thinking","text":"User said hi — simple greeting, no tools needed. Just respond warmly, brief, and ask how I can help."}
+        elif is_simple:
+            yield {"type":"thinking","text":"Straightforward factual question — recall the answer directly, keep it concise, no need for complex reasoning."}
+        elif is_complex:
+            yield {"type":"thinking","text":"This is a more involved request — break down what user wants, consider steps and structure, check if I have relevant offline notes, then craft a clear answer."}
         else:
-            yield {"type":"thinking","text":f"Complexity: {comp} (Cerix=Opus, Basite=Sonnet, Celeron=Haiku). Budget {max_new_tokens} tokens"}
-            if example:
-                yield {"type":"thinking","text":f"Found near example score {score:.2f}: \"{example['user'][:60]}...\""}
-        # Simulate tool bash/search if needed
-        if any(k in ql for k in ['search','web','roblox','luau']):
-            yield {"type":"tool","name":"search","status":"running","text":"Searching offline notes..."}
-            _time.sleep(0.15)
-            notes=find_notes(question)[:600]
-            yield {"type":"tool","name":"search","status":"done","text":f"Found {len(notes)} chars of references"}
-            _time.sleep(0.05)
+            # General case — think about intent
+            if len(question.split())<5:
+                yield {"type":"thinking","text":"Short message — understand intent, keep reply natural and helpful, don't over-explain."}
+            else:
+                yield {"type":"thinking","text":"Understand what user is asking, pull relevant context, plan a helpful response."}
+        # Only show retrieval thinking when actually useful, not for greetings
+        if not is_greeting and example and score>0.30:
+            yield {"type":"thinking","text":f"Found relevant local notes that might help — will use them if useful."}
         yield {"type":"thinking_close","text":"Done thinking"}
+        # Quick greeting bypass — don't waste search/retrieval on hi
+        if is_greeting:
+            greet = "Hey! 👋 I'm Stellar — your local assistant. How can I help today?"
+            for chunk in self._stream_text(greet): yield {"type":"token","text":chunk}
+            yield {"type":"done","text":""}
+            return
         # Now produce answer — reuse ask logic but stream tokens
         # For near-duplicate FAQ, stream the curated answer
         if self.model is not None and example and score>=0.58:
@@ -124,10 +135,10 @@ class LocalAssistant:
                 piece=decode([nxt])
                 buffer+=piece
                 # Yield on word boundaries for natural typing
-                if piece in (" ", "\n") or len(buffer)>12:
+                if piece in (" ", "\n") or len(buffer)>16:
                     yield {"type":"token","text":buffer}
                     buffer=""
-                    _time.sleep(0.008)  # typing speed ~ like Claude
+                    _time.sleep(0.002)  # faster, smoother like Claude — was 0.008
             if buffer:
                 yield {"type":"token","text":buffer}
         result=decode(generated).strip()
@@ -156,8 +167,8 @@ class LocalAssistant:
         yield {"type":"done","text":""}
         return
 
-    def _stream_text(self, text, chunk=8):
-        # Helper to stream curated text word-by-word for typing effect
+    def _stream_text(self, text, chunk=18):
+        # Helper to stream curated text word-by-word — faster & smoother like Claude
         import time as _t
         words=text.split(" ")
         buf=""
@@ -166,7 +177,7 @@ class LocalAssistant:
             if len(buf)>=chunk or w.endswith("\n"):
                 yield buf
                 buf=""
-                _t.sleep(0.006)
+                _t.sleep(0.0015)  # was 0.006 — much smoother
         if buf: yield buf
 
     def ask(self, question:str, context:str='', max_new_tokens:int=1200) -> str:

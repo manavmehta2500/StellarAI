@@ -1,9 +1,9 @@
 {
-  "version": "5.0.0",
+  "version": "5.0.1",
   "name": "Stellar 5",
   "released": "2026-11-09",
-  "notes": "Stellar 5 — clean base. All prior work imported: Claude/Arena streaming, fixed app download (pypi.org), MCP 17 tools + Studio bridge, top-right training dropdown with Cerix Best, spare-CPU indefinite training, auto-update. Patch fixes will be 5.0.1, 5.0.2; next feature bump when you say so → 5.1.0, 6.0.0. Same tag is overwritten when you say 'save' and app wasn't working.",
+  "notes": "Patch 5.0.1 — fixed hi greeting (no web search spam), natural Claude-like thinking (no model internals), faster smoother streaming like Claude/Arena, improved layout polish. Cerix still training indefinitely (auto-restart).",
   "min_supported": "5.0.0",
-  "download": "https://github.com/manavmehta2500/StellarAI/releases/tag/v5.0.0",
+  "download": "https://github.com/manavmehta2500/StellarAI/releases/tag/v5.0.1",
   "changelog": "https://github.com/manavmehta2500/StellarAI/blob/main/CHANGELOG.md"
 }
