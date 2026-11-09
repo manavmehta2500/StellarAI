@@ -27,6 +27,39 @@ try:
 except Exception:
     _updater=None
 
+# Training control — community training uses spare CPU/RAM, pauses for Roblox, pushes to GitHub
+TRAIN_STOP_FILE = pathlib.Path("/home/user/STOP_TRAINING")
+TRAIN_LOG_FILE = pathlib.Path("/home/user/StellarAI/cerix_long.log")
+TRAIN_PID_FILE = pathlib.Path("/tmp/cerix_pid.txt")
+def training_status():
+    running=False
+    pid=None
+    try:
+        # check pid file
+        if TRAIN_PID_FILE.exists():
+            pid=int(TRAIN_PID_FILE.read_text().strip())
+            import os, signal
+            try:
+                os.kill(pid, 0)
+                running=True
+            except:
+                running=False
+        # also check pgrep
+        if not running:
+            import subprocess
+            out=subprocess.check_output(["pgrep","-f","train_vision_v2"], text=True, errors="ignore", timeout=3)
+            if out.strip():
+                running=True
+                pid=int(out.strip().split()[0])
+    except: pass
+    log_tail=""
+    try:
+        if TRAIN_LOG_FILE.exists():
+            log_tail="\n".join(TRAIN_LOG_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()[-8:])
+    except: pass
+    return {"running":running, "pid":pid, "stop_exists": TRAIN_STOP_FILE.exists(), "log_tail": log_tail, "profile":"cerix", "mode":"indefinite until STOP"}
+
+
 class AppServer(ThreadingHTTPServer):
     daemon_threads=True
     allow_reuse_address=True
@@ -69,7 +102,6 @@ def run():
                 self._json(200,_updater.check_remote_version(force=True))
             elif route=='/api/do_update':
                 if not _updater: self._json(200,{'ok':False,'message':'Updater not available'}); return
-                # Do update in background thread to not block
                 import threading
                 result={}
                 def _run():
@@ -81,6 +113,8 @@ def run():
                     self._json(200,{'ok':False,'message':'Update timed out after 90s — check logs, try again'})
                 else:
                     self._json(200,result)
+            elif route=='/api/training/status':
+                self._json(200, training_status())
             else:self.send_error(404)
         def do_OPTIONS(self):
             self.send_response(204)
@@ -109,6 +143,43 @@ def run():
                     def _run(): result.update(_updater.do_update())
                     t=threading.Thread(target=_run, daemon=True); t.start(); t.join(timeout=90)
                     self._json(200, result if result else {'ok':False,'message':'Update timed out — try again'}); return
+                if route=='/api/training/start':
+                    import subprocess, os
+                    # remove STOP file to allow indefinite run
+                    try: TRAIN_STOP_FILE.unlink(missing_ok=True)
+                    except: pass
+                    st=training_status()
+                    if st['running']:
+                        self._json(200,{"ok":True,"message":"Already training","status":st}); return
+                    # start indefinite training in background
+                    py = os.environ.get("PY") or str((ROOT/".venv/bin/python")) if (ROOT/".venv/bin/python").exists() else sys.executable
+                    log_path = str(TRAIN_LOG_FILE)
+                    # ensure last.pt not blocking (v1 vs v3 mismatch)
+                    for prof in ["cerix","basite","celeron"]:
+                        lp=ROOT/f"vision_models/{prof}/last.pt"
+                        if lp.exists():
+                            try:
+                                import torch
+                                ck=torch.load(str(lp), map_location="cpu")
+                                if ck.get("arch") is None:
+                                    lp.unlink()
+                            except: 
+                                try: lp.unlink()
+                                except: pass
+                    cmd = f"PY={py} LOG={log_path} CHUNK=1000 MAX_HOURS=0 PROFILE=cerix nohup bash tools/cerix_chunks.sh > /tmp/cerix_indef.log 2>&1 & echo $! > {TRAIN_PID_FILE} && sleep 1 && cat /tmp/cerix_indef.log"
+                    subprocess.Popen(cmd, shell=True, cwd=str(ROOT))
+                    # also start checkpoint committer if not running
+                    try:
+                        out=subprocess.check_output(["pgrep","-f","checkpoint_commit"], text=True)
+                        if not out.strip():
+                            subprocess.Popen(f"LOG={ROOT/'checkpoint_commit.log'} INTERVAL=1200 nohup bash tools/checkpoint_commit.sh > /tmp/checkpoint_committer.log 2>&1 &", shell=True, cwd=str(ROOT))
+                    except: pass
+                    self._json(200,{"ok":True,"message":"Started indefinite training (until you say stop) — uses spare CPU/RAM, pauses for Roblox, pushes to GitHub so everyone gets smarter","status":training_status()}); return
+                if route=='/api/training/stop':
+                    try: TRAIN_STOP_FILE.write_text("stopped by user", encoding="utf-8")
+                    except: pass
+                    # also try to kill gracefully? just let chunk finish and exit
+                    self._json(200,{"ok":True,"message":"Training will stop after current chunk (creates STOP file) — message me to resume","status":training_status()}); return
                 if route!='/api/ask':self._json(404,{'error':'Unknown endpoint'}); return
                 question=str(data.get('question','')).strip()[:3000]
                 if not question and not data.get('images'): self._json(400,{'error':'Write a question or attach an image.'}); return
