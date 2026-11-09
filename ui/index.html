@@ -23,6 +23,7 @@
 <div class="plusMenu popover" id="plusMenu"><button class="menuItem" id="uploadAction"><span class="menuIcon">♧</span><span class="menuLabel">Upload or add files</span><span class="menuHint">Ctrl+U</span></button><button class="menuItem" id="screenshotAction"><span class="menuIcon">▣</span><span class="menuLabel">Take a screenshot</span></button><div class="menuItem" id="addProjectItem" tabindex="0"><span class="menuIcon">▱</span><span class="menuLabel">Add to project</span><span class="rightArrow">›</span><div class="submenu" id="projectSubmenu"><input class="subSearch" id="projectSearch" placeholder="Search or create a project"><div class="subList" id="projectMenuList"></div><button class="subItem subNew" id="newProjectFromMenu">＋ &nbsp;New project</button></div></div><div class="divider"></div><button class="menuItem" id="webToggle" title="Searches public web results using only the typed question, never your attachments or saved memory."><span class="menuIcon">◎</span><span class="menuLabel">Web search</span><span class="checkmark" id="webCheck">✓</span></button><button class="menuItem" id="memoryToggle" title="Save a note by saying Remember that…; use Forget… to remove one. Stored locally across chats."><span class="menuIcon">♧</span><span class="menuLabel">Memory</span><span class="checkmark" id="memoryCheck">✓</span></button></div>
 <div class="modelPop popover" id="modelPop"><div class="modelTitle">Choose model</div><div class="modelSub">Local presets · no paid plan or cloud model</div><div id="profileOptions"></div><div class="divider"></div><div class="menuItem" id="effortRow" tabindex="0"><span class="menuIcon">◈</span><span class="menuLabel">Effort</span><span id="effortSummary" style="color:#aaa;font-size:12px"></span><span class="rightArrow">›</span><div class="submenu" id="effortSubmenu"><div id="effortOptions"></div></div></div><div class="divider"></div><div class="profileNote">These presets share the same small, locally trained checkpoint. They adjust response budget and retrieval—not frontier-model ability.</div></div>
 <div class="sortMenu" id="sortMenu"><div class="sortRow"><span>Group by</span><span id="groupSummary">None</span><span>›</span></div><div class="sortRow"><span>Sort by</span><span id="sortSummary">Last activity</span><span>›</span></div><div class="sortSub" id="sortSub"></div></div>
+<div class="popover" id="trainPop" style="right:14px;top:56px;width:420px;padding:12px;max-height:70vh;overflow:auto"><div style="font:600 14px var(--serif);margin-bottom:6px">Training processes</div><div id="trainPopStatus" style="font-size:11px;color:#aaa;line-height:1.5;margin-bottom:8px">Checking…</div><div id="trainPopCerix" style="font-size:11px;color:#ddd;background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:8px;white-space:pre-wrap;line-height:1.4">Cerix Best: loading…</div><div id="trainPopLog" style="font:11px/1.4 monospace;color:#aaa;background:#111;border:1px solid #333;border-radius:8px;padding:8px;white-space:pre-wrap;max-height:180px;overflow:auto"></div><div style="display:flex;gap:8px;margin-top:10px"><button id="trainPopStart" style="flex:1;height:32px;border:0;border-radius:8px;background:#3a3a3a;color:#eee;font-size:12px">Start</button><button id="trainPopStop" style="flex:1;height:32px;border:0;border-radius:8px;background:#3a3a3a;color:#eee;font-size:12px">Stop after chunk</button><button id="trainPopRefresh" style="height:32px;padding:0 12px;border:1px solid #444;border-radius:8px;background:#262626;color:#ccc;font-size:12px">Refresh</button></div><div style="font-size:10px;color:#888;margin-top:8px">Cerix 5.5 is the strongest local vision model — uses spare RAM/CPU, pauses for Roblox, pushes <code>best.pt</code> to GitHub so everyone gets smarter. Bottom toggle also controls it.</div></div>
 </main></div>
 <input type="file" id="fileInput" multiple hidden>
 <div class="overlay" id="searchOverlay"><div class="modal"><div class="modalHeader"><span style="color:#aaa">⌕</span><input class="modalSearch" id="searchInput" placeholder="Search chats or projects"><button class="modalClose" id="searchClose">×</button></div><div class="modalTabs"><button class="tab active" data-tab="all">All</button><button class="tab" data-tab="chats">Chats</button><button class="tab" data-tab="projects">Projects</button></div><div class="modalContent" id="searchContent"></div><div class="searchAction"><button class="sortChoice" id="searchNewChat">＋ &nbsp;New chat</button><div style="padding:3px 10px">Searches only your local chat and project titles/content.</div></div></div></div>
@@ -239,8 +240,8 @@ $('#fileInput').onchange=e=>{stageFiles(e.target.files);e.target.value=''};$('#s
  $('#projectCreate').onclick=commitProject;$('#projectCancel').onclick=()=>$('#projectOverlay').classList.remove('show');$('#projectClose').onclick=()=>$('#projectOverlay').classList.remove('show');$('#projectOverlay').onclick=e=>{if(e.target.id==='projectOverlay')$('#projectOverlay').classList.remove('show')};$('#projectNameInput').onkeydown=e=>{if(e.key==='Enter')commitProject()};
  $('#searchClose').onclick=()=>$('#searchOverlay').classList.remove('show');$('#searchOverlay').onclick=e=>{if(e.target.id==='searchOverlay')$('#searchOverlay').classList.remove('show')};$('#searchInput').oninput=renderSearchResults;$$('.tab').forEach(b=>b.onclick=()=>openSearchTab(b.dataset.tab));$('#searchNewChat').onclick=()=>{$('#searchOverlay').classList.remove('show');newChat()};
  $('#sortMenu').querySelectorAll('.sortRow')[0].onclick=()=>showSortSub('group');$('#sortMenu').querySelectorAll('.sortRow')[1].onclick=()=>showSortSub('sort');
- document.addEventListener('click',e=>{if(!e.target.closest('#plusMenu')&&!e.target.closest('#plusButton'))attachMenu(false);if(!e.target.closest('#modelPop')&&!e.target.closest('#modelButton'))$('#modelPop').classList.remove('show');if(!e.target.closest('#sortMenu')&&!e.target.closest('#filtersBtn')&&!e.target.closest('#allFilter')){$('#sortMenu').classList.remove('show');$('#sortSub').classList.remove('show')}});
- document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='u'){e.preventDefault();$('#fileInput').click()}if(e.key==='Escape'){attachMenu(false);$('#modelPop').classList.remove('show');$('#searchOverlay').classList.remove('show');$('#projectOverlay').classList.remove('show')}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#plusMenu')&&!e.target.closest('#plusButton'))attachMenu(false);if(!e.target.closest('#modelPop')&&!e.target.closest('#modelButton'))$('#modelPop').classList.remove('show');if(!e.target.closest('#sortMenu')&&!e.target.closest('#filtersBtn')&&!e.target.closest('#allFilter')){$('#sortMenu').classList.remove('show');$('#sortSub').classList.remove('show')}if(!e.target.closest('#trainPop')&&!e.target.closest('#trainTop')){const tp=document.getElementById('trainPop'); if(tp) tp.classList.remove('show');}});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='u'){e.preventDefault();$('#fileInput').click()}if(e.key==='Escape'){attachMenu(false);$('#modelPop').classList.remove('show');$('#searchOverlay').classList.remove('show');$('#projectOverlay').classList.remove('show'); const tp=document.getElementById('trainPop'); if(tp) tp.classList.remove('show');}});
  document.addEventListener('paste',e=>{let fs=[...(e.clipboardData?.files||[])];if(fs.length)stageFiles(fs)});document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer?.files?.length)stageFiles(e.dataTransfer.files)});
 }
 initEvents();$$('.suggestion[data-prompt]').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;$('#prompt').focus();resizePrompt()});if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});load();updateIdentity();fetch('/api/status').then(r=>r.json()).then(s=>{visionMeta=Object.fromEntries((s.vision_models||[]).map(m=>[m.id,m]));visionStatus=Object.fromEntries((s.vision_models||[]).map(m=>[m.id,!!m.ready]));if(!Object.keys(visionStatus).length&&s.vision)visionStatus=s.vision;renderModelMenu();$('#modelFoot').textContent=(modelInfo[prefs.model].name)+' · '+effortName(prefs.effort);if(s.version) {let ub=s.update; applyUpdateUI({local:s.version, remote: ub?.remote||s.version, up_to_date: ub ? ub.up_to_date : true, update_available: ub ? ub.update_available : false}); } if(!s.trained)toast('Model checkpoint not loaded; local search is still available')}).catch(()=>{});
@@ -276,10 +277,43 @@ function toggleTraining(){
 }
 document.getElementById('trainToggle')?.addEventListener('change', toggleTraining);
 document.getElementById('trainBar')?.addEventListener('click', e=>{ if(e.target.id!=='trainToggle' && !e.target.closest('label')) checkTraining(); });
-document.getElementById('trainTop')?.addEventListener('click', checkTraining);
-// Check on open like update bar
-checkTraining();
-setInterval(checkTraining, 10000);
+function renderTrainPop(st){
+  const sEl=document.getElementById('trainPopStatus'), cEl=document.getElementById('trainPopCerix'), lEl=document.getElementById('trainPopLog');
+  if(!st) return;
+  if(sEl) sEl.innerHTML = (st.running?'<span style="color:#3dd68c">● Running</span>':'<span style="color:#888">● Paused</span>') + ` — ${esc(st.profile||'cerix')} · ${esc(st.mode||'')} · pid ${st.pid||'—'}${st.stop_exists?' · STOP file exists — will stop after chunk':''}`;
+  if(lEl) lEl.textContent = st.log_tail || '(no log yet)';
+  // Cerix Best details from visionMeta
+  if(cEl){
+    const m=visionMeta['cerix']||{};
+    if(!m || !m.ready) cEl.textContent = 'Cerix Best: checkpoint not ready yet — still training. Will appear as vision_models/cerix/best.pt (21M currently) and is auto-pushed to GitHub.';
+    else {
+      let lines=[`Celeron/Basite/Cerix Best checkpoints — local on this device:`];
+      for(let k of ['celeron','basite','cerix']){
+        const vm=visionMeta[k]||{};
+        lines.push(`${k} 5.5: ${vm.ready?'ready':'missing'}${vm.params?' · '+(vm.params/1e6).toFixed(1)+'M':''}${vm.image_size?' · '+vm.image_size+'px':''}${vm.steps?' · '+Number(vm.steps).toLocaleString()+' steps':''}${typeof vm.token_accuracy==='number'?' · word acc '+Math.round(vm.token_accuracy*100)+'%':''}${typeof vm.tag_f1==='number'?' · tag F1 '+vm.tag_f1.toFixed(2):''}`);
+      }
+      lines.push(''); lines.push('Selected: '+ (modelInfo[prefs.model]?.name||prefs.model) + ' 5.5');
+      cEl.textContent=lines.join('\n');
+    }
+  }
+}
+function updateTrainUIWithPop(st){
+  updateTrainUI(st);
+  renderTrainPop(st);
+}
+function checkTrainingWithPop(){fetch('/api/training/status').then(r=>r.json()).then(s=>updateTrainUIWithPop(s)).catch(()=>{});}
+document.getElementById('trainTop')?.addEventListener('click', (e)=>{
+  e.stopPropagation();
+  const pop=document.getElementById('trainPop');
+  if(pop) pop.classList.toggle('show');
+  checkTrainingWithPop();
+});
+document.getElementById('trainPopRefresh')?.addEventListener('click', checkTrainingWithPop);
+document.getElementById('trainPopStart')?.addEventListener('click', ()=>{ fetch('/api/training/start',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(res=>{toast(res.message||'Started'); checkTrainingWithPop();}); });
+document.getElementById('trainPopStop')?.addEventListener('click', ()=>{ fetch('/api/training/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(res=>{toast(res.message||'Stopping'); checkTrainingWithPop();}); });
+// Check on open like update bar (also populates Cerix Best dropdown)
+checkTrainingWithPop();
+setInterval(()=>{ const pop=document.getElementById('trainPop'); if(pop && pop.classList.contains('show')) checkTrainingWithPop(); else checkTraining(); }, 10000);
 // Poll every hour in background
 setInterval(()=>fetch('/api/version').then(r=>r.json()).then(v=>{if(v.update) applyUpdateUI({local:v.version, remote:v.update.remote||v.version, up_to_date:v.update.up_to_date, update_available:v.update.update_available});}), 3600000);
 </script></body></html>
