@@ -13,7 +13,7 @@ if errorlevel 1 (
   echo First launch: installing the CPU-only PyTorch runtime. This download may take a while.
   py -3 -m pip install --upgrade pip
   if errorlevel 1 goto install_failed
-  py -3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+  py -3 -m pip install torch --index-url https://pypi.org/simple
   if errorlevel 1 goto install_failed
 )
 py -3 -c "import PIL, numpy" >nul 2>nul
