@@ -1,9 +1,9 @@
 {
-  "version": "5.5.0",
-  "name": "Stellar 5.5.0",
+  "version": "5.6.0",
+  "name": "Stellar 5.6.0",
   "released": "2026-11-09",
-  "notes": "Cerix adaptive effort + multi-client MCP bridge, auto-update, community training",
-  "min_supported": "5.4.0",
-  "download": "https://github.com/manavmehta2500/StellarAI/releases",
+  "notes": "Streaming like Claude/Arena — typing, thinking, bash/tools, auto-close; smarter Cerix/Basite/Celeron (10.9M/5.4M/2.8M) + better UI; indefinite spare-CPU training & auto-update",
+  "min_supported": "5.5.0",
+  "download": "https://github.com/manavmehta2500/StellarAI/releases/tag/v5.6.0",
   "changelog": "https://github.com/manavmehta2500/StellarAI/blob/main/CHANGELOG.md"
 }

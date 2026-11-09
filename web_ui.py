@@ -178,8 +178,124 @@ def run():
                 if route=='/api/training/stop':
                     try: TRAIN_STOP_FILE.write_text("stopped by user", encoding="utf-8")
                     except: pass
-                    # also try to kill gracefully? just let chunk finish and exit
                     self._json(200,{"ok":True,"message":"Training will stop after current chunk (creates STOP file) — message me to resume","status":training_status()}); return
+                if route=='/api/ask_stream':
+                    # Claude/Arena-style streaming: thinking, tools, tokens, done
+                    import time as _time
+                    question=str(data.get('question','')).strip()[:3000]
+                    if not question and not data.get('images'):
+                        self._json(400,{'error':'Write a question or attach an image.'}); return
+                    profile=data.get('profile','basite')
+                    effort=data.get('effort','medium')
+                    profile_limits={'celer':64,'celeron':64,'basite':120,'cerix':210}
+                    effort_scale={'low':0.55,'medium':1.0,'high':1.45,'extra':1.9,'max':2.4}
+                    def _complexity(q: str) -> float:
+                        ql=(q or '').lower()
+                        if any(k in ql for k in ['what happened','in 1492','1492','when did','who was','capital of']) and len(ql.split())<20:
+                            return 0.35
+                        complex_kws=['entire game','full game','make a game','create game','generate game','system','architecture','datastore','leaderstats','remoteevent','module','blender','model','color','material','build','entire','full system']
+                        if any(k in ql for k in complex_kws):
+                            return 0.95
+                        wc=len(ql.split())
+                        if wc<12: return 0.4
+                        if wc<25: return 0.6
+                        if wc<50: return 0.8
+                        return 1.0
+                    base_budget=int(profile_limits.get(profile,120)*effort_scale.get(effort,1.0))
+                    comp=_complexity(question or '')
+                    factor=0.35+0.65*comp
+                    if profile=='cerix' and comp<0.5:
+                        factor=max(factor, 0.45)
+                    budget=min(520,max(32,int(base_budget*factor)))
+                    context=str(data.get('context',''))[:14000]
+                    # Prepare headers for SSE
+                    self.send_response(200)
+                    self.send_header('Content-Type','text/event-stream; charset=utf-8')
+                    self.send_header('Cache-Control','no-cache')
+                    self.send_header('Connection','keep-alive')
+                    self.send_header('Access-Control-Allow-Origin','*')
+                    self.end_headers()
+                    def sse(evt, payload):
+                        line=f"data: {json.dumps({'type':evt, **payload}, ensure_ascii=False)}\n\n"
+                        self.wfile.write(line.encode('utf-8'))
+                        self.wfile.flush()
+                    try:
+                        # Thinking open
+                        sse('thinking_open', {'text':'Thinking...'})
+                        sse('thinking', {'text': f'Analyzing with {profile.title()} 5.5 ({effort}), complexity {comp:.2f}, budget {budget} tokens'})
+                        # Vision / OCR as tool
+                        tesseract=__import__('shutil').which('tesseract')
+                        vision_profile='celeron' if profile=='celer' else profile
+                        image_notes=[]; ocr_notes=[]; vision_captions=[]
+                        for image in data.get('images',[])[:4]:
+                            name=str(image.get('name','image'))[:100]
+                            sse('tool', {'name':'vision','status':'running','text':f'Captioning {name} with {vision_profile.title()}...'})
+                            try:
+                                visual=caption_image_data(vision_profile, image.get('data',''))
+                                if visual:
+                                    tag_names=', '.join(t['label'] for t in visual.get('visual_tags',[]))
+                                    note=f"Image {name}, {vision_profile.title()} scratch-trained visual caption (experimental): {visual.get('caption','')}; weak visual-tag guesses: {tag_names}"
+                                    image_notes.append(note); vision_captions.append({'name':name,**visual})
+                                    sse('tool', {'name':'vision','status':'done','text':f"{name}: {visual.get('caption','')[:80]}"})
+                                else:
+                                    sse('tool', {'name':'vision','status':'done','text':f"{name}: no confident caption"})
+                            except Exception as exc:
+                                sse('tool', {'name':'vision','status':'error','text':str(exc)})
+                        if image_notes or ocr_notes:
+                            context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
+                        # Web search as tool
+                        search_result=''
+                        if data.get('web_search') and question:
+                            sse('tool', {'name':'search','status':'running','text':f'Searching web for: {question[:60]}...'})
+                            search_result=search_web(question)
+                            if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):
+                                creator=search_live_creator_docs(question)
+                                if creator: search_result+='\n\nRoblox Creator Hub results:\n'+creator
+                            context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
+                            sse('tool', {'name':'search','status':'done','text':f'Found {len(search_result)} chars from web'})
+                            _time.sleep(0.1)
+                        sse('thinking_close', {'text':'Starting generation'})
+                        # Stream tokens from engine.ask_stream
+                        full_answer=""
+                        for evt in engine.ask_stream(question or 'Please inspect the attached file.', context, max_new_tokens=budget):
+                            if evt['type']=='token':
+                                full_answer+=evt['text']
+                                sse('token', {'text':evt['text']})
+                            elif evt['type'] in ('thinking','tool','thinking_open','thinking_close'):
+                                sse(evt['type'], {'text':evt['text'],'name':evt.get('name',''),'status':evt.get('status','')})
+                            elif evt['type']=='done':
+                                sse('done', {'text':''})
+                        # Append extras like vision notice, web results like non-streaming version
+                        extras=""
+                        refs=''
+                        if profile=='cerix' and effort in ('high','extra','max') and question and _complexity(question) > 0.55:
+                            refs=find_notes(question)
+                        image_notice=''
+                        if vision_captions:
+                            trained_note='Training used only a synthetic set of simple shape scenes and interface screens rendered on this machine, so real photographs, small text and interface details are often misread and content can be hallucinated.' if any(x.get('dataset')=='synth' for x in vision_captions) else 'Training used a small subset of the CC BY 4.0 VizWiz caption dataset (everyday photos of people and objects), so scenes, text and interface details may be misread and content can be hallucinated.'
+                            caption_lines='\n'.join('- **'+x['name']+'**: '+(x.get('caption') or '(no sentence caption)')+(' · visual tag guesses: '+', '.join(t['label'] for t in x.get('visual_tags',[])) if x.get('visual_tags') else '') for x in vision_captions)
+                            image_notice='\n\n**Local vision model — experimental**\n'+caption_lines+'\nThese captions came from separate scratch-trained weights for **'+vision_captions[0]['profile'].title()+' 5.5**. '+trained_note+' Captions and tags are rough guesses and may be wrong.'
+                        elif data.get('images'):
+                            if vision_status().get(vision_profile):
+                                image_notice='\n\n**Image note:** Image attached locally. The '+vision_profile.title()+' 5.5 vision checkpoint is still early in training and had nothing confident to say about this image, so no caption or tags were produced. Nothing was uploaded.'
+                            else:
+                                image_notice='\n\n**Image note:** Image attached locally. A scratch-trained vision checkpoint for '+vision_profile.title()+' is not installed yet, so no visual interpretation was produced.'
+                        if ocr_notes:
+                            image_notice+='\n\nLocal OCR also found text, which can be misread and does not explain visual layout.'
+                        if search_result:
+                            extras+='\n\n---\n**Live web results** (shown as retrieved; verify the sources):\n\n'+search_result
+                        if refs and profile=='cerix' and effort in ('high','extra','max'):
+                            extras+='\n\n---\n**Additional local references**\n\n'+refs[:2600]
+                        extras+=image_notice
+                        if extras:
+                            # stream extras as tokens too
+                            for ch in extras.split(' '):
+                                sse('token', {'text': ch+' '})
+                                _time.sleep(0.002)
+                        sse('done', {'full':full_answer+extras, 'profile':profile, 'effort':effort})
+                    except Exception as exc:
+                        sse('error', {'text':f'{type(exc).__name__}: {exc}'})
+                    return
                 if route!='/api/ask':self._json(404,{'error':'Unknown endpoint'}); return
                 question=str(data.get('question','')).strip()[:3000]
                 if not question and not data.get('images'): self._json(400,{'error':'Write a question or attach an image.'}); return
