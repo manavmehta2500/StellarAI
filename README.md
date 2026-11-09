@@ -46,7 +46,7 @@ MCP as an optional integration; Stellar is not a Roblox-only assistant.
 | **OS target** | Windows 10/11 (the UI and MCP server also run on Linux/macOS) |
 | **Dependencies** | Python 3.10+, `torch` (CPU build), `numpy`, `pillow`; `mcp` for the MCP server |
 | **Text model** | 891,904-parameter byte-level Transformer, 512-byte context, 28,800 trained updates |
-| **Vision models** | Three independent CNN + spatial-attention + GRU captioners (Celeron, Basite, Cerix 5.5) |
+| **Vision models** | Three independent encoder + multi-head-attention + GRU captioners, v2 (Celeron, Basite, Cerix 5.5) — 2.8 M / 5.4 M / 10.9 M parameters (Celeron now 2.81 M, v4 with count head) |
 
 Everything runs in two processes at most: a loopback HTTP server for the browser UI, and an
 MCP stdio server when a host such as an MCP client launches it.
@@ -87,17 +87,24 @@ Studio bridge (default `8765`). The server binds `127.0.0.1` unless you explicit
 All three are separate checkpoints with separate configuration and separate training logs.
 They share the same text checkpoint for reasoning; the image work is genuinely independent.
 
-| Profile | Vision parameters | State of the checkpoint | Role |
+| Profile | v2 parameters | Input | Role |
 |---|---|---|---|
-| **Celeron 5.5** | 842,537 (includes the 62-label auxiliary head) | Expanded-data pass finished; 14 epochs / 12,092 updates; best combined validation score 3.85012 at epoch 11 | Smallest and fastest |
-| **Basite 5.5** | 1,961,609 (includes the 62-label auxiliary head) | Initial run plus expanded pass; stopped at epoch 15 (phase epoch 3 of 8); best combined validation score 3.68363 | Default profile in the UI |
-| **Cerix 5.5** | 2,986,267 before its pending auxiliary head | First scratch pass finished: 12 epochs / 5,592 updates; best caption validation loss 3.84553 at epoch 4. The expanded-data continuation and new head have **not** been trained | Largest; priority for the next run |
+| **Celeron 5.5** | 2.79 M | 112 px | Smallest and fastest; runs on a weak laptop |
+| **Basite 5.5** | 5.39 M | 128 px | Default profile in the UI |
+| **Cerix 5.5** | 10.85 M | 144 px | Largest; always gets the longest schedule |
+
+Each profile is a separate encoder + multi-head attention + 2-layer GRU captioner with an
+auxiliary multi-label head, its own vocabulary, its own checkpoint, and its own training log.
+
+The older, smaller v1 checkpoints are preserved untouched in `vision_models/v1/<profile>/`
+together with their logs, and `vision_inference.py` loads either generation by reading the
+`arch` field. Model names never change between generations.
 
 The names `Celeron 5.5`, `Basite 5.5`, and `Cerix 5.5` are fixed product names.
 
-**No training process is running.** The checkpoints are the saved results of earlier runs.
-Resuming needs the CC BY 4.0 VizWiz subset, which is not bundled (2.44 GB); see
-[Training and rebuilding](#training-and-rebuilding).
+See [`TRAINING_V2.md`](TRAINING_V2.md) for the corpus, schedules, metrics, and exactly how far
+these models can be trusted. Current measured results are in
+[`VISION_TRAINING_REPORT.md`](VISION_TRAINING_REPORT.md).
 
 ## Features
 
@@ -117,6 +124,9 @@ Resuming needs the CC BY 4.0 VizWiz subset, which is not bundled (2.44 GB); see
 - **Studio bridge + plugin** — loopback HTTP bridge and a Studio dock panel for the optional
   Roblox workflow.
 - **Windows build** — `build_windows.bat` produces `Stellar.exe` and `StellarMCP.exe`.
+- **Local vision training** — `train_vision_v2.py` (or `train_vision.cmd`) trains any profile
+  from random weights on procedurally rendered scenes and interface mockups, with resume,
+  EMA, beam-search decoding and held-out evaluation. Interrupting it never loses progress.
 
 ## MCP tools
 
@@ -185,11 +195,17 @@ There is no account, no key, no usage metering, and no remote logging. See
 - For general coding and design questions, the useful output usually comes from the
   bundled reference notes. When a neural draft looks unreliable, Stellar says so and shows
   retrieval results instead of presenting invented code as working code.
-- The vision profiles are real image-conditioned models with poor, unreliable output. In a
-  local test on three user-interface screenshots (kept private), Celeron and Basite
-  produced captions such as *"A white piece of paper with a red and white label"* and weak
-  tags such as `table, box, package`; Cerix produced no caption at all. These are interface
-  screenshots, so the failure is expected: the training data is everyday photography.
+- The vision profiles are real image-conditioned models trained from random weights on a
+  **procedural** corpus (shape scenes and generated interface mockups), not on photographs.
+  Measured on 400 held-out images from that corpus, teacher-forced token accuracy is 90 % (Celeron, v4), 89 % (Basite) and 89 % (Cerix), with tag F1 0.92 / 0.93 / 0.94 and exact whole-caption match 0.13 / 0.13 / 0.11. Celeron v4 adds a 6-noun count head (0.842 head accuracy, caption count accuracy 0.633 vs 0.532 before). Interface images come out right in structure — *"A dark list view with
+  4 rows and gray text"* — and wrong in one detail: the theme, or the number of rows, fields or
+  buttons. Shape scenes are weaker still: fluent sentences, often the wrong object or attribute.
+  Basite is the most reliable captioner end to end and counts rows and fields far better than the
+  other two; Celeron has the lowest loss but the most generic captions; Cerix has the best tags and
+  the most capacity left. The v1 checkpoints, which were trained on everyday photos, produced
+  captions such as *"A white piece of paper with a red and white label"* for an interface
+  screenshot. Both generations are unreliable on real screenshots; do not treat a caption as fact.
+  Numbers, method and the limits of the measurement are in `VISION_TRAINING_REPORT.md`.
 - Never treat any caption, tag, or generated snippet as verified. Review and test
   everything.
 
@@ -203,7 +219,11 @@ python train.py --steps 14400 --batch-size 4 --context 512 --qa-repeats 60
 
 # vision profiles: fetch the licensed subset first (about 2.44 GB, byte-range download)
 python prepare_vizwiz_subset.py --count 5000 --workers 4
-python train_vision.py --resume --continue-epochs celeron=0,basite=5,cerix=24
+python train_vision_v2.py --plan --resume          # v2, procedural corpus, no downloads
+python train_vision_v2.py --profile cerix --resume --steps 6000
+python evaluate_vision_v2.py --count 12            # held-out report
+# or, with the licensed photos restored:
+python train_vision_v2.py --profile cerix --data vizwiz --resume
 ```
 
 On Windows use `train_model.cmd`, `train_vision.cmd`, and `continue_vision.cmd`. Vision
@@ -227,13 +247,17 @@ release ZIP. Restore it only when you intend to train; see
 ├── bridge.py                loopback HTTP bridge for the Studio plugin
 ├── RobloxStudioPlugin.lua   optional Studio dock panel
 ├── mcp_server.py            MCP server (Stellar)
-├── vision_model.py          CNN + spatial attention + GRU captioner
-├── train_vision.py          independent per-profile training with resume
-├── vision_inference.py      local caption inference and profile status
-├── evaluate_vision.py       held-out caption smoke test
+├── vision_model.py          v2 encoder + multi-head attention + GRU captioner (v1 kept too)
+├── synth_data.py            procedural scenes and interface mockups with exact labels
+├── train_vision_v2.py       long-run per-profile trainer: EMA, cosine LR, resume, beam eval
+├── vision_inference.py      local caption inference, checkpoint metadata, profile status
+├── evaluate_vision_v2.py    held-out evaluation, or your own image folder
+├── train_vision.py          original v1 trainer (kept for the archived checkpoints)
+├── evaluate_vision.py       original held-out photo smoke test
 ├── prepare_vizwiz_subset.py reproducible dataset subset downloader
 ├── model.pt                 text checkpoint (28,800 updates)
-├── vision_models/           celeron/, basite/, cerix/ — best.pt, last.pt, logs, vocab.json
+├── vision_models/           celeron/, basite/, cerix/ — v2 best.pt, last.pt, training_v2_log.jsonl
+│                            v1/ — the preserved original checkpoints and logs
 ├── data/                    notes, curated Q&A, Creator Hub pages, FTS5 index
 ├── tests/                   UI, retrieval, vision, API, and MCP wire tests
 ├── tools/make_release_zip.py release packaging script

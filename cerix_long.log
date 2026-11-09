@@ -1,0 +1,22 @@
+[17:34:47] cerix chunks of 1000 steps, max 10h, stop file /home/user/STOP_TRAINING
+[17:34:47] == cerix chunk 1 (+1000 steps)
+Using the frozen vocabulary (96 tokens) from vocab_v2.json
+cerix: resuming v3 checkpoint at step 10,500
+cerix: 10,866,974 parameters, 144px inputs, 96-token vocabulary, target 11,500 steps
+[19:04:46] cerix chunks of 1000 steps, max 10h, stop file /home/user/STOP_TRAINING
+[19:04:46] == cerix chunk 1 (+1000 steps)
+Using the frozen vocabulary (96 tokens) from vocab_v2.json
+cerix: resuming v3 checkpoint at step 10,500
+cerix: 10,866,974 parameters, 144px inputs, 96-token vocabulary, target 11,500 steps
+[19:19:39] cerix chunks of 1000 steps, max 10h, stop file /home/user/STOP_TRAINING
+[19:19:39] == cerix chunk 1 (+1000 steps)
+Using the frozen vocabulary (96 tokens) from vocab_v2.json
+cerix: existing checkpoint is a different architecture; starting fresh.
+cerix: 10,866,974 parameters, 144px inputs, 96-token vocabulary, target 1,000 steps
+[19:19:56] cerix chunk 1 exit 143
+[19:19:56] cerix chunks done after 1 round(s)
+[19:19:58] cerix chunks of 1000 steps, max 10h, stop file /home/user/STOP_TRAINING
+[19:19:58] == cerix chunk 1 (+1000 steps)
+Using the frozen vocabulary (96 tokens) from vocab_v2.json
+cerix: resuming v3 checkpoint at step 10,500
+cerix: 10,866,974 parameters, 144px inputs, 96-token vocabulary, target 11,500 steps

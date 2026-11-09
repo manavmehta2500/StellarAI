@@ -58,9 +58,10 @@ class UiTests(unittest.TestCase):
         self.assertEqual(parser.stack, [], f'unclosed tags: {parser.stack}')
 
     def test_branding_is_stellar(self):
-        self.assertIn('<title>Stellar · Local AI</title>', self.html)
-        self.assertIn('<div class="brandname">Stellar</div>', self.html)
-        self.assertIn('<div>Stellar · Local</div>', self.html)
+        self.assertTrue('<title>Stellar · Local AI</title>' in self.html)
+        self.assertTrue('<div class="brandname">Stellar</div>' in self.html)
+        self.assertTrue('id="userLine"' in self.html)
+        self.assertTrue('Local · Free' in self.html)
         self.assertNotRegex(self.html, r'\bStella\b')
 
     def test_server_product_names(self):
@@ -77,6 +78,14 @@ class UiTests(unittest.TestCase):
     def test_model_names_are_preserved(self):
         for name in ('Celeron 5.5', 'Basite 5.5', 'Cerix 5.5'):
             self.assertIn(name, self.html)
+
+    def test_reference_layout_pieces(self):
+        for marker in ('class="welcomeTitle"', 'class="sun"', 'class="suggestions"',
+                       "bubble.className='userBubble'", "foot.className='assistantFoot'",
+                       'id="quickAttach"', 'id="openModels"', 'class="planPill"',
+                       'id="userLine"'):
+            with self.subTest(marker=marker):
+                self.assertTrue(marker in self.html, f'missing {marker}')
 
     def test_suggestion_prompts_start_a_request(self):
         prompts = re.findall(r'data-prompt="([^"]+)"', self.html)

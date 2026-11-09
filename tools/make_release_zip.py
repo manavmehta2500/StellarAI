@@ -10,7 +10,8 @@ Usage:
     python tools/make_release_zip.py --version 5.5.0 [--out dist] [--slim]
 
 `--slim` omits the `last.pt` resume copies. `best.pt` for all three profiles is always
-included; the repository keeps both files for anyone who wants to resume training.
+included; `last.pt` is a rolling training file and is not tracked in git, so a checkout of the
+repository usually has only `best.pt` and resumes from it.
 """
 from __future__ import annotations
 
@@ -27,7 +28,8 @@ EXCLUDE_DIRS = {
 }
 EXCLUDE_SUFFIXES = {'.pyc', '.pyo', '.spec', '.zip', '.log', '.tmp', '.swp', '.sqlite3-journal'}
 EXCLUDE_FILES = {
-    'VISION_SMOKE_TEST.json', '.DS_Store', 'Thumbs.db', 'desktop.ini', '.gitignore',
+    'VISION_SMOKE_TEST.json', 'VISION_EVAL_V2.json', '.DS_Store', 'Thumbs.db', 'desktop.ini',
+    '.gitignore',
 }
 
 RELEASE_NOTES_TEMPLATE = """# Stellar {version}
@@ -39,17 +41,26 @@ Studio connectivity through MCP and the Studio bridge is optional.
 
 - Stellar {version} source: UI, local text model, retrieval, MCP server, Studio bridge/plugin.
 - `model.pt` — the 891,904-parameter text checkpoint (28,800 updates).
-- Three independent vision checkpoints: Celeron 5.5, Basite 5.5, Cerix 5.5 (`best.pt`).
-  `last.pt` resume copies are kept in the Git repository, not in this archive.
+- Three independent vision checkpoints: Celeron 5.5 (2.8 M parameters, 22,650 steps),
+  Basite 5.5 (5.4 M, 17,879), Cerix 5.5 (10.9 M, 30,640). `last.pt` resume copies are kept in
+  the Git repository, not in this archive.
 - Documentation: README, model card, training reports, data licences, privacy notes.
 
 ## Honest status
 
-- Text model: tiny and experimental. Retrieval over the bundled notes does the heavy lifting.
-- Vision profiles: real image-conditioned models with unreliable captions. They do not
-  understand application screenshots or Roblox scenes. Cerix still awaits its expanded-data
-  continuation.
-- No training is running; the checkpoints are saved results of earlier runs.
+- Text model: 891,904 parameters, tiny and experimental. Retrieval over the bundled notes does
+  the heavy lifting.
+- Vision profiles: real image-conditioned models trained from random weights on a procedural
+  corpus (rendered shape scenes and interface mockups, `synth_data.py`). They reproduce simple
+  scenes and coarse interface structure and are wrong about fine detail; they do not
+  understand photographs, application screenshots, or Roblox scenes. Basite produces the most
+  usable captions; Celeron has the lowest average token loss but the most generic output; Cerix
+  has the best tag accuracy.
+- Measured on the same 400 held-out synthetic images for all three profiles: token accuracy
+  0.889 (Celeron), 0.886 (Basite), 0.886 (Cerix); tag F1 0.927 / 0.930 / 0.940; exact
+  whole-caption match 0.098 / 0.128 / 0.105; row-and-field counting 0.53 / 0.76 / 0.71. See
+  `VISION_TRAINING_REPORT.md` for the full table, verbatim captions and the limits of the
+  measurement.
 - No cloud inference, no pretrained weights, no telemetry.
 
 ## Start
@@ -57,8 +68,9 @@ Studio connectivity through MCP and the Studio bridge is optional.
 Windows: double-click `run_app.cmd`, then open http://127.0.0.1:8766/.
 Other systems: `python web_ui.py` after installing `torch`, `numpy`, `pillow`, and `mcp`.
 
-The raw training photos are not included. Restore them with
-`python prepare_vizwiz_subset.py --count 5000 --workers 4` if you intend to train.
+Vision training needs no download: `python train_vision_v2.py --plan --resume` renders its
+images locally. To train on the licensed photo corpus instead, restore it with
+`python prepare_vizwiz_subset.py --count 5000 --workers 4` and pass `--data vizwiz`.
 """
 
 
@@ -67,6 +79,10 @@ SLIM_EXCLUDES = {'last.pt'}
 
 def included(path: Path, slim: bool = False) -> bool:
     if any(part in EXCLUDE_DIRS for part in path.parts):
+        return False
+    # The architecture-v1 weights are kept locally as an archive (see vision_models/v1/README.md)
+    # and are recoverable from git history; shipping both generations doubles the archive.
+    if path.parts[:2] == ('vision_models', 'v1') and path.suffix == '.pt':
         return False
     if path.name in EXCLUDE_FILES or path.suffix.lower() in EXCLUDE_SUFFIXES:
         return False

@@ -1,0 +1,710 @@
+{"event": "start", "profile": "cerix", "params": 10853606, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 0, "target_step": 1200, "batch": 8, "accumulation": 2, "lr": 0.0013, "torch": "2.15.0+cu132", "time": "2026-11-06T00:39:28"}
+{"event": "train", "profile": "cerix", "step": 20, "caption_loss": 4.1672, "tag_loss": 0.6557, "lr": 0.00026, "it_per_s": 0.282, "time": "2026-11-06T00:40:39"}
+{"event": "train", "profile": "cerix", "step": 40, "caption_loss": 3.6406, "tag_loss": 0.5094, "lr": 0.00052, "it_per_s": 0.312, "time": "2026-11-06T00:41:36"}
+{"event": "train", "profile": "cerix", "step": 60, "caption_loss": 3.2921, "tag_loss": 0.4462, "lr": 0.00078, "it_per_s": 0.333, "time": "2026-11-06T00:42:29"}
+{"event": "train", "profile": "cerix", "step": 80, "caption_loss": 2.6478, "tag_loss": 0.2845, "lr": 0.00104, "it_per_s": 0.341, "time": "2026-11-06T00:43:23"}
+{"event": "train", "profile": "cerix", "step": 100, "caption_loss": 2.0316, "tag_loss": 0.2251, "lr": 0.0013, "it_per_s": 0.347, "time": "2026-11-06T00:44:16"}
+{"event": "train", "profile": "cerix", "step": 120, "caption_loss": 1.7493, "tag_loss": 0.2395, "lr": 0.0012991, "it_per_s": 0.351, "time": "2026-11-06T00:45:10"}
+{"event": "validation", "profile": "cerix", "step": 120, "score": 4.52517, "caption_loss": 4.297822681880088, "class_loss": 0.6495692154456829, "token_accuracy": 0.1685823754789272, "tag_f1": 0.3005181347150259, "tag_precision": 0.23917525773195877, "tag_recall": 0.40418118466898956, "exact_match": 0.0, "tags_seen": 287.0, "time": "2026-11-06T00:45:12"}
+{"event": "train", "profile": "cerix", "step": 140, "caption_loss": 1.4806, "tag_loss": 0.209, "lr": 0.0012962, "it_per_s": 0.348, "time": "2026-11-06T00:46:11"}
+{"event": "train", "profile": "cerix", "step": 160, "caption_loss": 1.266, "tag_loss": 0.1968, "lr": 0.0012913, "it_per_s": 0.328, "time": "2026-11-06T00:47:37"}
+{"event": "train", "profile": "cerix", "step": 180, "caption_loss": 1.2013, "tag_loss": 0.208, "lr": 0.0012845, "it_per_s": 0.331, "time": "2026-11-06T00:48:32"}
+{"event": "train", "profile": "cerix", "step": 200, "caption_loss": 1.1552, "tag_loss": 0.2287, "lr": 0.0012757, "it_per_s": 0.334, "time": "2026-11-06T00:49:27"}
+{"event": "train", "profile": "cerix", "step": 220, "caption_loss": 1.1316, "tag_loss": 0.1933, "lr": 0.0012651, "it_per_s": 0.337, "time": "2026-11-06T00:50:21"}
+{"event": "train", "profile": "cerix", "step": 240, "caption_loss": 1.1249, "tag_loss": 0.1989, "lr": 0.0012525, "it_per_s": 0.34, "time": "2026-11-06T00:51:15"}
+{"event": "validation", "profile": "cerix", "step": 240, "score": 4.26754, "caption_loss": 4.082682104671703, "class_loss": 0.5281741810941148, "token_accuracy": 0.17647058823529413, "tag_f1": 0.43493150684931503, "tag_precision": 0.38837920489296635, "tag_recall": 0.49416342412451364, "exact_match": 0.0, "tags_seen": 257.0, "time": "2026-11-06T00:51:17"}
+{"event": "train", "profile": "cerix", "step": 260, "caption_loss": 1.0519, "tag_loss": 0.1784, "lr": 0.0012381, "it_per_s": 0.34, "time": "2026-11-06T00:52:12"}
+{"event": "train", "profile": "cerix", "step": 280, "caption_loss": 1.0333, "tag_loss": 0.1748, "lr": 0.0012219, "it_per_s": 0.341, "time": "2026-11-06T00:53:09"}
+{"event": "train", "profile": "cerix", "step": 300, "caption_loss": 0.9926, "tag_loss": 0.1793, "lr": 0.0012039, "it_per_s": 0.342, "time": "2026-11-06T00:54:05"}
+{"event": "train", "profile": "cerix", "step": 320, "caption_loss": 1.0079, "tag_loss": 0.1798, "lr": 0.0011843, "it_per_s": 0.343, "time": "2026-11-06T00:55:00"}
+{"event": "train", "profile": "cerix", "step": 340, "caption_loss": 1.0023, "tag_loss": 0.1831, "lr": 0.0011631, "it_per_s": 0.345, "time": "2026-11-06T00:55:54"}
+{"event": "train", "profile": "cerix", "step": 360, "caption_loss": 1.0563, "tag_loss": 0.1898, "lr": 0.0011403, "it_per_s": 0.346, "time": "2026-11-06T00:56:48"}
+{"event": "validation", "profile": "cerix", "step": 360, "score": 4.11152, "caption_loss": 3.973451675907258, "class_loss": 0.3944688555838048, "token_accuracy": 0.21370967741935484, "tag_f1": 0.7628205128205128, "tag_precision": 0.7391304347826086, "tag_recall": 0.7880794701986755, "exact_match": 0.0, "tags_seen": 302.0, "time": "2026-11-06T00:56:50"}
+{"event": "train", "profile": "cerix", "step": 380, "caption_loss": 0.9588, "tag_loss": 0.1668, "lr": 0.0011161, "it_per_s": 0.347, "time": "2026-11-06T00:57:44"}
+{"event": "train", "profile": "cerix", "step": 400, "caption_loss": 1.009, "tag_loss": 0.1745, "lr": 0.0010904, "it_per_s": 0.347, "time": "2026-11-06T00:58:40"}
+{"event": "train", "profile": "cerix", "step": 420, "caption_loss": 0.9898, "tag_loss": 0.1782, "lr": 0.0010635, "it_per_s": 0.348, "time": "2026-11-06T00:59:34"}
+{"event": "train", "profile": "cerix", "step": 440, "caption_loss": 0.9821, "tag_loss": 0.1701, "lr": 0.0010353, "it_per_s": 0.35, "time": "2026-11-06T01:00:26"}
+{"event": "train", "profile": "cerix", "step": 460, "caption_loss": 1.0007, "tag_loss": 0.1694, "lr": 0.001006, "it_per_s": 0.35, "time": "2026-11-06T01:01:21"}
+{"event": "train", "profile": "cerix", "step": 480, "caption_loss": 0.9539, "tag_loss": 0.1607, "lr": 0.0009757, "it_per_s": 0.35, "time": "2026-11-06T01:02:18"}
+{"event": "validation", "profile": "cerix", "step": 480, "score": 3.85211, "caption_loss": 3.7420792629149546, "class_loss": 0.3143679191326273, "token_accuracy": 0.2664359861591695, "tag_f1": 0.7948303715670437, "tag_precision": 0.8172757475083057, "tag_recall": 0.7735849056603774, "exact_match": 0.0, "tags_seen": 318.0, "time": "2026-11-06T01:02:20"}
+{"event": "train", "profile": "cerix", "step": 500, "caption_loss": 0.9571, "tag_loss": 0.1522, "lr": 0.0009444, "it_per_s": 0.351, "time": "2026-11-06T01:03:14"}
+{"event": "train", "profile": "cerix", "step": 520, "caption_loss": 0.9878, "tag_loss": 0.1612, "lr": 0.0009123, "it_per_s": 0.351, "time": "2026-11-06T01:04:08"}
+{"event": "train", "profile": "cerix", "step": 540, "caption_loss": 0.937, "tag_loss": 0.1513, "lr": 0.0008795, "it_per_s": 0.352, "time": "2026-11-06T01:05:02"}
+{"event": "train", "profile": "cerix", "step": 560, "caption_loss": 0.9298, "tag_loss": 0.1468, "lr": 0.000846, "it_per_s": 0.353, "time": "2026-11-06T01:05:55"}
+{"event": "train", "profile": "cerix", "step": 580, "caption_loss": 0.9601, "tag_loss": 0.156, "lr": 0.000812, "it_per_s": 0.354, "time": "2026-11-06T01:06:47"}
+{"event": "train", "profile": "cerix", "step": 600, "caption_loss": 0.9576, "tag_loss": 0.1463, "lr": 0.0007777, "it_per_s": 0.355, "time": "2026-11-06T01:07:38"}
+{"event": "validation", "profile": "cerix", "step": 600, "score": 3.52786, "caption_loss": 3.437934845801921, "class_loss": 0.2569148403474654, "token_accuracy": 0.43190661478599224, "tag_f1": 0.7836065573770492, "tag_precision": 0.8156996587030717, "tag_recall": 0.7539432176656151, "exact_match": 0.0, "tags_seen": 317.0, "time": "2026-11-06T01:07:40"}
+{"event": "train", "profile": "cerix", "step": 620, "caption_loss": 0.9535, "tag_loss": 0.1516, "lr": 0.000743, "it_per_s": 0.355, "time": "2026-11-06T01:08:34"}
+{"event": "train", "profile": "cerix", "step": 640, "caption_loss": 0.9294, "tag_loss": 0.1418, "lr": 0.0007082, "it_per_s": 0.356, "time": "2026-11-06T01:09:27"}
+{"event": "train", "profile": "cerix", "step": 660, "caption_loss": 1.0194, "tag_loss": 0.1361, "lr": 0.0006733, "it_per_s": 0.356, "time": "2026-11-06T01:10:20"}
+{"event": "train", "profile": "cerix", "step": 680, "caption_loss": 0.9559, "tag_loss": 0.1395, "lr": 0.0006385, "it_per_s": 0.357, "time": "2026-11-06T01:11:14"}
+{"event": "train", "profile": "cerix", "step": 700, "caption_loss": 0.9541, "tag_loss": 0.1401, "lr": 0.0006038, "it_per_s": 0.358, "time": "2026-11-06T01:12:05"}
+{"event": "train", "profile": "cerix", "step": 720, "caption_loss": 0.9305, "tag_loss": 0.1321, "lr": 0.0005694, "it_per_s": 0.358, "time": "2026-11-06T01:12:57"}
+{"event": "validation", "profile": "cerix", "step": 720, "score": 3.2001, "caption_loss": 3.1218787569448767, "class_loss": 0.2234905012722673, "token_accuracy": 0.46215139442231074, "tag_f1": 0.8199697428139183, "tag_precision": 0.8212121212121212, "tag_recall": 0.8187311178247734, "exact_match": 0.0, "tags_seen": 331.0, "time": "2026-11-06T01:12:59"}
+{"event": "train", "profile": "cerix", "step": 740, "caption_loss": 0.9184, "tag_loss": 0.1316, "lr": 0.0005354, "it_per_s": 0.351, "time": "2026-11-06T01:14:38"}
+{"event": "train", "profile": "cerix", "step": 760, "caption_loss": 0.9854, "tag_loss": 0.136, "lr": 0.0005019, "it_per_s": 0.343, "time": "2026-11-06T01:16:27"}
+{"event": "train", "profile": "cerix", "step": 780, "caption_loss": 0.9438, "tag_loss": 0.1245, "lr": 0.000469, "it_per_s": 0.342, "time": "2026-11-06T01:17:30"}
+{"event": "train", "profile": "cerix", "step": 800, "caption_loss": 0.9321, "tag_loss": 0.1304, "lr": 0.0004368, "it_per_s": 0.341, "time": "2026-11-06T01:18:34"}
+{"event": "train", "profile": "cerix", "step": 820, "caption_loss": 0.9377, "tag_loss": 0.1211, "lr": 0.0004054, "it_per_s": 0.34, "time": "2026-11-06T01:19:37"}
+{"event": "train", "profile": "cerix", "step": 840, "caption_loss": 0.983, "tag_loss": 0.1235, "lr": 0.000375, "it_per_s": 0.34, "time": "2026-11-06T01:20:41"}
+{"event": "validation", "profile": "cerix", "step": 840, "score": 2.84813, "caption_loss": 2.7743242114893123, "class_loss": 0.21087995068780307, "token_accuracy": 0.6022304832713755, "tag_f1": 0.8252148997134671, "tag_precision": 0.8228571428571428, "tag_recall": 0.8275862068965517, "exact_match": 0.0, "tags_seen": 348.0, "time": "2026-11-06T01:20:44"}
+{"event": "train", "profile": "cerix", "step": 860, "caption_loss": 0.9511, "tag_loss": 0.1231, "lr": 0.0003456, "it_per_s": 0.338, "time": "2026-11-06T01:21:49"}
+{"event": "train", "profile": "cerix", "step": 880, "caption_loss": 1.0167, "tag_loss": 0.1403, "lr": 0.0003173, "it_per_s": 0.338, "time": "2026-11-06T01:22:54"}
+{"event": "train", "profile": "cerix", "step": 900, "caption_loss": 0.9606, "tag_loss": 0.1371, "lr": 0.0002902, "it_per_s": 0.337, "time": "2026-11-06T01:23:58"}
+{"event": "train", "profile": "cerix", "step": 920, "caption_loss": 0.9935, "tag_loss": 0.126, "lr": 0.0002644, "it_per_s": 0.337, "time": "2026-11-06T01:25:02"}
+{"event": "train", "profile": "cerix", "step": 940, "caption_loss": 0.9691, "tag_loss": 0.1258, "lr": 0.00024, "it_per_s": 0.336, "time": "2026-11-06T01:26:08"}
+{"event": "train", "profile": "cerix", "step": 960, "caption_loss": 0.9183, "tag_loss": 0.1208, "lr": 0.0002171, "it_per_s": 0.335, "time": "2026-11-06T01:27:13"}
+{"event": "validation", "profile": "cerix", "step": 960, "score": 2.17008, "caption_loss": 2.124066640816483, "class_loss": 0.1314661311007094, "token_accuracy": 0.807843137254902, "tag_f1": 0.8538011695906432, "tag_precision": 0.8622047244094488, "tag_recall": 0.8455598455598455, "exact_match": 0.0, "tags_seen": 259.0, "time": "2026-11-06T01:27:16"}
+{"event": "train", "profile": "cerix", "step": 980, "caption_loss": 0.9393, "tag_loss": 0.1217, "lr": 0.0001957, "it_per_s": 0.334, "time": "2026-11-06T01:28:22"}
+{"event": "train", "profile": "cerix", "step": 1000, "caption_loss": 0.9283, "tag_loss": 0.1202, "lr": 0.0001759, "it_per_s": 0.333, "time": "2026-11-06T01:29:27"}
+{"event": "train", "profile": "cerix", "step": 1020, "caption_loss": 0.9099, "tag_loss": 0.121, "lr": 0.0001578, "it_per_s": 0.333, "time": "2026-11-06T01:30:33"}
+{"event": "train", "profile": "cerix", "step": 1040, "caption_loss": 0.9251, "tag_loss": 0.1211, "lr": 0.0001415, "it_per_s": 0.332, "time": "2026-11-06T01:31:41"}
+{"event": "train", "profile": "cerix", "step": 1060, "caption_loss": 0.9553, "tag_loss": 0.1244, "lr": 0.0001269, "it_per_s": 0.331, "time": "2026-11-06T01:32:47"}
+{"event": "train", "profile": "cerix", "step": 1080, "caption_loss": 0.9285, "tag_loss": 0.1179, "lr": 0.0001141, "it_per_s": 0.331, "time": "2026-11-06T01:33:53"}
+{"event": "validation", "profile": "cerix", "step": 1080, "score": 1.94571, "caption_loss": 1.884144902229309, "class_loss": 0.17590210355561356, "token_accuracy": 0.77734375, "tag_f1": 0.8172043010752688, "tag_precision": 0.8085106382978723, "tag_recall": 0.8260869565217391, "exact_match": 0.0, "tags_seen": 322.0, "time": "2026-11-06T01:33:55"}
+{"event": "train", "profile": "cerix", "step": 1100, "caption_loss": 0.9477, "tag_loss": 0.1187, "lr": 0.0001032, "it_per_s": 0.33, "time": "2026-11-06T01:35:00"}
+{"event": "train", "profile": "cerix", "step": 1120, "caption_loss": 0.934, "tag_loss": 0.1234, "lr": 9.43e-05, "it_per_s": 0.33, "time": "2026-11-06T01:36:04"}
+{"event": "train", "profile": "cerix", "step": 1140, "caption_loss": 0.9086, "tag_loss": 0.1133, "lr": 8.72e-05, "it_per_s": 0.33, "time": "2026-11-06T01:37:08"}
+{"event": "train", "profile": "cerix", "step": 1160, "caption_loss": 0.9058, "tag_loss": 0.1113, "lr": 8.22e-05, "it_per_s": 0.328, "time": "2026-11-06T01:38:22"}
+{"event": "train", "profile": "cerix", "step": 1180, "caption_loss": 0.9133, "tag_loss": 0.1077, "lr": 7.91e-05, "it_per_s": 0.327, "time": "2026-11-06T01:39:34"}
+{"event": "train", "profile": "cerix", "step": 1200, "caption_loss": 0.9213, "tag_loss": 0.1187, "lr": 7.8e-05, "it_per_s": 0.327, "time": "2026-11-06T01:40:40"}
+{"event": "validation", "profile": "cerix", "step": 1200, "score": 1.3952, "caption_loss": 1.3616550914028234, "class_loss": 0.09583577342417049, "token_accuracy": 0.8526315789473684, "tag_f1": 0.8930817610062892, "tag_precision": 0.8987341772151899, "tag_recall": 0.8875, "exact_match": 0.0, "tags_seen": 240.0, "time": "2026-11-06T01:40:43"}
+{"event": "stop", "profile": "cerix", "step": 1200, "best_score": 1.395197612101283, "minutes": 61.2, "time": "2026-11-06T01:40:43"}
+{"event": "start", "profile": "cerix", "params": 10853606, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 1200, "target_step": 2820, "batch": 8, "accumulation": 2, "lr": 0.0013, "torch": "2.15.0+cu132", "time": "2026-11-06T02:20:50"}
+{"event": "train", "profile": "cerix", "step": 1220, "caption_loss": 1.3241, "tag_loss": 0.1592, "lr": 0.00026, "it_per_s": 0.308, "time": "2026-11-06T02:21:55"}
+{"event": "train", "profile": "cerix", "step": 1240, "caption_loss": 0.9994, "tag_loss": 0.1663, "lr": 0.00052, "it_per_s": 0.289, "time": "2026-11-06T02:23:09"}
+{"event": "train", "profile": "cerix", "step": 1260, "caption_loss": 0.9048, "tag_loss": 0.1465, "lr": 0.00078, "it_per_s": 0.245, "time": "2026-11-06T02:24:55"}
+{"event": "train", "profile": "cerix", "step": 1280, "caption_loss": 0.89, "tag_loss": 0.1545, "lr": 0.00104, "it_per_s": 0.24, "time": "2026-11-06T02:26:23"}
+{"event": "train", "profile": "cerix", "step": 1300, "caption_loss": 0.9076, "tag_loss": 0.1562, "lr": 0.0013, "it_per_s": 0.235, "time": "2026-11-06T02:27:55"}
+{"event": "train", "profile": "cerix", "step": 1320, "caption_loss": 0.943, "tag_loss": 0.1568, "lr": 0.0012995, "it_per_s": 0.236, "time": "2026-11-06T02:29:19"}
+{"event": "validation", "profile": "cerix", "step": 1320, "score": 1.27593, "caption_loss": 1.212428856626781, "class_loss": 0.12701032353543687, "token_accuracy": 0.8045977011494253, "tag_f1": 0.8621291448516579, "tag_precision": 0.8636363636363636, "tag_recall": 0.8606271777003485, "exact_match": 0.0, "tags_seen": 287.0, "time": "2026-11-06T02:29:23"}
+{"event": "train", "profile": "cerix", "step": 1340, "caption_loss": 0.8728, "tag_loss": 0.1396, "lr": 0.001298, "it_per_s": 0.236, "time": "2026-11-06T02:30:44"}
+{"event": "train", "profile": "cerix", "step": 1360, "caption_loss": 0.8818, "tag_loss": 0.1497, "lr": 0.0012955, "it_per_s": 0.236, "time": "2026-11-06T02:32:08"}
+{"event": "train", "profile": "cerix", "step": 1380, "caption_loss": 0.9058, "tag_loss": 0.1573, "lr": 0.0012919, "it_per_s": 0.234, "time": "2026-11-06T02:33:39"}
+{"event": "train", "profile": "cerix", "step": 1400, "caption_loss": 0.8694, "tag_loss": 0.1326, "lr": 0.0012873, "it_per_s": 0.236, "time": "2026-11-06T02:34:57"}
+{"event": "train", "profile": "cerix", "step": 1420, "caption_loss": 0.9015, "tag_loss": 0.138, "lr": 0.0012816, "it_per_s": 0.237, "time": "2026-11-06T02:36:20"}
+{"event": "train", "profile": "cerix", "step": 1440, "caption_loss": 0.9194, "tag_loss": 0.1446, "lr": 0.001275, "it_per_s": 0.238, "time": "2026-11-06T02:37:39"}
+{"event": "validation", "profile": "cerix", "step": 1440, "score": 0.9308, "caption_loss": 0.8746287682477165, "class_loss": 0.11233458573790803, "token_accuracy": 0.8308823529411765, "tag_f1": 0.8670520231213873, "tag_precision": 0.8587786259541985, "tag_recall": 0.8754863813229572, "exact_match": 0.0, "tags_seen": 257.0, "time": "2026-11-06T02:37:42"}
+{"event": "train", "profile": "cerix", "step": 1460, "caption_loss": 0.8479, "tag_loss": 0.1263, "lr": 0.0012673, "it_per_s": 0.236, "time": "2026-11-06T02:39:11"}
+{"event": "train", "profile": "cerix", "step": 1480, "caption_loss": 0.8717, "tag_loss": 0.1273, "lr": 0.0012587, "it_per_s": 0.236, "time": "2026-11-06T02:40:36"}
+{"event": "train", "profile": "cerix", "step": 1500, "caption_loss": 0.8574, "tag_loss": 0.1324, "lr": 0.001249, "it_per_s": 0.236, "time": "2026-11-06T02:42:01"}
+{"event": "train", "profile": "cerix", "step": 1520, "caption_loss": 0.9026, "tag_loss": 0.1372, "lr": 0.0012385, "it_per_s": 0.238, "time": "2026-11-06T02:43:13"}
+{"event": "train", "profile": "cerix", "step": 1540, "caption_loss": 0.8603, "tag_loss": 0.1297, "lr": 0.001227, "it_per_s": 0.241, "time": "2026-11-06T02:44:24"}
+{"event": "train", "profile": "cerix", "step": 1560, "caption_loss": 0.9509, "tag_loss": 0.1547, "lr": 0.0012145, "it_per_s": 0.243, "time": "2026-11-06T02:45:33"}
+{"event": "validation", "profile": "cerix", "step": 1560, "score": 0.90028, "caption_loss": 0.8391318782683341, "class_loss": 0.12229606200908792, "token_accuracy": 0.8064516129032258, "tag_f1": 0.8704318936877077, "tag_precision": 0.8733333333333333, "tag_recall": 0.8675496688741722, "exact_match": 0.0, "tags_seen": 302.0, "time": "2026-11-06T02:45:36"}
+{"event": "train", "profile": "cerix", "step": 1580, "caption_loss": 0.8733, "tag_loss": 0.1208, "lr": 0.0012012, "it_per_s": 0.244, "time": "2026-11-06T02:46:47"}
+{"event": "train", "profile": "cerix", "step": 1600, "caption_loss": 0.9047, "tag_loss": 0.1398, "lr": 0.001187, "it_per_s": 0.246, "time": "2026-11-06T02:47:54"}
+{"event": "train", "profile": "cerix", "step": 1620, "caption_loss": 0.8747, "tag_loss": 0.1226, "lr": 0.0011719, "it_per_s": 0.248, "time": "2026-11-06T02:49:01"}
+{"event": "train", "profile": "cerix", "step": 1640, "caption_loss": 0.8803, "tag_loss": 0.1125, "lr": 0.0011561, "it_per_s": 0.249, "time": "2026-11-06T02:50:21"}
+{"event": "train", "profile": "cerix", "step": 1660, "caption_loss": 0.8973, "tag_loss": 0.1302, "lr": 0.0011394, "it_per_s": 0.249, "time": "2026-11-06T02:51:36"}
+{"event": "train", "profile": "cerix", "step": 1680, "caption_loss": 0.8397, "tag_loss": 0.1198, "lr": 0.0011219, "it_per_s": 0.251, "time": "2026-11-06T02:52:45"}
+{"event": "validation", "profile": "cerix", "step": 1680, "score": 0.78095, "caption_loss": 0.7144237241118012, "class_loss": 0.13304483205422588, "token_accuracy": 0.7889273356401384, "tag_f1": 0.8607594936708861, "tag_precision": 0.8662420382165605, "tag_recall": 0.8553459119496856, "exact_match": 0.0, "tags_seen": 318.0, "time": "2026-11-06T02:52:48"}
+{"event": "train", "profile": "cerix", "step": 1700, "caption_loss": 0.8639, "tag_loss": 0.1159, "lr": 0.0011037, "it_per_s": 0.251, "time": "2026-11-06T02:53:58"}
+{"event": "train", "profile": "cerix", "step": 1720, "caption_loss": 0.8919, "tag_loss": 0.1275, "lr": 0.0010849, "it_per_s": 0.251, "time": "2026-11-06T02:55:23"}
+{"event": "train", "profile": "cerix", "step": 1740, "caption_loss": 0.8857, "tag_loss": 0.121, "lr": 0.0010653, "it_per_s": 0.251, "time": "2026-11-06T02:56:46"}
+{"event": "train", "profile": "cerix", "step": 1760, "caption_loss": 0.8625, "tag_loss": 0.1227, "lr": 0.0010451, "it_per_s": 0.25, "time": "2026-11-06T02:58:10"}
+{"event": "train", "profile": "cerix", "step": 1780, "caption_loss": 0.8954, "tag_loss": 0.1296, "lr": 0.0010242, "it_per_s": 0.249, "time": "2026-11-06T02:59:39"}
+{"event": "train", "profile": "cerix", "step": 1800, "caption_loss": 0.8731, "tag_loss": 0.1201, "lr": 0.0010028, "it_per_s": 0.248, "time": "2026-11-06T03:01:13"}
+{"event": "validation", "profile": "cerix", "step": 1800, "score": 0.64754, "caption_loss": 0.581554472214517, "class_loss": 0.131980134152818, "token_accuracy": 0.8482490272373541, "tag_f1": 0.8562401263823065, "tag_precision": 0.8575949367088608, "tag_recall": 0.8548895899053628, "exact_match": 0.0, "tags_seen": 317.0, "time": "2026-11-06T03:01:16"}
+{"event": "train", "profile": "cerix", "step": 1820, "caption_loss": 0.8677, "tag_loss": 0.1151, "lr": 0.0009809, "it_per_s": 0.249, "time": "2026-11-06T03:02:23"}
+{"event": "train", "profile": "cerix", "step": 1840, "caption_loss": 0.85, "tag_loss": 0.1051, "lr": 0.0009585, "it_per_s": 0.25, "time": "2026-11-06T03:03:32"}
+{"event": "train", "profile": "cerix", "step": 1860, "caption_loss": 0.8716, "tag_loss": 0.1065, "lr": 0.0009356, "it_per_s": 0.251, "time": "2026-11-06T03:04:40"}
+{"event": "train", "profile": "cerix", "step": 1880, "caption_loss": 0.8735, "tag_loss": 0.1105, "lr": 0.0009123, "it_per_s": 0.252, "time": "2026-11-06T03:05:45"}
+{"event": "train", "profile": "cerix", "step": 1900, "caption_loss": 0.8726, "tag_loss": 0.1197, "lr": 0.0008886, "it_per_s": 0.253, "time": "2026-11-06T03:06:52"}
+{"event": "train", "profile": "cerix", "step": 1920, "caption_loss": 0.8891, "tag_loss": 0.1115, "lr": 0.0008646, "it_per_s": 0.255, "time": "2026-11-06T03:07:58"}
+{"event": "validation", "profile": "cerix", "step": 1920, "score": 0.68211, "caption_loss": 0.6094078732676715, "class_loss": 0.14541373581721864, "token_accuracy": 0.8127490039840638, "tag_f1": 0.8562783661119515, "tag_precision": 0.8575757575757575, "tag_recall": 0.8549848942598187, "exact_match": 0.0, "tags_seen": 331.0, "time": "2026-11-06T03:08:01"}
+{"event": "train", "profile": "cerix", "step": 1940, "caption_loss": 0.8484, "tag_loss": 0.11, "lr": 0.0008402, "it_per_s": 0.255, "time": "2026-11-06T03:09:07"}
+{"event": "train", "profile": "cerix", "step": 1960, "caption_loss": 0.8852, "tag_loss": 0.1139, "lr": 0.0008156, "it_per_s": 0.257, "time": "2026-11-06T03:10:12"}
+{"event": "train", "profile": "cerix", "step": 1980, "caption_loss": 0.8379, "tag_loss": 0.102, "lr": 0.0007908, "it_per_s": 0.258, "time": "2026-11-06T03:11:16"}
+{"event": "train", "profile": "cerix", "step": 2000, "caption_loss": 0.8705, "tag_loss": 0.1106, "lr": 0.0007658, "it_per_s": 0.259, "time": "2026-11-06T03:12:24"}
+{"event": "train", "profile": "cerix", "step": 2020, "caption_loss": 0.8441, "tag_loss": 0.1048, "lr": 0.0007407, "it_per_s": 0.259, "time": "2026-11-06T03:13:32"}
+{"event": "train", "profile": "cerix", "step": 2040, "caption_loss": 0.8651, "tag_loss": 0.1076, "lr": 0.0007155, "it_per_s": 0.26, "time": "2026-11-06T03:14:41"}
+{"event": "validation", "profile": "cerix", "step": 2040, "score": 0.72251, "caption_loss": 0.6454654821232793, "class_loss": 0.15409794347039585, "token_accuracy": 0.7806691449814126, "tag_f1": 0.8396501457725948, "tag_precision": 0.8520710059171598, "tag_recall": 0.8275862068965517, "exact_match": 0.0, "tags_seen": 348.0, "time": "2026-11-06T03:14:44"}
+{"event": "train", "profile": "cerix", "step": 2060, "caption_loss": 0.8745, "tag_loss": 0.1092, "lr": 0.0006903, "it_per_s": 0.26, "time": "2026-11-06T03:15:53"}
+{"event": "train", "profile": "cerix", "step": 2080, "caption_loss": 0.914, "tag_loss": 0.1217, "lr": 0.000665, "it_per_s": 0.261, "time": "2026-11-06T03:17:04"}
+{"event": "train", "profile": "cerix", "step": 2100, "caption_loss": 0.8874, "tag_loss": 0.1162, "lr": 0.0006398, "it_per_s": 0.261, "time": "2026-11-06T03:18:16"}
+{"event": "train", "profile": "cerix", "step": 2120, "caption_loss": 0.9064, "tag_loss": 0.1085, "lr": 0.0006147, "it_per_s": 0.262, "time": "2026-11-06T03:19:26"}
+{"event": "train", "profile": "cerix", "step": 2140, "caption_loss": 0.8763, "tag_loss": 0.109, "lr": 0.0005897, "it_per_s": 0.262, "time": "2026-11-06T03:20:37"}
+{"event": "train", "profile": "cerix", "step": 2160, "caption_loss": 0.8417, "tag_loss": 0.1072, "lr": 0.0005648, "it_per_s": 0.263, "time": "2026-11-06T03:21:45"}
+{"event": "validation", "profile": "cerix", "step": 2160, "score": 0.42541, "caption_loss": 0.3909949807559743, "class_loss": 0.06883811402594907, "token_accuracy": 0.8666666666666667, "tag_f1": 0.9119373776908024, "tag_precision": 0.9246031746031746, "tag_recall": 0.8996138996138996, "exact_match": 0.0, "tags_seen": 259.0, "time": "2026-11-06T03:21:48"}
+{"event": "train", "profile": "cerix", "step": 2180, "caption_loss": 0.8602, "tag_loss": 0.106, "lr": 0.0005402, "it_per_s": 0.263, "time": "2026-11-06T03:22:58"}
+{"event": "train", "profile": "cerix", "step": 2200, "caption_loss": 0.8486, "tag_loss": 0.1035, "lr": 0.0005159, "it_per_s": 0.263, "time": "2026-11-06T03:24:09"}
+{"event": "train", "profile": "cerix", "step": 2220, "caption_loss": 0.8336, "tag_loss": 0.1032, "lr": 0.0004918, "it_per_s": 0.264, "time": "2026-11-06T03:25:18"}
+{"event": "train", "profile": "cerix", "step": 2240, "caption_loss": 0.8632, "tag_loss": 0.106, "lr": 0.0004681, "it_per_s": 0.264, "time": "2026-11-06T03:26:28"}
+{"event": "train", "profile": "cerix", "step": 2260, "caption_loss": 0.8664, "tag_loss": 0.108, "lr": 0.0004447, "it_per_s": 0.264, "time": "2026-11-06T03:27:39"}
+{"event": "train", "profile": "cerix", "step": 2280, "caption_loss": 0.8613, "tag_loss": 0.1016, "lr": 0.0004218, "it_per_s": 0.265, "time": "2026-11-06T03:28:45"}
+{"event": "validation", "profile": "cerix", "step": 2280, "score": 0.60501, "caption_loss": 0.5402523726224899, "class_loss": 0.12951043008387775, "token_accuracy": 0.80859375, "tag_f1": 0.8571428571428571, "tag_precision": 0.8480243161094225, "tag_recall": 0.8664596273291926, "exact_match": 0.0, "tags_seen": 322.0, "time": "2026-11-06T03:28:47"}
+{"event": "train", "profile": "cerix", "step": 2300, "caption_loss": 0.8898, "tag_loss": 0.1033, "lr": 0.0003993, "it_per_s": 0.266, "time": "2026-11-06T03:29:52"}
+{"event": "train", "profile": "cerix", "step": 2320, "caption_loss": 0.8929, "tag_loss": 0.1065, "lr": 0.0003773, "it_per_s": 0.266, "time": "2026-11-06T03:30:58"}
+{"event": "train", "profile": "cerix", "step": 2340, "caption_loss": 0.8652, "tag_loss": 0.0978, "lr": 0.0003559, "it_per_s": 0.267, "time": "2026-11-06T03:32:03"}
+{"event": "train", "profile": "cerix", "step": 2360, "caption_loss": 0.8518, "tag_loss": 0.0956, "lr": 0.000335, "it_per_s": 0.267, "time": "2026-11-06T03:33:10"}
+{"event": "train", "profile": "cerix", "step": 2380, "caption_loss": 0.8378, "tag_loss": 0.0913, "lr": 0.0003147, "it_per_s": 0.268, "time": "2026-11-06T03:34:17"}
+{"event": "train", "profile": "cerix", "step": 2400, "caption_loss": 0.8704, "tag_loss": 0.1034, "lr": 0.0002951, "it_per_s": 0.268, "time": "2026-11-06T03:35:24"}
+{"event": "validation", "profile": "cerix", "step": 2400, "score": 0.38198, "caption_loss": 0.3513520625599644, "class_loss": 0.06125291325580114, "token_accuracy": 0.8771929824561403, "tag_f1": 0.9083155650319829, "tag_precision": 0.9301310043668122, "tag_recall": 0.8875, "exact_match": 0.0, "tags_seen": 240.0, "time": "2026-11-06T03:35:26"}
+{"event": "train", "profile": "cerix", "step": 2420, "caption_loss": 0.9124, "tag_loss": 0.1127, "lr": 0.0002761, "it_per_s": 0.268, "time": "2026-11-06T03:36:35"}
+{"event": "train", "profile": "cerix", "step": 2440, "caption_loss": 0.8673, "tag_loss": 0.1024, "lr": 0.0002579, "it_per_s": 0.269, "time": "2026-11-06T03:37:41"}
+{"event": "train", "profile": "cerix", "step": 2460, "caption_loss": 0.8359, "tag_loss": 0.0945, "lr": 0.0002403, "it_per_s": 0.269, "time": "2026-11-06T03:38:46"}
+{"event": "train", "profile": "cerix", "step": 2480, "caption_loss": 0.8936, "tag_loss": 0.1037, "lr": 0.0002236, "it_per_s": 0.27, "time": "2026-11-06T03:39:51"}
+{"event": "train", "profile": "cerix", "step": 2500, "caption_loss": 0.8648, "tag_loss": 0.1001, "lr": 0.0002076, "it_per_s": 0.27, "time": "2026-11-06T03:40:58"}
+{"event": "train", "profile": "cerix", "step": 2520, "caption_loss": 0.8492, "tag_loss": 0.1001, "lr": 0.0001925, "it_per_s": 0.271, "time": "2026-11-06T03:42:05"}
+{"event": "validation", "profile": "cerix", "step": 2520, "score": 0.54278, "caption_loss": 0.4912976510954409, "class_loss": 0.10295876689340877, "token_accuracy": 0.8268551236749117, "tag_f1": 0.8683760683760683, "tag_precision": 0.8758620689655172, "tag_recall": 0.8610169491525423, "exact_match": 0.0, "tags_seen": 295.0, "time": "2026-11-06T03:42:08"}
+{"event": "train", "profile": "cerix", "step": 2540, "caption_loss": 0.8725, "tag_loss": 0.1021, "lr": 0.0001782, "it_per_s": 0.271, "time": "2026-11-06T03:43:15"}
+{"event": "train", "profile": "cerix", "step": 2560, "caption_loss": 0.867, "tag_loss": 0.0916, "lr": 0.0001648, "it_per_s": 0.271, "time": "2026-11-06T03:44:22"}
+{"event": "train", "profile": "cerix", "step": 2580, "caption_loss": 0.849, "tag_loss": 0.0965, "lr": 0.0001522, "it_per_s": 0.272, "time": "2026-11-06T03:45:27"}
+{"event": "train", "profile": "cerix", "step": 2600, "caption_loss": 0.8952, "tag_loss": 0.1059, "lr": 0.0001406, "it_per_s": 0.272, "time": "2026-11-06T03:46:34"}
+{"event": "train", "profile": "cerix", "step": 2620, "caption_loss": 0.9098, "tag_loss": 0.1135, "lr": 0.00013, "it_per_s": 0.273, "time": "2026-11-06T03:47:40"}
+{"event": "train", "profile": "cerix", "step": 2640, "caption_loss": 0.8064, "tag_loss": 0.0871, "lr": 0.0001203, "it_per_s": 0.273, "time": "2026-11-06T03:48:47"}
+{"event": "validation", "profile": "cerix", "step": 2640, "score": 0.44604, "caption_loss": 0.40472512120164733, "class_loss": 0.08263559999137089, "token_accuracy": 0.850187265917603, "tag_f1": 0.8998242530755711, "tag_precision": 0.9045936395759717, "tag_recall": 0.8951048951048951, "exact_match": 0.0, "tags_seen": 286.0, "time": "2026-11-06T03:48:50"}
+{"event": "train", "profile": "cerix", "step": 2660, "caption_loss": 0.8728, "tag_loss": 0.0971, "lr": 0.0001115, "it_per_s": 0.273, "time": "2026-11-06T03:49:57"}
+{"event": "train", "profile": "cerix", "step": 2680, "caption_loss": 0.8266, "tag_loss": 0.0896, "lr": 0.0001038, "it_per_s": 0.273, "time": "2026-11-06T03:51:04"}
+{"event": "train", "profile": "cerix", "step": 2700, "caption_loss": 0.8719, "tag_loss": 0.1009, "lr": 9.7e-05, "it_per_s": 0.274, "time": "2026-11-06T03:52:10"}
+{"event": "train", "profile": "cerix", "step": 2720, "caption_loss": 0.8587, "tag_loss": 0.0953, "lr": 9.13e-05, "it_per_s": 0.274, "time": "2026-11-06T03:53:16"}
+{"event": "train", "profile": "cerix", "step": 2740, "caption_loss": 0.8539, "tag_loss": 0.102, "lr": 8.65e-05, "it_per_s": 0.274, "time": "2026-11-06T03:54:21"}
+{"event": "train", "profile": "cerix", "step": 2760, "caption_loss": 0.8665, "tag_loss": 0.099, "lr": 8.28e-05, "it_per_s": 0.275, "time": "2026-11-06T03:55:25"}
+{"event": "validation", "profile": "cerix", "step": 2760, "score": 0.53003, "caption_loss": 0.478200868118641, "class_loss": 0.10365972299685423, "token_accuracy": 0.8255813953488372, "tag_f1": 0.8821656050955413, "tag_precision": 0.8710691823899371, "tag_recall": 0.8935483870967742, "exact_match": 0.0, "tags_seen": 310.0, "time": "2026-11-06T03:55:28"}
+{"event": "train", "profile": "cerix", "step": 2780, "caption_loss": 0.91, "tag_loss": 0.1028, "lr": 8.02e-05, "it_per_s": 0.275, "time": "2026-11-06T03:56:31"}
+{"event": "train", "profile": "cerix", "step": 2800, "caption_loss": 0.8303, "tag_loss": 0.0908, "lr": 7.86e-05, "it_per_s": 0.276, "time": "2026-11-06T03:57:35"}
+{"event": "train", "profile": "cerix", "step": 2820, "caption_loss": 0.8565, "tag_loss": 0.0959, "lr": 7.8e-05, "it_per_s": 0.276, "time": "2026-11-06T03:58:39"}
+{"event": "validation", "profile": "cerix", "step": 2820, "score": 0.35155, "caption_loss": 0.3240697536062687, "class_loss": 0.05497041515920354, "token_accuracy": 0.8687943262411347, "tag_f1": 0.9295238095238096, "tag_precision": 0.9312977099236641, "tag_recall": 0.9277566539923955, "exact_match": 0.0, "tags_seen": 263.0, "time": "2026-11-06T03:58:41"}
+{"event": "stop", "profile": "cerix", "step": 2820, "best_score": 0.3515549611858705, "minutes": 97.9, "time": "2026-11-06T03:58:42"}
+{"event": "start", "profile": "cerix", "params": 10853606, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 2820, "target_step": 4860, "batch": 8, "accumulation": 2, "lr": 0.0013, "torch": "2.15.0+cu132", "time": "2026-11-06T04:47:04"}
+{"event": "train", "profile": "cerix", "step": 2840, "caption_loss": 0.8372, "tag_loss": 0.1138, "lr": 0.00026, "it_per_s": 0.316, "time": "2026-11-06T04:48:07"}
+{"event": "train", "profile": "cerix", "step": 2860, "caption_loss": 0.8864, "tag_loss": 0.1235, "lr": 0.00052, "it_per_s": 0.316, "time": "2026-11-06T04:49:11"}
+{"event": "train", "profile": "cerix", "step": 2880, "caption_loss": 0.8334, "tag_loss": 0.1077, "lr": 0.00078, "it_per_s": 0.31, "time": "2026-11-06T04:50:17"}
+{"event": "validation", "profile": "cerix", "step": 2880, "score": 0.4856, "caption_loss": 0.4429135669693636, "class_loss": 0.08536752887155818, "token_accuracy": 0.8275862068965517, "tag_f1": 0.8989547038327527, "tag_precision": 0.8989547038327527, "tag_recall": 0.8989547038327527, "exact_match": 0.0, "tags_seen": 287.0, "time": "2026-11-06T04:50:20"}
+{"event": "train", "profile": "cerix", "step": 2900, "caption_loss": 0.8246, "tag_loss": 0.1133, "lr": 0.00104, "it_per_s": 0.31, "time": "2026-11-06T04:51:22"}
+{"event": "train", "profile": "cerix", "step": 2920, "caption_loss": 0.863, "tag_loss": 0.1178, "lr": 0.0013, "it_per_s": 0.312, "time": "2026-11-06T04:52:25"}
+{"event": "train", "profile": "cerix", "step": 2940, "caption_loss": 0.887, "tag_loss": 0.1204, "lr": 0.0012997, "it_per_s": 0.312, "time": "2026-11-06T04:53:29"}
+{"event": "train", "profile": "cerix", "step": 2960, "caption_loss": 0.8266, "tag_loss": 0.1032, "lr": 0.0012988, "it_per_s": 0.313, "time": "2026-11-06T04:54:32"}
+{"event": "train", "profile": "cerix", "step": 2980, "caption_loss": 0.8295, "tag_loss": 0.1044, "lr": 0.0012972, "it_per_s": 0.313, "time": "2026-11-06T04:55:35"}
+{"event": "train", "profile": "cerix", "step": 3000, "caption_loss": 0.8617, "tag_loss": 0.1203, "lr": 0.001295, "it_per_s": 0.312, "time": "2026-11-06T04:56:41"}
+{"event": "validation", "profile": "cerix", "step": 3000, "score": 0.37417, "caption_loss": 0.3410804552190444, "class_loss": 0.0661884162617826, "token_accuracy": 0.8786764705882353, "tag_f1": 0.9009708737864077, "tag_precision": 0.8992248062015504, "tag_recall": 0.9027237354085603, "exact_match": 0.0, "tags_seen": 257.0, "time": "2026-11-06T04:56:44"}
+{"event": "train", "profile": "cerix", "step": 3020, "caption_loss": 0.8226, "tag_loss": 0.1045, "lr": 0.0012922, "it_per_s": 0.311, "time": "2026-11-06T04:57:47"}
+{"event": "train", "profile": "cerix", "step": 3040, "caption_loss": 0.8596, "tag_loss": 0.1104, "lr": 0.0012887, "it_per_s": 0.311, "time": "2026-11-06T04:58:51"}
+{"event": "train", "profile": "cerix", "step": 3060, "caption_loss": 0.8818, "tag_loss": 0.1192, "lr": 0.0012846, "it_per_s": 0.311, "time": "2026-11-06T04:59:55"}
+{"event": "train", "profile": "cerix", "step": 3080, "caption_loss": 0.8226, "tag_loss": 0.1071, "lr": 0.0012799, "it_per_s": 0.311, "time": "2026-11-06T05:00:59"}
+{"event": "train", "profile": "cerix", "step": 3100, "caption_loss": 0.8385, "tag_loss": 0.1036, "lr": 0.0012745, "it_per_s": 0.312, "time": "2026-11-06T05:02:01"}
+{"event": "train", "profile": "cerix", "step": 3120, "caption_loss": 0.8291, "tag_loss": 0.1112, "lr": 0.0012685, "it_per_s": 0.313, "time": "2026-11-06T05:03:04"}
+{"event": "validation", "profile": "cerix", "step": 3120, "score": 0.50172, "caption_loss": 0.45468591105553413, "class_loss": 0.09406325186806164, "token_accuracy": 0.8346774193548387, "tag_f1": 0.8807947019867549, "tag_precision": 0.8807947019867549, "tag_recall": 0.8807947019867549, "exact_match": 0.0, "tags_seen": 302.0, "time": "2026-11-06T05:03:06"}
+{"event": "train", "profile": "cerix", "step": 3140, "caption_loss": 0.8619, "tag_loss": 0.1131, "lr": 0.001262, "it_per_s": 0.312, "time": "2026-11-06T05:04:11"}
+{"event": "train", "profile": "cerix", "step": 3160, "caption_loss": 0.8353, "tag_loss": 0.1103, "lr": 0.0012548, "it_per_s": 0.312, "time": "2026-11-06T05:05:14"}
+{"event": "train", "profile": "cerix", "step": 3180, "caption_loss": 0.9052, "tag_loss": 0.1205, "lr": 0.001247, "it_per_s": 0.312, "time": "2026-11-06T05:06:19"}
+{"event": "train", "profile": "cerix", "step": 3200, "caption_loss": 0.8256, "tag_loss": 0.0935, "lr": 0.0012387, "it_per_s": 0.312, "time": "2026-11-06T05:07:24"}
+{"event": "train", "profile": "cerix", "step": 3220, "caption_loss": 0.8796, "tag_loss": 0.1173, "lr": 0.0012298, "it_per_s": 0.311, "time": "2026-11-06T05:08:29"}
+{"event": "train", "profile": "cerix", "step": 3240, "caption_loss": 0.8507, "tag_loss": 0.1027, "lr": 0.0012203, "it_per_s": 0.311, "time": "2026-11-06T05:09:34"}
+{"event": "validation", "profile": "cerix", "step": 3240, "score": 0.50449, "caption_loss": 0.45134173462547644, "class_loss": 0.10629252455700403, "token_accuracy": 0.8235294117647058, "tag_f1": 0.886435331230284, "tag_precision": 0.8892405063291139, "tag_recall": 0.8836477987421384, "exact_match": 0.0, "tags_seen": 318.0, "time": "2026-11-06T05:09:37"}
+{"event": "train", "profile": "cerix", "step": 3260, "caption_loss": 0.8485, "tag_loss": 0.0958, "lr": 0.0012102, "it_per_s": 0.311, "time": "2026-11-06T05:10:41"}
+{"event": "train", "profile": "cerix", "step": 3280, "caption_loss": 0.8755, "tag_loss": 0.1114, "lr": 0.0011996, "it_per_s": 0.311, "time": "2026-11-06T05:11:45"}
+{"event": "train", "profile": "cerix", "step": 3300, "caption_loss": 0.8243, "tag_loss": 0.1073, "lr": 0.0011885, "it_per_s": 0.31, "time": "2026-11-06T05:12:52"}
+{"event": "train", "profile": "cerix", "step": 3320, "caption_loss": 0.8443, "tag_loss": 0.1014, "lr": 0.0011768, "it_per_s": 0.31, "time": "2026-11-06T05:13:59"}
+{"event": "train", "profile": "cerix", "step": 3340, "caption_loss": 0.8773, "tag_loss": 0.1085, "lr": 0.0011647, "it_per_s": 0.309, "time": "2026-11-06T05:15:04"}
+{"event": "train", "profile": "cerix", "step": 3360, "caption_loss": 0.8515, "tag_loss": 0.1154, "lr": 0.001152, "it_per_s": 0.309, "time": "2026-11-06T05:16:11"}
+{"event": "validation", "profile": "cerix", "step": 3360, "score": 0.44231, "caption_loss": 0.3903668325698793, "class_loss": 0.10388303077083895, "token_accuracy": 0.8521400778210116, "tag_f1": 0.8924050632911392, "tag_precision": 0.8952380952380953, "tag_recall": 0.889589905362776, "exact_match": 0.0, "tags_seen": 317.0, "time": "2026-11-06T05:16:13"}
+{"event": "train", "profile": "cerix", "step": 3380, "caption_loss": 0.8375, "tag_loss": 0.1031, "lr": 0.0011388, "it_per_s": 0.309, "time": "2026-11-06T05:17:19"}
+{"event": "train", "profile": "cerix", "step": 3400, "caption_loss": 0.8723, "tag_loss": 0.1117, "lr": 0.0011252, "it_per_s": 0.309, "time": "2026-11-06T05:18:23"}
+{"event": "train", "profile": "cerix", "step": 3420, "caption_loss": 0.8425, "tag_loss": 0.0993, "lr": 0.0011111, "it_per_s": 0.309, "time": "2026-11-06T05:19:28"}
+{"event": "train", "profile": "cerix", "step": 3440, "caption_loss": 0.8462, "tag_loss": 0.0984, "lr": 0.0010966, "it_per_s": 0.309, "time": "2026-11-06T05:20:33"}
+{"event": "train", "profile": "cerix", "step": 3460, "caption_loss": 0.8374, "tag_loss": 0.0908, "lr": 0.0010817, "it_per_s": 0.308, "time": "2026-11-06T05:21:41"}
+{"event": "train", "profile": "cerix", "step": 3480, "caption_loss": 0.8447, "tag_loss": 0.0954, "lr": 0.0010663, "it_per_s": 0.308, "time": "2026-11-06T05:22:49"}
+{"event": "validation", "profile": "cerix", "step": 3480, "score": 0.50971, "caption_loss": 0.44832750905557456, "class_loss": 0.12276604531825273, "token_accuracy": 0.8167330677290837, "tag_f1": 0.8744326777609681, "tag_precision": 0.8757575757575757, "tag_recall": 0.8731117824773413, "exact_match": 0.0, "tags_seen": 331.0, "time": "2026-11-06T05:22:51"}
+{"event": "train", "profile": "cerix", "step": 3500, "caption_loss": 0.8485, "tag_loss": 0.0982, "lr": 0.0010505, "it_per_s": 0.307, "time": "2026-11-06T05:24:00"}
+{"event": "train", "profile": "cerix", "step": 3520, "caption_loss": 0.8392, "tag_loss": 0.1056, "lr": 0.0010344, "it_per_s": 0.307, "time": "2026-11-06T05:25:07"}
+{"event": "train", "profile": "cerix", "step": 3540, "caption_loss": 0.8638, "tag_loss": 0.0982, "lr": 0.0010179, "it_per_s": 0.306, "time": "2026-11-06T05:26:14"}
+{"event": "train", "profile": "cerix", "step": 3560, "caption_loss": 0.8327, "tag_loss": 0.0946, "lr": 0.001001, "it_per_s": 0.306, "time": "2026-11-06T05:27:23"}
+{"event": "train", "profile": "cerix", "step": 3580, "caption_loss": 0.8602, "tag_loss": 0.1009, "lr": 0.0009839, "it_per_s": 0.306, "time": "2026-11-06T05:28:29"}
+{"event": "train", "profile": "cerix", "step": 3600, "caption_loss": 0.8212, "tag_loss": 0.0898, "lr": 0.0009664, "it_per_s": 0.306, "time": "2026-11-06T05:29:36"}
+{"event": "validation", "profile": "cerix", "step": 3600, "score": 0.59587, "caption_loss": 0.5298216440420611, "class_loss": 0.13210069174054026, "token_accuracy": 0.7843866171003717, "tag_f1": 0.8617176128093158, "tag_precision": 0.8731563421828908, "tag_recall": 0.8505747126436781, "exact_match": 0.0, "tags_seen": 348.0, "time": "2026-11-06T05:29:39"}
+{"event": "train", "profile": "cerix", "step": 3620, "caption_loss": 0.8435, "tag_loss": 0.0978, "lr": 0.0009486, "it_per_s": 0.305, "time": "2026-11-06T05:30:44"}
+{"event": "train", "profile": "cerix", "step": 3640, "caption_loss": 0.818, "tag_loss": 0.0906, "lr": 0.0009306, "it_per_s": 0.306, "time": "2026-11-06T05:31:48"}
+{"event": "train", "profile": "cerix", "step": 3660, "caption_loss": 0.8391, "tag_loss": 0.0924, "lr": 0.0009123, "it_per_s": 0.306, "time": "2026-11-06T05:32:52"}
+{"event": "train", "profile": "cerix", "step": 3680, "caption_loss": 0.8519, "tag_loss": 0.0946, "lr": 0.0008937, "it_per_s": 0.306, "time": "2026-11-06T05:33:57"}
+{"event": "train", "profile": "cerix", "step": 3700, "caption_loss": 0.9026, "tag_loss": 0.1091, "lr": 0.000875, "it_per_s": 0.306, "time": "2026-11-06T05:35:03"}
+{"event": "train", "profile": "cerix", "step": 3720, "caption_loss": 0.8711, "tag_loss": 0.1042, "lr": 0.000856, "it_per_s": 0.306, "time": "2026-11-06T05:36:10"}
+{"event": "validation", "profile": "cerix", "step": 3720, "score": 0.34264, "caption_loss": 0.31539427065381814, "class_loss": 0.05449035523951739, "token_accuracy": 0.8509803921568627, "tag_f1": 0.9219047619047618, "tag_precision": 0.9097744360902256, "tag_recall": 0.9343629343629344, "exact_match": 0.0, "tags_seen": 259.0, "time": "2026-11-06T05:36:12"}
+{"event": "train", "profile": "cerix", "step": 3740, "caption_loss": 0.9001, "tag_loss": 0.1006, "lr": 0.0008369, "it_per_s": 0.305, "time": "2026-11-06T05:37:16"}
+{"event": "train", "profile": "cerix", "step": 3760, "caption_loss": 0.8542, "tag_loss": 0.0963, "lr": 0.0008176, "it_per_s": 0.306, "time": "2026-11-06T05:38:19"}
+{"event": "train", "profile": "cerix", "step": 3780, "caption_loss": 0.8234, "tag_loss": 0.0941, "lr": 0.0007982, "it_per_s": 0.306, "time": "2026-11-06T05:39:23"}
+{"event": "train", "profile": "cerix", "step": 3800, "caption_loss": 0.8366, "tag_loss": 0.0967, "lr": 0.0007787, "it_per_s": 0.306, "time": "2026-11-06T05:40:28"}
+{"event": "train", "profile": "cerix", "step": 3820, "caption_loss": 0.8504, "tag_loss": 0.092, "lr": 0.0007591, "it_per_s": 0.306, "time": "2026-11-06T05:41:32"}
+{"event": "train", "profile": "cerix", "step": 3840, "caption_loss": 0.8176, "tag_loss": 0.0884, "lr": 0.0007394, "it_per_s": 0.306, "time": "2026-11-06T05:42:37"}
+{"event": "validation", "profile": "cerix", "step": 3840, "score": 0.51124, "caption_loss": 0.456854410469532, "class_loss": 0.10876702714240415, "token_accuracy": 0.8046875, "tag_f1": 0.8878504672897195, "tag_precision": 0.890625, "tag_recall": 0.8850931677018633, "exact_match": 0.0, "tags_seen": 322.0, "time": "2026-11-06T05:42:40"}
+{"event": "train", "profile": "cerix", "step": 3860, "caption_loss": 0.8442, "tag_loss": 0.094, "lr": 0.0007197, "it_per_s": 0.306, "time": "2026-11-06T05:43:43"}
+{"event": "train", "profile": "cerix", "step": 3880, "caption_loss": 0.8557, "tag_loss": 0.0984, "lr": 0.0006999, "it_per_s": 0.306, "time": "2026-11-06T05:44:47"}
+{"event": "train", "profile": "cerix", "step": 3900, "caption_loss": 0.8408, "tag_loss": 0.0917, "lr": 0.0006801, "it_per_s": 0.306, "time": "2026-11-06T05:45:51"}
+{"event": "train", "profile": "cerix", "step": 3920, "caption_loss": 0.8637, "tag_loss": 0.0928, "lr": 0.0006603, "it_per_s": 0.306, "time": "2026-11-06T05:46:56"}
+{"event": "train", "profile": "cerix", "step": 3940, "caption_loss": 0.8578, "tag_loss": 0.0933, "lr": 0.0006406, "it_per_s": 0.306, "time": "2026-11-06T05:48:02"}
+{"event": "train", "profile": "cerix", "step": 3960, "caption_loss": 0.8257, "tag_loss": 0.0875, "lr": 0.0006209, "it_per_s": 0.306, "time": "2026-11-06T05:49:06"}
+{"event": "validation", "profile": "cerix", "step": 3960, "score": 0.31999, "caption_loss": 0.29396346577426846, "class_loss": 0.05204824469555384, "token_accuracy": 0.8771929824561403, "tag_f1": 0.9161290322580645, "tag_precision": 0.9466666666666667, "tag_recall": 0.8875, "exact_match": 0.0, "tags_seen": 240.0, "time": "2026-11-06T05:49:09"}
+{"event": "train", "profile": "cerix", "step": 3980, "caption_loss": 0.8068, "tag_loss": 0.0847, "lr": 0.0006012, "it_per_s": 0.306, "time": "2026-11-06T05:50:13"}
+{"event": "train", "profile": "cerix", "step": 4000, "caption_loss": 0.8101, "tag_loss": 0.082, "lr": 0.0005817, "it_per_s": 0.306, "time": "2026-11-06T05:51:17"}
+{"event": "train", "profile": "cerix", "step": 4020, "caption_loss": 0.8812, "tag_loss": 0.093, "lr": 0.0005623, "it_per_s": 0.306, "time": "2026-11-06T05:52:21"}
+{"event": "train", "profile": "cerix", "step": 4040, "caption_loss": 0.9007, "tag_loss": 0.1001, "lr": 0.000543, "it_per_s": 0.307, "time": "2026-11-06T05:53:23"}
+{"event": "train", "profile": "cerix", "step": 4060, "caption_loss": 0.8568, "tag_loss": 0.0938, "lr": 0.0005239, "it_per_s": 0.307, "time": "2026-11-06T05:54:25"}
+{"event": "train", "profile": "cerix", "step": 4080, "caption_loss": 0.8388, "tag_loss": 0.0848, "lr": 0.0005049, "it_per_s": 0.307, "time": "2026-11-06T05:55:27"}
+{"event": "validation", "profile": "cerix", "step": 4080, "score": 0.47151, "caption_loss": 0.4289317720770415, "class_loss": 0.08515597759992227, "token_accuracy": 0.823321554770318, "tag_f1": 0.8922558922558924, "tag_precision": 0.8862876254180602, "tag_recall": 0.8983050847457628, "exact_match": 0.0, "tags_seen": 295.0, "time": "2026-11-06T05:55:30"}
+{"event": "train", "profile": "cerix", "step": 4100, "caption_loss": 0.8568, "tag_loss": 0.0935, "lr": 0.0004861, "it_per_s": 0.307, "time": "2026-11-06T05:56:33"}
+{"event": "train", "profile": "cerix", "step": 4120, "caption_loss": 0.8547, "tag_loss": 0.09, "lr": 0.0004676, "it_per_s": 0.307, "time": "2026-11-06T05:57:37"}
+{"event": "train", "profile": "cerix", "step": 4140, "caption_loss": 0.8411, "tag_loss": 0.0911, "lr": 0.0004493, "it_per_s": 0.307, "time": "2026-11-06T05:58:41"}
+{"event": "train", "profile": "cerix", "step": 4160, "caption_loss": 0.885, "tag_loss": 0.0929, "lr": 0.0004312, "it_per_s": 0.307, "time": "2026-11-06T05:59:46"}
+{"event": "train", "profile": "cerix", "step": 4180, "caption_loss": 0.838, "tag_loss": 0.0827, "lr": 0.0004134, "it_per_s": 0.307, "time": "2026-11-06T06:00:49"}
+{"event": "train", "profile": "cerix", "step": 4200, "caption_loss": 0.8387, "tag_loss": 0.0867, "lr": 0.0003959, "it_per_s": 0.307, "time": "2026-11-06T06:01:56"}
+{"event": "validation", "profile": "cerix", "step": 4200, "score": 0.39035, "caption_loss": 0.35715307457170237, "class_loss": 0.06640364109784708, "token_accuracy": 0.846441947565543, "tag_f1": 0.9217391304347825, "tag_precision": 0.916955017301038, "tag_recall": 0.9265734265734266, "exact_match": 0.0, "tags_seen": 286.0, "time": "2026-11-06T06:01:59"}
+{"event": "train", "profile": "cerix", "step": 4220, "caption_loss": 0.8724, "tag_loss": 0.0935, "lr": 0.0003787, "it_per_s": 0.307, "time": "2026-11-06T06:03:03"}
+{"event": "train", "profile": "cerix", "step": 4240, "caption_loss": 0.9076, "tag_loss": 0.1025, "lr": 0.0003618, "it_per_s": 0.307, "time": "2026-11-06T06:04:06"}
+{"event": "train", "profile": "cerix", "step": 4260, "caption_loss": 0.7849, "tag_loss": 0.0775, "lr": 0.0003452, "it_per_s": 0.307, "time": "2026-11-06T06:05:10"}
+{"event": "train", "profile": "cerix", "step": 4280, "caption_loss": 0.8624, "tag_loss": 0.0877, "lr": 0.0003291, "it_per_s": 0.307, "time": "2026-11-06T06:06:14"}
+{"event": "train", "profile": "cerix", "step": 4300, "caption_loss": 0.789, "tag_loss": 0.0817, "lr": 0.0003133, "it_per_s": 0.307, "time": "2026-11-06T06:07:20"}
+{"event": "train", "profile": "cerix", "step": 4320, "caption_loss": 0.8816, "tag_loss": 0.0921, "lr": 0.0002979, "it_per_s": 0.307, "time": "2026-11-06T06:08:25"}
+{"event": "validation", "profile": "cerix", "step": 4320, "score": 0.47607, "caption_loss": 0.4321542266727418, "class_loss": 0.08783892653454309, "token_accuracy": 0.8294573643410853, "tag_f1": 0.91437802907916, "tag_precision": 0.9158576051779935, "tag_recall": 0.9129032258064517, "exact_match": 0.0, "tags_seen": 310.0, "time": "2026-11-06T06:08:28"}
+{"event": "train", "profile": "cerix", "step": 4340, "caption_loss": 0.8306, "tag_loss": 0.0855, "lr": 0.0002829, "it_per_s": 0.307, "time": "2026-11-06T06:09:33"}
+{"event": "train", "profile": "cerix", "step": 4360, "caption_loss": 0.8552, "tag_loss": 0.0934, "lr": 0.0002683, "it_per_s": 0.307, "time": "2026-11-06T06:10:38"}
+{"event": "train", "profile": "cerix", "step": 4380, "caption_loss": 0.836, "tag_loss": 0.0921, "lr": 0.0002542, "it_per_s": 0.307, "time": "2026-11-06T06:11:43"}
+{"event": "train", "profile": "cerix", "step": 4400, "caption_loss": 0.86, "tag_loss": 0.0916, "lr": 0.0002405, "it_per_s": 0.307, "time": "2026-11-06T06:12:47"}
+{"event": "train", "profile": "cerix", "step": 4420, "caption_loss": 0.8221, "tag_loss": 0.0814, "lr": 0.0002273, "it_per_s": 0.307, "time": "2026-11-06T06:13:53"}
+{"event": "train", "profile": "cerix", "step": 4440, "caption_loss": 0.8355, "tag_loss": 0.0851, "lr": 0.0002146, "it_per_s": 0.307, "time": "2026-11-06T06:14:56"}
+{"event": "validation", "profile": "cerix", "step": 4440, "score": 0.31797, "caption_loss": 0.2951461913737845, "class_loss": 0.04564916813510588, "token_accuracy": 0.8687943262411347, "tag_f1": 0.9416195856873822, "tag_precision": 0.9328358208955224, "tag_recall": 0.9505703422053232, "exact_match": 0.0, "tags_seen": 263.0, "time": "2026-11-06T06:14:59"}
+{"event": "train", "profile": "cerix", "step": 4460, "caption_loss": 0.8709, "tag_loss": 0.1013, "lr": 0.0002024, "it_per_s": 0.307, "time": "2026-11-06T06:16:04"}
+{"event": "train", "profile": "cerix", "step": 4480, "caption_loss": 0.8331, "tag_loss": 0.09, "lr": 0.0001907, "it_per_s": 0.307, "time": "2026-11-06T06:17:08"}
+{"event": "train", "profile": "cerix", "step": 4500, "caption_loss": 0.8246, "tag_loss": 0.0885, "lr": 0.0001795, "it_per_s": 0.307, "time": "2026-11-06T06:18:11"}
+{"event": "train", "profile": "cerix", "step": 4520, "caption_loss": 0.8438, "tag_loss": 0.0857, "lr": 0.0001688, "it_per_s": 0.307, "time": "2026-11-06T06:19:14"}
+{"event": "train", "profile": "cerix", "step": 4540, "caption_loss": 0.8582, "tag_loss": 0.0921, "lr": 0.0001587, "it_per_s": 0.308, "time": "2026-11-06T06:20:17"}
+{"event": "train", "profile": "cerix", "step": 4560, "caption_loss": 0.8389, "tag_loss": 0.0899, "lr": 0.0001492, "it_per_s": 0.308, "time": "2026-11-06T06:21:20"}
+{"event": "validation", "profile": "cerix", "step": 4560, "score": 0.57452, "caption_loss": 0.5193771566924464, "class_loss": 0.1102898340115602, "token_accuracy": 0.7739463601532567, "tag_f1": 0.8796561604584526, "tag_precision": 0.882183908045977, "tag_recall": 0.8771428571428571, "exact_match": 0.0, "tags_seen": 350.0, "time": "2026-11-06T06:21:23"}
+{"event": "train", "profile": "cerix", "step": 4580, "caption_loss": 0.8131, "tag_loss": 0.0804, "lr": 0.0001402, "it_per_s": 0.308, "time": "2026-11-06T06:22:25"}
+{"event": "train", "profile": "cerix", "step": 4600, "caption_loss": 0.841, "tag_loss": 0.0888, "lr": 0.0001318, "it_per_s": 0.308, "time": "2026-11-06T06:23:28"}
+{"event": "train", "profile": "cerix", "step": 4620, "caption_loss": 0.8283, "tag_loss": 0.0829, "lr": 0.0001239, "it_per_s": 0.308, "time": "2026-11-06T06:24:30"}
+{"event": "train", "profile": "cerix", "step": 4640, "caption_loss": 0.8679, "tag_loss": 0.0947, "lr": 0.0001167, "it_per_s": 0.308, "time": "2026-11-06T06:25:33"}
+{"event": "train", "profile": "cerix", "step": 4660, "caption_loss": 0.8404, "tag_loss": 0.0876, "lr": 0.0001101, "it_per_s": 0.308, "time": "2026-11-06T06:26:38"}
+{"event": "train", "profile": "cerix", "step": 4680, "caption_loss": 0.8288, "tag_loss": 0.0839, "lr": 0.0001041, "it_per_s": 0.308, "time": "2026-11-06T06:27:43"}
+{"event": "validation", "profile": "cerix", "step": 4680, "score": 0.52566, "caption_loss": 0.47593302583489805, "class_loss": 0.09946040997559998, "token_accuracy": 0.8283261802575107, "tag_f1": 0.8930817610062893, "tag_precision": 0.8958990536277602, "tag_recall": 0.890282131661442, "exact_match": 0.0, "tags_seen": 319.0, "time": "2026-11-06T06:27:45"}
+{"event": "train", "profile": "cerix", "step": 4700, "caption_loss": 0.8338, "tag_loss": 0.0825, "lr": 9.86e-05, "it_per_s": 0.308, "time": "2026-11-06T06:28:48"}
+{"event": "train", "profile": "cerix", "step": 4720, "caption_loss": 0.8282, "tag_loss": 0.0894, "lr": 9.39e-05, "it_per_s": 0.308, "time": "2026-11-06T06:29:51"}
+{"event": "train", "profile": "cerix", "step": 4740, "caption_loss": 0.8372, "tag_loss": 0.0876, "lr": 8.97e-05, "it_per_s": 0.308, "time": "2026-11-06T06:30:54"}
+{"event": "train", "profile": "cerix", "step": 4760, "caption_loss": 0.7852, "tag_loss": 0.0802, "lr": 8.62e-05, "it_per_s": 0.308, "time": "2026-11-06T06:32:00"}
+{"event": "train", "profile": "cerix", "step": 4780, "caption_loss": 0.8304, "tag_loss": 0.086, "lr": 8.32e-05, "it_per_s": 0.308, "time": "2026-11-06T06:33:02"}
+{"event": "train", "profile": "cerix", "step": 4800, "caption_loss": 0.8224, "tag_loss": 0.0833, "lr": 8.1e-05, "it_per_s": 0.308, "time": "2026-11-06T06:34:03"}
+{"event": "validation", "profile": "cerix", "step": 4800, "score": 0.42984, "caption_loss": 0.393231509388357, "class_loss": 0.07322132587432861, "token_accuracy": 0.8369565217391305, "tag_f1": 0.910958904109589, "tag_precision": 0.9300699300699301, "tag_recall": 0.8926174496644296, "exact_match": 0.0, "tags_seen": 298.0, "time": "2026-11-06T06:34:06"}
+{"event": "train", "profile": "cerix", "step": 4820, "caption_loss": 0.815, "tag_loss": 0.081, "lr": 7.93e-05, "it_per_s": 0.308, "time": "2026-11-06T06:35:08"}
+{"event": "train", "profile": "cerix", "step": 4840, "caption_loss": 0.8162, "tag_loss": 0.0822, "lr": 7.84e-05, "it_per_s": 0.309, "time": "2026-11-06T06:36:10"}
+{"event": "train", "profile": "cerix", "step": 4860, "caption_loss": 0.8305, "tag_loss": 0.0829, "lr": 7.8e-05, "it_per_s": 0.309, "time": "2026-11-06T06:37:13"}
+{"event": "validation", "profile": "cerix", "step": 4860, "score": 0.49306, "caption_loss": 0.4504593195540182, "class_loss": 0.08521065424228537, "token_accuracy": 0.8089887640449438, "tag_f1": 0.922077922077922, "tag_precision": 0.9342105263157895, "tag_recall": 0.9102564102564102, "exact_match": 0.0, "tags_seen": 312.0, "time": "2026-11-06T06:37:15"}
+{"event": "stop", "profile": "cerix", "step": 4860, "best_score": 0.31797077544133745, "minutes": 110.2, "time": "2026-11-06T06:37:15"}
+{"event": "start", "profile": "cerix", "params": 10853606, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 4860, "target_step": 7320, "batch": 8, "accumulation": 2, "lr": 0.0013, "torch": "2.15.0+cu132", "time": "2026-11-06T07:33:42"}
+{"event": "train", "profile": "cerix", "step": 4880, "caption_loss": 0.9602, "tag_loss": 0.1437, "lr": 0.00026, "it_per_s": 0.338, "time": "2026-11-06T07:34:41"}
+{"event": "train", "profile": "cerix", "step": 4900, "caption_loss": 0.8665, "tag_loss": 0.1189, "lr": 0.00052, "it_per_s": 0.341, "time": "2026-11-06T07:35:39"}
+{"event": "train", "profile": "cerix", "step": 4920, "caption_loss": 0.8002, "tag_loss": 0.1214, "lr": 0.00078, "it_per_s": 0.338, "time": "2026-11-06T07:36:39"}
+{"event": "validation", "profile": "cerix", "step": 4920, "score": 0.61944, "caption_loss": 0.5548116347369025, "class_loss": 0.12926105521191125, "token_accuracy": 0.8156862745098039, "tag_f1": 0.8972332015810277, "tag_precision": 0.8972332015810277, "tag_recall": 0.8972332015810277, "exact_match": 0.0, "tags_seen": 253.0, "time": "2026-11-06T07:36:42"}
+{"event": "train", "profile": "cerix", "step": 4940, "caption_loss": 0.7837, "tag_loss": 0.0998, "lr": 0.00104, "it_per_s": 0.294, "time": "2026-11-06T07:38:14"}
+{"event": "train", "profile": "cerix", "step": 4960, "caption_loss": 0.7994, "tag_loss": 0.107, "lr": 0.0013, "it_per_s": 0.289, "time": "2026-11-06T07:39:27"}
+{"event": "train", "profile": "cerix", "step": 4980, "caption_loss": 0.8179, "tag_loss": 0.1011, "lr": 0.0012998, "it_per_s": 0.295, "time": "2026-11-06T07:40:29"}
+{"event": "train", "profile": "cerix", "step": 5000, "caption_loss": 0.8183, "tag_loss": 0.1007, "lr": 0.0012992, "it_per_s": 0.298, "time": "2026-11-06T07:41:31"}
+{"event": "train", "profile": "cerix", "step": 5020, "caption_loss": 0.8014, "tag_loss": 0.1007, "lr": 0.0012981, "it_per_s": 0.3, "time": "2026-11-06T07:42:35"}
+{"event": "train", "profile": "cerix", "step": 5040, "caption_loss": 0.8233, "tag_loss": 0.1083, "lr": 0.0012966, "it_per_s": 0.302, "time": "2026-11-06T07:43:37"}
+{"event": "validation", "profile": "cerix", "step": 5040, "score": 0.79164, "caption_loss": 0.7180331470520516, "class_loss": 0.1472037503089028, "token_accuracy": 0.7804878048780488, "tag_f1": 0.8691099476439791, "tag_precision": 0.8586206896551725, "tag_recall": 0.8798586572438163, "exact_match": 0.0, "tags_seen": 283.0, "time": "2026-11-06T07:43:40"}
+{"event": "train", "profile": "cerix", "step": 5060, "caption_loss": 0.8074, "tag_loss": 0.1031, "lr": 0.0012947, "it_per_s": 0.303, "time": "2026-11-06T07:44:43"}
+{"event": "train", "profile": "cerix", "step": 5080, "caption_loss": 0.7817, "tag_loss": 0.0953, "lr": 0.0012923, "it_per_s": 0.304, "time": "2026-11-06T07:45:46"}
+{"event": "train", "profile": "cerix", "step": 5100, "caption_loss": 0.7797, "tag_loss": 0.0948, "lr": 0.0012896, "it_per_s": 0.305, "time": "2026-11-06T07:46:49"}
+{"event": "train", "profile": "cerix", "step": 5120, "caption_loss": 0.7957, "tag_loss": 0.0989, "lr": 0.0012864, "it_per_s": 0.307, "time": "2026-11-06T07:47:49"}
+{"event": "train", "profile": "cerix", "step": 5140, "caption_loss": 0.7861, "tag_loss": 0.0939, "lr": 0.0012827, "it_per_s": 0.308, "time": "2026-11-06T07:48:51"}
+{"event": "train", "profile": "cerix", "step": 5160, "caption_loss": 0.7693, "tag_loss": 0.0885, "lr": 0.0012787, "it_per_s": 0.309, "time": "2026-11-06T07:49:52"}
+{"event": "validation", "profile": "cerix", "step": 5160, "score": 0.49511, "caption_loss": 0.44168136303241434, "class_loss": 0.10684753834516153, "token_accuracy": 0.8461538461538461, "tag_f1": 0.8893360160965794, "tag_precision": 0.876984126984127, "tag_recall": 0.9020408163265307, "exact_match": 0.0, "tags_seen": 245.0, "time": "2026-11-06T07:49:54"}
+{"event": "train", "profile": "cerix", "step": 5180, "caption_loss": 0.7721, "tag_loss": 0.0888, "lr": 0.0012742, "it_per_s": 0.31, "time": "2026-11-06T07:50:54"}
+{"event": "train", "profile": "cerix", "step": 5200, "caption_loss": 0.7904, "tag_loss": 0.0959, "lr": 0.0012693, "it_per_s": 0.311, "time": "2026-11-06T07:51:54"}
+{"event": "train", "profile": "cerix", "step": 5220, "caption_loss": 0.7916, "tag_loss": 0.0927, "lr": 0.001264, "it_per_s": 0.313, "time": "2026-11-06T07:52:52"}
+{"event": "train", "profile": "cerix", "step": 5240, "caption_loss": 0.7828, "tag_loss": 0.0934, "lr": 0.0012583, "it_per_s": 0.314, "time": "2026-11-06T07:53:51"}
+{"event": "train", "profile": "cerix", "step": 5260, "caption_loss": 0.7816, "tag_loss": 0.0893, "lr": 0.0012522, "it_per_s": 0.315, "time": "2026-11-06T07:54:50"}
+{"event": "train", "profile": "cerix", "step": 5280, "caption_loss": 0.7782, "tag_loss": 0.0906, "lr": 0.0012457, "it_per_s": 0.317, "time": "2026-11-06T07:55:48"}
+{"event": "validation", "profile": "cerix", "step": 5280, "score": 0.7808, "caption_loss": 0.6846377979625355, "class_loss": 0.19232379431012034, "token_accuracy": 0.7854545454545454, "tag_f1": 0.8436018957345971, "tag_precision": 0.8422712933753943, "tag_recall": 0.8449367088607594, "exact_match": 0.0, "tags_seen": 316.0, "time": "2026-11-06T07:55:50"}
+{"event": "train", "profile": "cerix", "step": 5300, "caption_loss": 0.8506, "tag_loss": 0.1081, "lr": 0.0012388, "it_per_s": 0.317, "time": "2026-11-06T07:56:48"}
+{"event": "train", "profile": "cerix", "step": 5320, "caption_loss": 0.8145, "tag_loss": 0.1014, "lr": 0.0012315, "it_per_s": 0.319, "time": "2026-11-06T07:57:46"}
+{"event": "train", "profile": "cerix", "step": 5340, "caption_loss": 0.7907, "tag_loss": 0.1004, "lr": 0.0012239, "it_per_s": 0.32, "time": "2026-11-06T07:58:44"}
+{"event": "train", "profile": "cerix", "step": 5360, "caption_loss": 0.7956, "tag_loss": 0.0918, "lr": 0.0012158, "it_per_s": 0.32, "time": "2026-11-06T07:59:42"}
+{"event": "train", "profile": "cerix", "step": 5380, "caption_loss": 0.7817, "tag_loss": 0.0905, "lr": 0.0012074, "it_per_s": 0.321, "time": "2026-11-06T08:00:40"}
+{"event": "train", "profile": "cerix", "step": 5400, "caption_loss": 0.7565, "tag_loss": 0.08, "lr": 0.0011986, "it_per_s": 0.322, "time": "2026-11-06T08:01:40"}
+{"event": "validation", "profile": "cerix", "step": 5400, "score": 0.6203, "caption_loss": 0.5499884592343683, "class_loss": 0.14062553986735726, "token_accuracy": 0.7842465753424658, "tag_f1": 0.8735632183908045, "tag_precision": 0.8926174496644296, "tag_recall": 0.8553054662379421, "exact_match": 0.0, "tags_seen": 311.0, "time": "2026-11-06T08:01:42"}
+{"event": "train", "profile": "cerix", "step": 5420, "caption_loss": 0.8071, "tag_loss": 0.1027, "lr": 0.0011895, "it_per_s": 0.322, "time": "2026-11-06T08:02:40"}
+{"event": "train", "profile": "cerix", "step": 5440, "caption_loss": 0.7594, "tag_loss": 0.0849, "lr": 0.0011799, "it_per_s": 0.323, "time": "2026-11-06T08:03:39"}
+{"event": "train", "profile": "cerix", "step": 5460, "caption_loss": 0.8167, "tag_loss": 0.0932, "lr": 0.0011701, "it_per_s": 0.323, "time": "2026-11-06T08:04:38"}
+{"event": "train", "profile": "cerix", "step": 5480, "caption_loss": 0.7493, "tag_loss": 0.0867, "lr": 0.0011599, "it_per_s": 0.324, "time": "2026-11-06T08:05:36"}
+{"event": "train", "profile": "cerix", "step": 5500, "caption_loss": 0.7859, "tag_loss": 0.0907, "lr": 0.0011494, "it_per_s": 0.324, "time": "2026-11-06T08:06:36"}
+{"event": "train", "profile": "cerix", "step": 5520, "caption_loss": 0.7817, "tag_loss": 0.091, "lr": 0.0011385, "it_per_s": 0.317, "time": "2026-11-06T08:08:21"}
+{"event": "validation", "profile": "cerix", "step": 5520, "score": 0.58389, "caption_loss": 0.5265654697213121, "class_loss": 0.11464158145860694, "token_accuracy": 0.8028673835125448, "tag_f1": 0.8914858096828047, "tag_precision": 0.8841059602649006, "tag_recall": 0.898989898989899, "exact_match": 0.0, "tags_seen": 297.0, "time": "2026-11-06T08:08:24"}
+{"event": "train", "profile": "cerix", "step": 5540, "caption_loss": 0.8076, "tag_loss": 0.0964, "lr": 0.0011273, "it_per_s": 0.317, "time": "2026-11-06T08:09:28"}
+{"event": "train", "profile": "cerix", "step": 5560, "caption_loss": 0.7545, "tag_loss": 0.0838, "lr": 0.0011158, "it_per_s": 0.317, "time": "2026-11-06T08:10:29"}
+{"event": "train", "profile": "cerix", "step": 5580, "caption_loss": 0.775, "tag_loss": 0.0923, "lr": 0.001104, "it_per_s": 0.317, "time": "2026-11-06T08:11:33"}
+{"event": "train", "profile": "cerix", "step": 5600, "caption_loss": 0.756, "tag_loss": 0.0789, "lr": 0.001092, "it_per_s": 0.317, "time": "2026-11-06T08:12:38"}
+{"event": "train", "profile": "cerix", "step": 5620, "caption_loss": 0.7858, "tag_loss": 0.0891, "lr": 0.0010796, "it_per_s": 0.317, "time": "2026-11-06T08:13:43"}
+{"event": "train", "profile": "cerix", "step": 5640, "caption_loss": 0.8011, "tag_loss": 0.0964, "lr": 0.0010669, "it_per_s": 0.316, "time": "2026-11-06T08:14:47"}
+{"event": "validation", "profile": "cerix", "step": 5640, "score": 0.27012, "caption_loss": 0.25104143916363697, "class_loss": 0.03815220906559763, "token_accuracy": 0.9116465863453815, "tag_f1": 0.9454545454545454, "tag_precision": 0.9497716894977168, "tag_recall": 0.9411764705882353, "exact_match": 0.0, "tags_seen": 221.0, "time": "2026-11-06T08:14:50"}
+{"event": "train", "profile": "cerix", "step": 5660, "caption_loss": 0.7743, "tag_loss": 0.0895, "lr": 0.001054, "it_per_s": 0.316, "time": "2026-11-06T08:15:54"}
+{"event": "train", "profile": "cerix", "step": 5680, "caption_loss": 0.7488, "tag_loss": 0.0784, "lr": 0.0010409, "it_per_s": 0.316, "time": "2026-11-06T08:16:59"}
+{"event": "train", "profile": "cerix", "step": 5700, "caption_loss": 0.777, "tag_loss": 0.0926, "lr": 0.0010274, "it_per_s": 0.316, "time": "2026-11-06T08:18:00"}
+{"event": "train", "profile": "cerix", "step": 5720, "caption_loss": 0.79, "tag_loss": 0.0844, "lr": 0.0010138, "it_per_s": 0.316, "time": "2026-11-06T08:19:05"}
+{"event": "train", "profile": "cerix", "step": 5740, "caption_loss": 0.7791, "tag_loss": 0.0894, "lr": 0.0009999, "it_per_s": 0.316, "time": "2026-11-06T08:20:11"}
+{"event": "train", "profile": "cerix", "step": 5760, "caption_loss": 0.784, "tag_loss": 0.0926, "lr": 0.0009858, "it_per_s": 0.315, "time": "2026-11-06T08:21:19"}
+{"event": "validation", "profile": "cerix", "step": 5760, "score": 0.54844, "caption_loss": 0.4803378743336613, "class_loss": 0.1362117871470835, "token_accuracy": 0.8195488721804511, "tag_f1": 0.8537005163511188, "tag_precision": 0.8641114982578397, "tag_recall": 0.8435374149659864, "exact_match": 0.0, "tags_seen": 294.0, "time": "2026-11-06T08:21:21"}
+{"event": "train", "profile": "cerix", "step": 5780, "caption_loss": 0.7755, "tag_loss": 0.0881, "lr": 0.0009714, "it_per_s": 0.315, "time": "2026-11-06T08:22:23"}
+{"event": "train", "profile": "cerix", "step": 5800, "caption_loss": 0.7673, "tag_loss": 0.0825, "lr": 0.0009569, "it_per_s": 0.315, "time": "2026-11-06T08:23:23"}
+{"event": "train", "profile": "cerix", "step": 5820, "caption_loss": 0.7554, "tag_loss": 0.0813, "lr": 0.0009422, "it_per_s": 0.316, "time": "2026-11-06T08:24:24"}
+{"event": "train", "profile": "cerix", "step": 5840, "caption_loss": 0.8002, "tag_loss": 0.0909, "lr": 0.0009273, "it_per_s": 0.316, "time": "2026-11-06T08:25:24"}
+{"event": "train", "profile": "cerix", "step": 5860, "caption_loss": 0.7631, "tag_loss": 0.0824, "lr": 0.0009123, "it_per_s": 0.316, "time": "2026-11-06T08:26:26"}
+{"event": "train", "profile": "cerix", "step": 5880, "caption_loss": 0.7406, "tag_loss": 0.0826, "lr": 0.000897, "it_per_s": 0.316, "time": "2026-11-06T08:27:26"}
+{"event": "validation", "profile": "cerix", "step": 5880, "score": 0.46703, "caption_loss": 0.4131223512074304, "class_loss": 0.10781763065820453, "token_accuracy": 0.8571428571428571, "tag_f1": 0.8785714285714286, "tag_precision": 0.8945454545454545, "tag_recall": 0.8631578947368421, "exact_match": 0.0, "tags_seen": 285.0, "time": "2026-11-06T08:27:29"}
+{"event": "train", "profile": "cerix", "step": 5900, "caption_loss": 0.7986, "tag_loss": 0.0973, "lr": 0.0008817, "it_per_s": 0.316, "time": "2026-11-06T08:28:30"}
+{"event": "train", "profile": "cerix", "step": 5920, "caption_loss": 0.7633, "tag_loss": 0.084, "lr": 0.0008662, "it_per_s": 0.316, "time": "2026-11-06T08:29:32"}
+{"event": "train", "profile": "cerix", "step": 5940, "caption_loss": 0.758, "tag_loss": 0.0799, "lr": 0.0008505, "it_per_s": 0.317, "time": "2026-11-06T08:30:34"}
+{"event": "train", "profile": "cerix", "step": 5960, "caption_loss": 0.7929, "tag_loss": 0.0854, "lr": 0.0008348, "it_per_s": 0.317, "time": "2026-11-06T08:31:34"}
+{"event": "train", "profile": "cerix", "step": 5980, "caption_loss": 0.7544, "tag_loss": 0.0778, "lr": 0.0008189, "it_per_s": 0.317, "time": "2026-11-06T08:32:34"}
+{"event": "train", "profile": "cerix", "step": 6000, "caption_loss": 0.7353, "tag_loss": 0.0771, "lr": 0.000803, "it_per_s": 0.317, "time": "2026-11-06T08:33:35"}
+{"event": "validation", "profile": "cerix", "step": 6000, "score": 0.43437, "caption_loss": 0.3835257487510567, "class_loss": 0.10168061859306247, "token_accuracy": 0.8582089552238806, "tag_f1": 0.8825622775800711, "tag_precision": 0.8888888888888888, "tag_recall": 0.8763250883392226, "exact_match": 0.0, "tags_seen": 283.0, "time": "2026-11-06T08:33:37"}
+{"event": "train", "profile": "cerix", "step": 6020, "caption_loss": 0.7599, "tag_loss": 0.0824, "lr": 0.000787, "it_per_s": 0.317, "time": "2026-11-06T08:34:41"}
+{"event": "train", "profile": "cerix", "step": 6040, "caption_loss": 0.7708, "tag_loss": 0.0832, "lr": 0.0007709, "it_per_s": 0.317, "time": "2026-11-06T08:35:42"}
+{"event": "train", "profile": "cerix", "step": 6060, "caption_loss": 0.8153, "tag_loss": 0.0897, "lr": 0.0007548, "it_per_s": 0.317, "time": "2026-11-06T08:36:42"}
+{"event": "train", "profile": "cerix", "step": 6080, "caption_loss": 0.7509, "tag_loss": 0.0769, "lr": 0.0007386, "it_per_s": 0.318, "time": "2026-11-06T08:37:42"}
+{"event": "train", "profile": "cerix", "step": 6100, "caption_loss": 0.742, "tag_loss": 0.072, "lr": 0.0007223, "it_per_s": 0.318, "time": "2026-11-06T08:38:41"}
+{"event": "train", "profile": "cerix", "step": 6120, "caption_loss": 0.7572, "tag_loss": 0.0765, "lr": 0.0007061, "it_per_s": 0.318, "time": "2026-11-06T08:39:41"}
+{"event": "validation", "profile": "cerix", "step": 6120, "score": 0.43836, "caption_loss": 0.3947733460050641, "class_loss": 0.08717394149166414, "token_accuracy": 0.8446969696969697, "tag_f1": 0.9069767441860465, "tag_precision": 0.9069767441860465, "tag_recall": 0.9069767441860465, "exact_match": 0.0, "tags_seen": 301.0, "time": "2026-11-06T08:39:43"}
+{"event": "train", "profile": "cerix", "step": 6140, "caption_loss": 0.7704, "tag_loss": 0.077, "lr": 0.0006898, "it_per_s": 0.318, "time": "2026-11-06T08:40:41"}
+{"event": "train", "profile": "cerix", "step": 6160, "caption_loss": 0.7399, "tag_loss": 0.0783, "lr": 0.0006735, "it_per_s": 0.319, "time": "2026-11-06T08:41:43"}
+{"event": "train", "profile": "cerix", "step": 6180, "caption_loss": 0.7441, "tag_loss": 0.0771, "lr": 0.0006573, "it_per_s": 0.319, "time": "2026-11-06T08:42:45"}
+{"event": "train", "profile": "cerix", "step": 6200, "caption_loss": 0.7517, "tag_loss": 0.0792, "lr": 0.0006411, "it_per_s": 0.319, "time": "2026-11-06T08:43:49"}
+{"event": "train", "profile": "cerix", "step": 6220, "caption_loss": 0.7765, "tag_loss": 0.0859, "lr": 0.0006249, "it_per_s": 0.319, "time": "2026-11-06T08:44:50"}
+{"event": "train", "profile": "cerix", "step": 6240, "caption_loss": 0.7265, "tag_loss": 0.0649, "lr": 0.0006087, "it_per_s": 0.319, "time": "2026-11-06T08:45:51"}
+{"event": "validation", "profile": "cerix", "step": 6240, "score": 0.41927, "caption_loss": 0.3793806255988355, "class_loss": 0.0797875365991702, "token_accuracy": 0.8641509433962264, "tag_f1": 0.8961748633879782, "tag_precision": 0.8978102189781022, "tag_recall": 0.8945454545454545, "exact_match": 0.0, "tags_seen": 275.0, "time": "2026-11-06T08:45:54"}
+{"event": "train", "profile": "cerix", "step": 6260, "caption_loss": 0.7399, "tag_loss": 0.0783, "lr": 0.0005926, "it_per_s": 0.319, "time": "2026-11-06T08:46:56"}
+{"event": "train", "profile": "cerix", "step": 6280, "caption_loss": 0.7523, "tag_loss": 0.0762, "lr": 0.0005766, "it_per_s": 0.319, "time": "2026-11-06T08:47:59"}
+{"event": "train", "profile": "cerix", "step": 6300, "caption_loss": 0.7511, "tag_loss": 0.0763, "lr": 0.0005606, "it_per_s": 0.318, "time": "2026-11-06T08:49:04"}
+{"event": "train", "profile": "cerix", "step": 6320, "caption_loss": 0.7606, "tag_loss": 0.0787, "lr": 0.0005448, "it_per_s": 0.318, "time": "2026-11-06T08:50:09"}
+{"event": "train", "profile": "cerix", "step": 6340, "caption_loss": 0.769, "tag_loss": 0.0732, "lr": 0.000529, "it_per_s": 0.318, "time": "2026-11-06T08:51:15"}
+{"event": "train", "profile": "cerix", "step": 6360, "caption_loss": 0.7508, "tag_loss": 0.0755, "lr": 0.0005134, "it_per_s": 0.318, "time": "2026-11-06T08:52:23"}
+{"event": "validation", "profile": "cerix", "step": 6360, "score": 0.41058, "caption_loss": 0.37108602194950496, "class_loss": 0.07897959769457236, "token_accuracy": 0.8922413793103449, "tag_f1": 0.8982725527831094, "tag_precision": 0.9322709163346613, "tag_recall": 0.8666666666666667, "exact_match": 0.0, "tags_seen": 270.0, "time": "2026-11-06T08:52:26"}
+{"event": "train", "profile": "cerix", "step": 6380, "caption_loss": 0.7373, "tag_loss": 0.0731, "lr": 0.0004979, "it_per_s": 0.317, "time": "2026-11-06T08:53:35"}
+{"event": "train", "profile": "cerix", "step": 6400, "caption_loss": 0.7427, "tag_loss": 0.0797, "lr": 0.0004825, "it_per_s": 0.317, "time": "2026-11-06T08:54:40"}
+{"event": "train", "profile": "cerix", "step": 6420, "caption_loss": 0.7735, "tag_loss": 0.0792, "lr": 0.0004673, "it_per_s": 0.317, "time": "2026-11-06T08:55:45"}
+{"event": "train", "profile": "cerix", "step": 6440, "caption_loss": 0.7452, "tag_loss": 0.0678, "lr": 0.0004522, "it_per_s": 0.317, "time": "2026-11-06T08:56:50"}
+{"event": "train", "profile": "cerix", "step": 6460, "caption_loss": 0.7398, "tag_loss": 0.0719, "lr": 0.0004373, "it_per_s": 0.317, "time": "2026-11-06T08:57:56"}
+{"event": "train", "profile": "cerix", "step": 6480, "caption_loss": 0.7528, "tag_loss": 0.0735, "lr": 0.0004225, "it_per_s": 0.316, "time": "2026-11-06T08:59:02"}
+{"event": "validation", "profile": "cerix", "step": 6480, "score": 0.44281, "caption_loss": 0.40012676796216645, "class_loss": 0.0853672123503411, "token_accuracy": 0.8239700374531835, "tag_f1": 0.9072164948453608, "tag_precision": 0.9010238907849829, "tag_recall": 0.9134948096885813, "exact_match": 0.0, "tags_seen": 289.0, "time": "2026-11-06T08:59:05"}
+{"event": "train", "profile": "cerix", "step": 6500, "caption_loss": 0.769, "tag_loss": 0.0791, "lr": 0.000408, "it_per_s": 0.316, "time": "2026-11-06T09:00:10"}
+{"event": "train", "profile": "cerix", "step": 6520, "caption_loss": 0.7249, "tag_loss": 0.0696, "lr": 0.0003937, "it_per_s": 0.316, "time": "2026-11-06T09:01:16"}
+{"event": "train", "profile": "cerix", "step": 6540, "caption_loss": 0.7502, "tag_loss": 0.0794, "lr": 0.0003795, "it_per_s": 0.316, "time": "2026-11-06T09:02:25"}
+{"event": "train", "profile": "cerix", "step": 6560, "caption_loss": 0.7763, "tag_loss": 0.0727, "lr": 0.0003656, "it_per_s": 0.315, "time": "2026-11-06T09:03:31"}
+{"event": "train", "profile": "cerix", "step": 6580, "caption_loss": 0.7369, "tag_loss": 0.0711, "lr": 0.0003519, "it_per_s": 0.315, "time": "2026-11-06T09:04:41"}
+{"event": "train", "profile": "cerix", "step": 6600, "caption_loss": 0.7613, "tag_loss": 0.0762, "lr": 0.0003385, "it_per_s": 0.315, "time": "2026-11-06T09:05:53"}
+{"event": "validation", "profile": "cerix", "step": 6600, "score": 0.27169, "caption_loss": 0.24608520027640815, "class_loss": 0.0512161433011636, "token_accuracy": 0.9055944055944056, "tag_f1": 0.937984496124031, "tag_precision": 0.9490196078431372, "tag_recall": 0.9272030651340997, "exact_match": 0.0, "tags_seen": 261.0, "time": "2026-11-06T09:05:56"}
+{"event": "train", "profile": "cerix", "step": 6620, "caption_loss": 0.7337, "tag_loss": 0.0665, "lr": 0.0003253, "it_per_s": 0.314, "time": "2026-11-06T09:07:03"}
+{"event": "train", "profile": "cerix", "step": 6640, "caption_loss": 0.762, "tag_loss": 0.0813, "lr": 0.0003123, "it_per_s": 0.314, "time": "2026-11-06T09:08:12"}
+{"event": "train", "profile": "cerix", "step": 6660, "caption_loss": 0.7467, "tag_loss": 0.0689, "lr": 0.0002997, "it_per_s": 0.314, "time": "2026-11-06T09:09:18"}
+{"event": "train", "profile": "cerix", "step": 6680, "caption_loss": 0.747, "tag_loss": 0.0716, "lr": 0.0002873, "it_per_s": 0.314, "time": "2026-11-06T09:10:25"}
+{"event": "train", "profile": "cerix", "step": 6700, "caption_loss": 0.7662, "tag_loss": 0.0773, "lr": 0.0002751, "it_per_s": 0.314, "time": "2026-11-06T09:11:30"}
+{"event": "train", "profile": "cerix", "step": 6720, "caption_loss": 0.7741, "tag_loss": 0.0758, "lr": 0.0002633, "it_per_s": 0.313, "time": "2026-11-06T09:12:36"}
+{"event": "validation", "profile": "cerix", "step": 6720, "score": 0.40722, "caption_loss": 0.37245833549054214, "class_loss": 0.06951902241542421, "token_accuracy": 0.8560311284046692, "tag_f1": 0.9239130434782609, "tag_precision": 0.9205776173285198, "tag_recall": 0.9272727272727272, "exact_match": 0.0, "tags_seen": 275.0, "time": "2026-11-06T09:12:39"}
+{"event": "train", "profile": "cerix", "step": 6740, "caption_loss": 0.7447, "tag_loss": 0.0683, "lr": 0.0002518, "it_per_s": 0.313, "time": "2026-11-06T09:13:44"}
+{"event": "train", "profile": "cerix", "step": 6760, "caption_loss": 0.7412, "tag_loss": 0.0728, "lr": 0.0002406, "it_per_s": 0.313, "time": "2026-11-06T09:14:53"}
+{"event": "train", "profile": "cerix", "step": 6780, "caption_loss": 0.7514, "tag_loss": 0.0718, "lr": 0.0002297, "it_per_s": 0.313, "time": "2026-11-06T09:15:58"}
+{"event": "train", "profile": "cerix", "step": 6800, "caption_loss": 0.7107, "tag_loss": 0.0619, "lr": 0.0002192, "it_per_s": 0.313, "time": "2026-11-06T09:17:05"}
+{"event": "train", "profile": "cerix", "step": 6820, "caption_loss": 0.7512, "tag_loss": 0.0714, "lr": 0.0002089, "it_per_s": 0.313, "time": "2026-11-06T09:18:10"}
+{"event": "train", "profile": "cerix", "step": 6840, "caption_loss": 0.7444, "tag_loss": 0.0672, "lr": 0.000199, "it_per_s": 0.313, "time": "2026-11-06T09:19:15"}
+{"event": "validation", "profile": "cerix", "step": 6840, "score": 0.37272, "caption_loss": 0.3403080018494418, "class_loss": 0.06483337111856746, "token_accuracy": 0.8535564853556485, "tag_f1": 0.9236641221374047, "tag_precision": 0.9272030651340997, "tag_recall": 0.9201520912547528, "exact_match": 0.0, "tags_seen": 263.0, "time": "2026-11-06T09:19:17"}
+{"event": "train", "profile": "cerix", "step": 6860, "caption_loss": 0.7441, "tag_loss": 0.0741, "lr": 0.0001895, "it_per_s": 0.312, "time": "2026-11-06T09:20:23"}
+{"event": "train", "profile": "cerix", "step": 6880, "caption_loss": 0.759, "tag_loss": 0.0765, "lr": 0.0001803, "it_per_s": 0.312, "time": "2026-11-06T09:21:27"}
+{"event": "train", "profile": "cerix", "step": 6900, "caption_loss": 0.7518, "tag_loss": 0.0687, "lr": 0.0001715, "it_per_s": 0.312, "time": "2026-11-06T09:22:31"}
+{"event": "train", "profile": "cerix", "step": 6920, "caption_loss": 0.7816, "tag_loss": 0.0752, "lr": 0.000163, "it_per_s": 0.312, "time": "2026-11-06T09:23:35"}
+{"event": "train", "profile": "cerix", "step": 6940, "caption_loss": 0.764, "tag_loss": 0.0728, "lr": 0.0001549, "it_per_s": 0.312, "time": "2026-11-06T09:24:38"}
+{"event": "train", "profile": "cerix", "step": 6960, "caption_loss": 0.7353, "tag_loss": 0.0705, "lr": 0.0001472, "it_per_s": 0.313, "time": "2026-11-06T09:25:41"}
+{"event": "validation", "profile": "cerix", "step": 6960, "score": 0.55291, "caption_loss": 0.5032588766633178, "class_loss": 0.09930025572064279, "token_accuracy": 0.7985611510791367, "tag_f1": 0.8946564885496183, "tag_precision": 0.904320987654321, "tag_recall": 0.8851963746223565, "exact_match": 0.0, "tags_seen": 331.0, "time": "2026-11-06T09:25:43"}
+{"event": "train", "profile": "cerix", "step": 6980, "caption_loss": 0.7197, "tag_loss": 0.0671, "lr": 0.0001399, "it_per_s": 0.312, "time": "2026-11-06T09:26:46"}
+{"event": "train", "profile": "cerix", "step": 7000, "caption_loss": 0.7389, "tag_loss": 0.0712, "lr": 0.0001329, "it_per_s": 0.312, "time": "2026-11-06T09:27:50"}
+{"event": "train", "profile": "cerix", "step": 7020, "caption_loss": 0.7386, "tag_loss": 0.0726, "lr": 0.0001264, "it_per_s": 0.313, "time": "2026-11-06T09:28:52"}
+{"event": "train", "profile": "cerix", "step": 7040, "caption_loss": 0.7453, "tag_loss": 0.0716, "lr": 0.0001203, "it_per_s": 0.312, "time": "2026-11-06T09:29:58"}
+{"event": "train", "profile": "cerix", "step": 7060, "caption_loss": 0.7503, "tag_loss": 0.0723, "lr": 0.0001145, "it_per_s": 0.312, "time": "2026-11-06T09:31:03"}
+{"event": "train", "profile": "cerix", "step": 7080, "caption_loss": 0.7435, "tag_loss": 0.0698, "lr": 0.0001092, "it_per_s": 0.312, "time": "2026-11-06T09:32:07"}
+{"event": "validation", "profile": "cerix", "step": 7080, "score": 0.43627, "caption_loss": 0.40009709085736955, "class_loss": 0.07233817275913282, "token_accuracy": 0.8535714285714285, "tag_f1": 0.9225473321858864, "tag_precision": 0.9436619718309859, "tag_recall": 0.9023569023569024, "exact_match": 0.0, "tags_seen": 297.0, "time": "2026-11-06T09:32:10"}
+{"event": "train", "profile": "cerix", "step": 7100, "caption_loss": 0.7392, "tag_loss": 0.07, "lr": 0.0001043, "it_per_s": 0.312, "time": "2026-11-06T09:33:15"}
+{"event": "train", "profile": "cerix", "step": 7120, "caption_loss": 0.735, "tag_loss": 0.0671, "lr": 9.97e-05, "it_per_s": 0.312, "time": "2026-11-06T09:34:22"}
+{"event": "train", "profile": "cerix", "step": 7140, "caption_loss": 0.7451, "tag_loss": 0.0713, "lr": 9.56e-05, "it_per_s": 0.312, "time": "2026-11-06T09:35:32"}
+{"event": "train", "profile": "cerix", "step": 7160, "caption_loss": 0.7476, "tag_loss": 0.0699, "lr": 9.2e-05, "it_per_s": 0.312, "time": "2026-11-06T09:36:37"}
+{"event": "train", "profile": "cerix", "step": 7180, "caption_loss": 0.7274, "tag_loss": 0.0722, "lr": 8.87e-05, "it_per_s": 0.312, "time": "2026-11-06T09:37:43"}
+{"event": "train", "profile": "cerix", "step": 7200, "caption_loss": 0.7412, "tag_loss": 0.0674, "lr": 8.59e-05, "it_per_s": 0.312, "time": "2026-11-06T09:38:51"}
+{"event": "validation", "profile": "cerix", "step": 7200, "score": 0.43247, "caption_loss": 0.3881463415828752, "class_loss": 0.08863915109086311, "token_accuracy": 0.8765432098765432, "tag_f1": 0.9009009009009009, "tag_precision": 0.9157509157509157, "tag_recall": 0.8865248226950354, "exact_match": 0.0, "tags_seen": 282.0, "time": "2026-11-06T09:38:54"}
+{"event": "train", "profile": "cerix", "step": 7220, "caption_loss": 0.7223, "tag_loss": 0.0673, "lr": 8.35e-05, "it_per_s": 0.312, "time": "2026-11-06T09:39:57"}
+{"event": "train", "profile": "cerix", "step": 7240, "caption_loss": 0.7258, "tag_loss": 0.0702, "lr": 8.15e-05, "it_per_s": 0.312, "time": "2026-11-06T09:41:02"}
+{"event": "train", "profile": "cerix", "step": 7260, "caption_loss": 0.7543, "tag_loss": 0.0733, "lr": 8e-05, "it_per_s": 0.312, "time": "2026-11-06T09:42:03"}
+{"event": "train", "profile": "cerix", "step": 7280, "caption_loss": 0.7341, "tag_loss": 0.0716, "lr": 7.89e-05, "it_per_s": 0.312, "time": "2026-11-06T09:43:05"}
+{"event": "train", "profile": "cerix", "step": 7300, "caption_loss": 0.7537, "tag_loss": 0.0718, "lr": 7.82e-05, "it_per_s": 0.312, "time": "2026-11-06T09:44:09"}
+{"event": "train", "profile": "cerix", "step": 7320, "caption_loss": 0.7136, "tag_loss": 0.065, "lr": 7.8e-05, "it_per_s": 0.312, "time": "2026-11-06T09:45:12"}
+{"event": "validation", "profile": "cerix", "step": 7320, "score": 0.5475, "caption_loss": 0.4977932470816153, "class_loss": 0.09942188756219272, "token_accuracy": 0.7703703703703704, "tag_f1": 0.8963585434173669, "tag_precision": 0.903954802259887, "tag_recall": 0.8888888888888888, "exact_match": 0.0, "tags_seen": 360.0, "time": "2026-11-06T09:45:15"}
+{"event": "stop", "profile": "cerix", "step": 7320, "best_score": 0.2701175436964358, "minutes": 131.6, "time": "2026-11-06T09:45:15"}
+{"event": "start", "profile": "cerix", "params": 10853606, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 5640, "target_step": 6240, "batch": 8, "accumulation": 2, "lr": 0.0013, "torch": "2.15.0+cu132", "time": "2026-11-06T13:43:14"}
+{"event": "train", "profile": "cerix", "step": 5660, "caption_loss": 0.7931, "tag_loss": 0.103, "lr": 0.00026, "it_per_s": 0.323, "time": "2026-11-06T13:44:16"}
+{"event": "train", "profile": "cerix", "step": 5680, "caption_loss": 0.7808, "tag_loss": 0.0967, "lr": 0.00052, "it_per_s": 0.33, "time": "2026-11-06T13:45:15"}
+{"event": "train", "profile": "cerix", "step": 5700, "caption_loss": 0.7427, "tag_loss": 0.084, "lr": 0.00078, "it_per_s": 0.278, "time": "2026-11-06T13:46:50"}
+{"event": "train", "profile": "cerix", "step": 5720, "caption_loss": 0.7435, "tag_loss": 0.0869, "lr": 0.00104, "it_per_s": 0.261, "time": "2026-11-06T13:48:20"}
+{"event": "train", "profile": "cerix", "step": 5740, "caption_loss": 0.7983, "tag_loss": 0.0982, "lr": 0.0013, "it_per_s": 0.258, "time": "2026-11-06T13:49:41"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 0, "target_step": 800, "batch": 12, "accumulation": 2, "lr": 0.0004, "torch": "2.15.0+cu132", "time": "2026-11-06T16:25:42"}
+{"event": "train", "profile": "cerix", "step": 40, "caption_loss": 0.7695, "tag_loss": 0.1022, "lr": 0.00016, "it_per_s": 0.178, "time": "2026-11-06T16:29:26"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 0, "target_step": 600, "batch": 6, "accumulation": 2, "lr": 0.0004, "torch": "2.15.0+cu132", "time": "2026-11-06T16:57:37"}
+{"event": "train", "profile": "cerix", "step": 40, "caption_loss": 0.7654, "tag_loss": 0.0974, "lr": 0.00016, "it_per_s": 0.417, "time": "2026-11-06T16:59:13"}
+{"event": "train", "profile": "cerix", "step": 80, "caption_loss": 0.75, "tag_loss": 0.0916, "lr": 0.00032, "it_per_s": 0.418, "time": "2026-11-06T17:00:48"}
+{"event": "validation", "profile": "cerix", "step": 100, "trained_steps": 5740, "score": 0.55083, "caption_loss": 0.49849017333984375, "class_loss": 0.10467032728524044, "token_accuracy": 0.816, "tag_f1": 0.8873239436619719, "tag_precision": 0.875, "tag_recall": 0.9, "exact_match": 0.0, "tags_seen": 140.0, "time": "2026-11-06T17:01:40"}
+{"event": "train", "profile": "cerix", "step": 120, "caption_loss": 0.7362, "tag_loss": 0.0859, "lr": 0.0003987, "it_per_s": 0.413, "time": "2026-11-06T17:02:27"}
+{"event": "train", "profile": "cerix", "step": 160, "caption_loss": 0.753, "tag_loss": 0.0891, "lr": 0.0003872, "it_per_s": 0.417, "time": "2026-11-06T17:04:01"}
+{"event": "train", "profile": "cerix", "step": 200, "caption_loss": 0.7461, "tag_loss": 0.091, "lr": 0.0003648, "it_per_s": 0.418, "time": "2026-11-06T17:05:36"}
+{"event": "validation", "profile": "cerix", "step": 200, "trained_steps": 5840, "score": 0.52638, "caption_loss": 0.48100250486343626, "class_loss": 0.09075510638883744, "token_accuracy": 0.8333333333333334, "tag_f1": 0.9018181818181817, "tag_precision": 0.8920863309352518, "tag_recall": 0.9117647058823529, "exact_match": 0.0, "tags_seen": 136.0, "time": "2026-11-06T17:05:37"}
+{"event": "train", "profile": "cerix", "step": 240, "caption_loss": 0.7408, "tag_loss": 0.0851, "lr": 0.0003327, "it_per_s": 0.418, "time": "2026-11-06T17:07:10"}
+{"event": "train", "profile": "cerix", "step": 280, "caption_loss": 0.7376, "tag_loss": 0.0804, "lr": 0.0002931, "it_per_s": 0.419, "time": "2026-11-06T17:08:44"}
+{"event": "validation", "profile": "cerix", "step": 300, "trained_steps": 5940, "score": 0.46762, "caption_loss": 0.4215924530029297, "class_loss": 0.092047861252708, "token_accuracy": 0.848, "tag_f1": 0.8897338403041826, "tag_precision": 0.8931297709923665, "tag_recall": 0.8863636363636364, "exact_match": 0.0, "tags_seen": 132.0, "time": "2026-11-06T17:09:32"}
+{"event": "train", "profile": "cerix", "step": 320, "caption_loss": 0.7382, "tag_loss": 0.0794, "lr": 0.0002484, "it_per_s": 0.42, "time": "2026-11-06T17:10:18"}
+{"event": "train", "profile": "cerix", "step": 360, "caption_loss": 0.7304, "tag_loss": 0.0752, "lr": 0.0002014, "it_per_s": 0.422, "time": "2026-11-06T17:11:50"}
+{"event": "train", "profile": "cerix", "step": 400, "caption_loss": 0.7602, "tag_loss": 0.0821, "lr": 0.000155, "it_per_s": 0.424, "time": "2026-11-06T17:13:20"}
+{"event": "validation", "profile": "cerix", "step": 400, "trained_steps": 6040, "score": 0.40847, "caption_loss": 0.3682053540204022, "class_loss": 0.0805282702391175, "token_accuracy": 0.8918918918918919, "tag_f1": 0.9027237354085603, "tag_precision": 0.8923076923076924, "tag_recall": 0.9133858267716536, "exact_match": 0.0, "tags_seen": 127.0, "time": "2026-11-06T17:13:21"}
+{"event": "train", "profile": "cerix", "step": 440, "caption_loss": 0.7323, "tag_loss": 0.0786, "lr": 0.0001123, "it_per_s": 0.423, "time": "2026-11-06T17:14:57"}
+{"event": "train", "profile": "cerix", "step": 480, "caption_loss": 0.717, "tag_loss": 0.0705, "lr": 7.58e-05, "it_per_s": 0.422, "time": "2026-11-06T17:16:33"}
+{"event": "validation", "profile": "cerix", "step": 500, "trained_steps": 6140, "score": 0.46678, "caption_loss": 0.4232805846393972, "class_loss": 0.08700291315714519, "token_accuracy": 0.8260869565217391, "tag_f1": 0.8937728937728937, "tag_precision": 0.9104477611940298, "tag_recall": 0.8776978417266187, "exact_match": 0.0, "tags_seen": 139.0, "time": "2026-11-06T17:17:22"}
+{"event": "train", "profile": "cerix", "step": 520, "caption_loss": 0.736, "tag_loss": 0.0824, "lr": 4.78e-05, "it_per_s": 0.422, "time": "2026-11-06T17:18:10"}
+{"event": "train", "profile": "cerix", "step": 560, "caption_loss": 0.7396, "tag_loss": 0.082, "lr": 3.02e-05, "it_per_s": 0.421, "time": "2026-11-06T17:19:48"}
+{"event": "train", "profile": "cerix", "step": 600, "caption_loss": 0.75, "tag_loss": 0.0826, "lr": 2.4e-05, "it_per_s": 0.42, "time": "2026-11-06T17:21:26"}
+{"event": "validation", "profile": "cerix", "step": 600, "trained_steps": 6240, "score": 0.53626, "caption_loss": 0.47929368892186125, "class_loss": 0.11394124469537845, "token_accuracy": 0.8098591549295775, "tag_f1": 0.8745980707395499, "tag_precision": 0.8947368421052632, "tag_recall": 0.8553459119496856, "exact_match": 0.0, "tags_seen": 159.0, "time": "2026-11-06T17:21:28"}
+{"event": "stop", "profile": "cerix", "step": 600, "best_score": 0.2701175436964358, "minutes": 23.9, "time": "2026-11-06T17:21:28"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 0, "target_step": 2500, "batch": 6, "accumulation": 2, "lr": 0.00035, "torch": "2.15.0+cu132", "time": "2026-11-06T21:07:25"}
+{"event": "rebaseline", "profile": "cerix", "best_score": 0.54037, "caption_loss": 0.48420380919088435, "class_loss": 0.11233437965656148, "token_accuracy": 0.8051044083526682, "tag_f1": 0.8726752503576538, "tag_precision": 0.8689458689458689, "tag_recall": 0.8764367816091954, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:07:34"}
+{"event": "train", "profile": "cerix", "step": 50, "caption_loss": 0.7832, "tag_loss": 0.1078, "lr": 0.000175, "it_per_s": 0.452, "time": "2026-11-06T21:09:24"}
+{"event": "train", "profile": "cerix", "step": 100, "caption_loss": 0.7444, "tag_loss": 0.0933, "lr": 0.00035, "it_per_s": 0.457, "time": "2026-11-06T21:11:12"}
+{"event": "train", "profile": "cerix", "step": 150, "caption_loss": 0.7578, "tag_loss": 0.0969, "lr": 0.0003497, "it_per_s": 0.456, "time": "2026-11-06T21:13:03"}
+{"event": "train", "profile": "cerix", "step": 200, "caption_loss": 0.7392, "tag_loss": 0.0944, "lr": 0.0003486, "it_per_s": 0.457, "time": "2026-11-06T21:14:51"}
+{"event": "train", "profile": "cerix", "step": 250, "caption_loss": 0.7417, "tag_loss": 0.0931, "lr": 0.0003469, "it_per_s": 0.453, "time": "2026-11-06T21:16:45"}
+{"event": "validation", "profile": "cerix", "step": 250, "trained_steps": 5890, "score": 0.51081, "caption_loss": 0.45806524980372454, "class_loss": 0.10549409142855941, "token_accuracy": 0.822892498066512, "tag_f1": 0.8767517067912325, "tag_precision": 0.8770668583752695, "tag_recall": 0.8764367816091954, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:16:52"}
+{"event": "train", "profile": "cerix", "step": 300, "caption_loss": 0.7293, "tag_loss": 0.0858, "lr": 0.0003445, "it_per_s": 0.447, "time": "2026-11-06T21:18:44"}
+{"event": "train", "profile": "cerix", "step": 350, "caption_loss": 0.727, "tag_loss": 0.0878, "lr": 0.0003413, "it_per_s": 0.446, "time": "2026-11-06T21:20:38"}
+{"event": "train", "profile": "cerix", "step": 400, "caption_loss": 0.7329, "tag_loss": 0.0887, "lr": 0.0003376, "it_per_s": 0.446, "time": "2026-11-06T21:22:30"}
+{"event": "train", "profile": "cerix", "step": 450, "caption_loss": 0.7162, "tag_loss": 0.0857, "lr": 0.0003331, "it_per_s": 0.444, "time": "2026-11-06T21:24:27"}
+{"event": "train", "profile": "cerix", "step": 500, "caption_loss": 0.738, "tag_loss": 0.0915, "lr": 0.0003281, "it_per_s": 0.445, "time": "2026-11-06T21:26:18"}
+{"event": "validation", "profile": "cerix", "step": 500, "trained_steps": 6140, "score": 0.48259, "caption_loss": 0.4335482170299698, "class_loss": 0.09808690246494337, "token_accuracy": 0.8236658932714617, "tag_f1": 0.88205499276411, "tag_precision": 0.8884839650145773, "tag_recall": 0.8757183908045977, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:26:26"}
+{"event": "train", "profile": "cerix", "step": 550, "caption_loss": 0.7123, "tag_loss": 0.0807, "lr": 0.0003224, "it_per_s": 0.441, "time": "2026-11-06T21:28:21"}
+{"event": "train", "profile": "cerix", "step": 600, "caption_loss": 0.7325, "tag_loss": 0.0889, "lr": 0.0003161, "it_per_s": 0.44, "time": "2026-11-06T21:30:17"}
+{"event": "train", "profile": "cerix", "step": 650, "caption_loss": 0.7235, "tag_loss": 0.0843, "lr": 0.0003093, "it_per_s": 0.44, "time": "2026-11-06T21:32:12"}
+{"event": "train", "profile": "cerix", "step": 700, "caption_loss": 0.7308, "tag_loss": 0.0873, "lr": 0.000302, "it_per_s": 0.439, "time": "2026-11-06T21:34:07"}
+{"event": "train", "profile": "cerix", "step": 750, "caption_loss": 0.7124, "tag_loss": 0.0803, "lr": 0.0002941, "it_per_s": 0.44, "time": "2026-11-06T21:35:59"}
+{"event": "validation", "profile": "cerix", "step": 750, "trained_steps": 6390, "score": 0.46293, "caption_loss": 0.41675616601411447, "class_loss": 0.09234446163835197, "token_accuracy": 0.8329466357308585, "tag_f1": 0.8855901520637219, "tag_precision": 0.8927007299270073, "tag_recall": 0.8785919540229885, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:36:05"}
+{"event": "train", "profile": "cerix", "step": 800, "caption_loss": 0.7258, "tag_loss": 0.0834, "lr": 0.0002858, "it_per_s": 0.438, "time": "2026-11-06T21:37:59"}
+{"event": "train", "profile": "cerix", "step": 850, "caption_loss": 0.7359, "tag_loss": 0.0884, "lr": 0.0002771, "it_per_s": 0.438, "time": "2026-11-06T21:39:55"}
+{"event": "train", "profile": "cerix", "step": 900, "caption_loss": 0.7148, "tag_loss": 0.0797, "lr": 0.0002679, "it_per_s": 0.439, "time": "2026-11-06T21:41:45"}
+{"event": "train", "profile": "cerix", "step": 950, "caption_loss": 0.7183, "tag_loss": 0.0812, "lr": 0.0002584, "it_per_s": 0.44, "time": "2026-11-06T21:43:34"}
+{"event": "train", "profile": "cerix", "step": 1000, "caption_loss": 0.7316, "tag_loss": 0.0883, "lr": 0.0002487, "it_per_s": 0.441, "time": "2026-11-06T21:45:23"}
+{"event": "validation", "profile": "cerix", "step": 1000, "trained_steps": 6640, "score": 0.44858, "caption_loss": 0.40430940479063193, "class_loss": 0.08855114668265156, "token_accuracy": 0.8406805877803558, "tag_f1": 0.8900939985538685, "tag_precision": 0.895924308588064, "tag_recall": 0.8843390804597702, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:45:30"}
+{"event": "train", "profile": "cerix", "step": 1050, "caption_loss": 0.7408, "tag_loss": 0.0862, "lr": 0.0002386, "it_per_s": 0.44, "time": "2026-11-06T21:47:21"}
+{"event": "train", "profile": "cerix", "step": 1100, "caption_loss": 0.7304, "tag_loss": 0.0795, "lr": 0.0002283, "it_per_s": 0.44, "time": "2026-11-06T21:49:15"}
+{"event": "train", "profile": "cerix", "step": 1150, "caption_loss": 0.7416, "tag_loss": 0.0884, "lr": 0.0002178, "it_per_s": 0.44, "time": "2026-11-06T21:51:05"}
+{"event": "train", "profile": "cerix", "step": 1200, "caption_loss": 0.7204, "tag_loss": 0.0822, "lr": 0.0002072, "it_per_s": 0.44, "time": "2026-11-06T21:52:58"}
+{"event": "train", "profile": "cerix", "step": 1250, "caption_loss": 0.7356, "tag_loss": 0.0875, "lr": 0.0001965, "it_per_s": 0.441, "time": "2026-11-06T21:54:51"}
+{"event": "validation", "profile": "cerix", "step": 1250, "trained_steps": 6890, "score": 0.43802, "caption_loss": 0.395026223196692, "class_loss": 0.08599441791402883, "token_accuracy": 0.8445475638051044, "tag_f1": 0.8963524738172625, "tag_precision": 0.9012345679012346, "tag_recall": 0.8915229885057471, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T21:54:58"}
+{"event": "train", "profile": "cerix", "step": 1300, "caption_loss": 0.701, "tag_loss": 0.0774, "lr": 0.0001857, "it_per_s": 0.44, "time": "2026-11-06T21:56:46"}
+{"event": "train", "profile": "cerix", "step": 1350, "caption_loss": 0.7296, "tag_loss": 0.0812, "lr": 0.000175, "it_per_s": 0.441, "time": "2026-11-06T21:58:34"}
+{"event": "train", "profile": "cerix", "step": 1400, "caption_loss": 0.7393, "tag_loss": 0.0857, "lr": 0.0001642, "it_per_s": 0.441, "time": "2026-11-06T22:00:25"}
+{"event": "train", "profile": "cerix", "step": 1450, "caption_loss": 0.7124, "tag_loss": 0.0798, "lr": 0.0001536, "it_per_s": 0.441, "time": "2026-11-06T22:02:19"}
+{"event": "train", "profile": "cerix", "step": 1500, "caption_loss": 0.7204, "tag_loss": 0.077, "lr": 0.0001431, "it_per_s": 0.442, "time": "2026-11-06T22:04:06"}
+{"event": "validation", "profile": "cerix", "step": 1500, "trained_steps": 7140, "score": 0.42955, "caption_loss": 0.38764162129979673, "class_loss": 0.08381243217950579, "token_accuracy": 0.8507347254447022, "tag_f1": 0.8986241853729181, "tag_precision": 0.9058394160583941, "tag_recall": 0.8915229885057471, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:04:13"}
+{"event": "train", "profile": "cerix", "step": 1550, "caption_loss": 0.7168, "tag_loss": 0.0786, "lr": 0.0001328, "it_per_s": 0.442, "time": "2026-11-06T22:06:03"}
+{"event": "train", "profile": "cerix", "step": 1600, "caption_loss": 0.6955, "tag_loss": 0.0715, "lr": 0.0001227, "it_per_s": 0.442, "time": "2026-11-06T22:07:50"}
+{"event": "train", "profile": "cerix", "step": 1650, "caption_loss": 0.7196, "tag_loss": 0.076, "lr": 0.0001129, "it_per_s": 0.443, "time": "2026-11-06T22:09:40"}
+{"event": "train", "profile": "cerix", "step": 1700, "caption_loss": 0.7082, "tag_loss": 0.0757, "lr": 0.0001034, "it_per_s": 0.444, "time": "2026-11-06T22:11:26"}
+{"event": "train", "profile": "cerix", "step": 1750, "caption_loss": 0.7047, "tag_loss": 0.0759, "lr": 9.43e-05, "it_per_s": 0.444, "time": "2026-11-06T22:13:14"}
+{"event": "validation", "profile": "cerix", "step": 1750, "trained_steps": 7390, "score": 0.42301, "caption_loss": 0.38212815717680915, "class_loss": 0.08175863041274849, "token_accuracy": 0.8507347254447022, "tag_f1": 0.9017047515415305, "tag_precision": 0.9106227106227106, "tag_recall": 0.8929597701149425, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:13:21"}
+{"event": "train", "profile": "cerix", "step": 1800, "caption_loss": 0.7281, "tag_loss": 0.0797, "lr": 8.55e-05, "it_per_s": 0.443, "time": "2026-11-06T22:15:15"}
+{"event": "train", "profile": "cerix", "step": 1850, "caption_loss": 0.7322, "tag_loss": 0.0775, "lr": 7.72e-05, "it_per_s": 0.443, "time": "2026-11-06T22:17:07"}
+{"event": "train", "profile": "cerix", "step": 1900, "caption_loss": 0.7249, "tag_loss": 0.0815, "lr": 6.93e-05, "it_per_s": 0.444, "time": "2026-11-06T22:18:57"}
+{"event": "train", "profile": "cerix", "step": 1950, "caption_loss": 0.7812, "tag_loss": 0.0928, "lr": 6.2e-05, "it_per_s": 0.444, "time": "2026-11-06T22:20:46"}
+{"event": "train", "profile": "cerix", "step": 2000, "caption_loss": 0.7363, "tag_loss": 0.0781, "lr": 5.51e-05, "it_per_s": 0.444, "time": "2026-11-06T22:22:35"}
+{"event": "validation", "profile": "cerix", "step": 2000, "trained_steps": 7640, "score": 0.41859, "caption_loss": 0.37848316747277444, "class_loss": 0.08020550122206238, "token_accuracy": 0.8546017014694509, "tag_f1": 0.9032258064516129, "tag_precision": 0.9114850036576445, "tag_recall": 0.8951149425287356, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:22:42"}
+{"event": "train", "profile": "cerix", "step": 2050, "caption_loss": 0.703, "tag_loss": 0.0707, "lr": 4.88e-05, "it_per_s": 0.444, "time": "2026-11-06T22:24:33"}
+{"event": "train", "profile": "cerix", "step": 2100, "caption_loss": 0.7041, "tag_loss": 0.0741, "lr": 4.31e-05, "it_per_s": 0.444, "time": "2026-11-06T22:26:20"}
+{"event": "train", "profile": "cerix", "step": 2150, "caption_loss": 0.7177, "tag_loss": 0.0762, "lr": 3.81e-05, "it_per_s": 0.445, "time": "2026-11-06T22:28:08"}
+{"event": "train", "profile": "cerix", "step": 2200, "caption_loss": 0.7117, "tag_loss": 0.0745, "lr": 3.36e-05, "it_per_s": 0.445, "time": "2026-11-06T22:29:56"}
+{"event": "train", "profile": "cerix", "step": 2250, "caption_loss": 0.7365, "tag_loss": 0.0795, "lr": 2.98e-05, "it_per_s": 0.446, "time": "2026-11-06T22:31:44"}
+{"event": "validation", "profile": "cerix", "step": 2250, "trained_steps": 7890, "score": 0.41537, "caption_loss": 0.37588392406678994, "class_loss": 0.07897245089213054, "token_accuracy": 0.8607888631090487, "tag_f1": 0.906511458712259, "tag_precision": 0.918201915991157, "tag_recall": 0.8951149425287356, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:31:51"}
+{"event": "train", "profile": "cerix", "step": 2300, "caption_loss": 0.721, "tag_loss": 0.0775, "lr": 2.67e-05, "it_per_s": 0.445, "time": "2026-11-06T22:33:37"}
+{"event": "train", "profile": "cerix", "step": 2350, "caption_loss": 0.7132, "tag_loss": 0.075, "lr": 2.42e-05, "it_per_s": 0.446, "time": "2026-11-06T22:35:26"}
+{"event": "train", "profile": "cerix", "step": 2400, "caption_loss": 0.7203, "tag_loss": 0.0778, "lr": 2.24e-05, "it_per_s": 0.446, "time": "2026-11-06T22:37:14"}
+{"event": "train", "profile": "cerix", "step": 2450, "caption_loss": 0.7319, "tag_loss": 0.0778, "lr": 2.14e-05, "it_per_s": 0.446, "time": "2026-11-06T22:39:08"}
+{"event": "train", "profile": "cerix", "step": 2500, "caption_loss": 0.7559, "tag_loss": 0.0863, "lr": 2.1e-05, "it_per_s": 0.446, "time": "2026-11-06T22:40:56"}
+{"event": "validation", "profile": "cerix", "step": 2500, "trained_steps": 8140, "score": 0.41275, "caption_loss": 0.3737114709380608, "class_loss": 0.07807564269537214, "token_accuracy": 0.8631090487238979, "tag_f1": 0.9079665332848308, "tag_precision": 0.9196757553426677, "tag_recall": 0.896551724137931, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:41:03"}
+{"event": "stop", "profile": "cerix", "step": 2500, "best_score": 0.41274929228574686, "minutes": 93.5, "time": "2026-11-06T22:41:03"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 2500, "target_step": 4500, "batch": 6, "accumulation": 2, "lr": 0.00025, "torch": "2.15.0+cu132", "time": "2026-11-06T22:47:43"}
+{"event": "train", "profile": "cerix", "step": 2550, "caption_loss": 0.699, "tag_loss": 0.0802, "lr": 0.000125, "it_per_s": 0.443, "time": "2026-11-06T22:49:36"}
+{"event": "train", "profile": "cerix", "step": 2600, "caption_loss": 0.6864, "tag_loss": 0.0765, "lr": 0.00025, "it_per_s": 0.46, "time": "2026-11-06T22:51:21"}
+{"event": "train", "profile": "cerix", "step": 2650, "caption_loss": 0.702, "tag_loss": 0.083, "lr": 0.0002496, "it_per_s": 0.463, "time": "2026-11-06T22:53:07"}
+{"event": "train", "profile": "cerix", "step": 2700, "caption_loss": 0.6853, "tag_loss": 0.0798, "lr": 0.0002484, "it_per_s": 0.463, "time": "2026-11-06T22:54:55"}
+{"event": "train", "profile": "cerix", "step": 2750, "caption_loss": 0.6952, "tag_loss": 0.0827, "lr": 0.0002465, "it_per_s": 0.464, "time": "2026-11-06T22:56:42"}
+{"event": "validation", "profile": "cerix", "step": 2750, "trained_steps": 10890, "score": 0.40976, "caption_loss": 0.37090713371164746, "class_loss": 0.07769680982348563, "token_accuracy": 0.860015467904099, "tag_f1": 0.908296943231441, "tag_precision": 0.9203539823008849, "tag_recall": 0.896551724137931, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T22:56:48"}
+{"event": "train", "profile": "cerix", "step": 2800, "caption_loss": 0.6861, "tag_loss": 0.0747, "lr": 0.0002437, "it_per_s": 0.461, "time": "2026-11-06T22:58:34"}
+{"event": "train", "profile": "cerix", "step": 2850, "caption_loss": 0.6923, "tag_loss": 0.077, "lr": 0.0002402, "it_per_s": 0.463, "time": "2026-11-06T23:00:19"}
+{"event": "train", "profile": "cerix", "step": 2900, "caption_loss": 0.7032, "tag_loss": 0.0801, "lr": 0.0002359, "it_per_s": 0.463, "time": "2026-11-06T23:02:06"}
+{"event": "train", "profile": "cerix", "step": 2950, "caption_loss": 0.6888, "tag_loss": 0.0755, "lr": 0.000231, "it_per_s": 0.462, "time": "2026-11-06T23:03:56"}
+{"event": "train", "profile": "cerix", "step": 3000, "caption_loss": 0.7067, "tag_loss": 0.0809, "lr": 0.0002253, "it_per_s": 0.463, "time": "2026-11-06T23:05:42"}
+{"event": "validation", "profile": "cerix", "step": 3000, "trained_steps": 11140, "score": 0.40626, "caption_loss": 0.3676635501740611, "class_loss": 0.07719244381477093, "token_accuracy": 0.8654292343387471, "tag_f1": 0.9087604507451836, "tag_precision": 0.919793966151582, "tag_recall": 0.8979885057471264, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:05:49"}
+{"event": "train", "profile": "cerix", "step": 3050, "caption_loss": 0.6874, "tag_loss": 0.0721, "lr": 0.0002191, "it_per_s": 0.462, "time": "2026-11-06T23:07:33"}
+{"event": "train", "profile": "cerix", "step": 3100, "caption_loss": 0.7017, "tag_loss": 0.0802, "lr": 0.0002122, "it_per_s": 0.456, "time": "2026-11-06T23:09:38"}
+{"event": "train", "profile": "cerix", "step": 3150, "caption_loss": 0.7028, "tag_loss": 0.0767, "lr": 0.0002048, "it_per_s": 0.457, "time": "2026-11-06T23:11:24"}
+{"event": "train", "profile": "cerix", "step": 3200, "caption_loss": 0.7052, "tag_loss": 0.0786, "lr": 0.0001969, "it_per_s": 0.459, "time": "2026-11-06T23:13:08"}
+{"event": "train", "profile": "cerix", "step": 3250, "caption_loss": 0.6881, "tag_loss": 0.0712, "lr": 0.0001886, "it_per_s": 0.459, "time": "2026-11-06T23:14:57"}
+{"event": "validation", "profile": "cerix", "step": 3250, "trained_steps": 11390, "score": 0.40397, "caption_loss": 0.3657391342375505, "class_loss": 0.07645588140378053, "token_accuracy": 0.8654292343387471, "tag_f1": 0.9102796948783146, "tag_precision": 0.9206465833945628, "tag_recall": 0.9001436781609196, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:15:03"}
+{"event": "train", "profile": "cerix", "step": 3300, "caption_loss": 0.7038, "tag_loss": 0.076, "lr": 0.0001799, "it_per_s": 0.456, "time": "2026-11-06T23:16:57"}
+{"event": "train", "profile": "cerix", "step": 3350, "caption_loss": 0.7244, "tag_loss": 0.079, "lr": 0.0001708, "it_per_s": 0.455, "time": "2026-11-06T23:18:49"}
+{"event": "train", "profile": "cerix", "step": 3400, "caption_loss": 0.6942, "tag_loss": 0.074, "lr": 0.0001615, "it_per_s": 0.455, "time": "2026-11-06T23:20:39"}
+{"event": "train", "profile": "cerix", "step": 3450, "caption_loss": 0.7066, "tag_loss": 0.0737, "lr": 0.000152, "it_per_s": 0.456, "time": "2026-11-06T23:22:28"}
+{"event": "train", "profile": "cerix", "step": 3500, "caption_loss": 0.7184, "tag_loss": 0.0787, "lr": 0.0001424, "it_per_s": 0.456, "time": "2026-11-06T23:24:18"}
+{"event": "validation", "profile": "cerix", "step": 3500, "trained_steps": 11640, "score": 0.40246, "caption_loss": 0.36456116058986865, "class_loss": 0.07579480806986491, "token_accuracy": 0.8638824439288476, "tag_f1": 0.9116684841875682, "tag_precision": 0.9227373068432672, "tag_recall": 0.9008620689655172, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:24:25"}
+{"event": "train", "profile": "cerix", "step": 3550, "caption_loss": 0.7273, "tag_loss": 0.0794, "lr": 0.0001327, "it_per_s": 0.454, "time": "2026-11-06T23:26:14"}
+{"event": "train", "profile": "cerix", "step": 3600, "caption_loss": 0.708, "tag_loss": 0.0717, "lr": 0.000123, "it_per_s": 0.455, "time": "2026-11-06T23:28:02"}
+{"event": "train", "profile": "cerix", "step": 3650, "caption_loss": 0.7397, "tag_loss": 0.0813, "lr": 0.0001134, "it_per_s": 0.455, "time": "2026-11-06T23:29:52"}
+{"event": "train", "profile": "cerix", "step": 3700, "caption_loss": 0.7096, "tag_loss": 0.0749, "lr": 0.0001038, "it_per_s": 0.455, "time": "2026-11-06T23:31:42"}
+{"event": "train", "profile": "cerix", "step": 3750, "caption_loss": 0.727, "tag_loss": 0.0791, "lr": 9.45e-05, "it_per_s": 0.455, "time": "2026-11-06T23:33:32"}
+{"event": "validation", "profile": "cerix", "step": 3750, "trained_steps": 11890, "score": 0.40169, "caption_loss": 0.3640557345916205, "class_loss": 0.075272518738933, "token_accuracy": 0.8607888631090487, "tag_f1": 0.9108766824299745, "tag_precision": 0.922623434045689, "tag_recall": 0.8994252873563219, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:33:40"}
+{"event": "train", "profile": "cerix", "step": 3800, "caption_loss": 0.7031, "tag_loss": 0.0712, "lr": 8.55e-05, "it_per_s": 0.453, "time": "2026-11-06T23:35:30"}
+{"event": "train", "profile": "cerix", "step": 3850, "caption_loss": 0.7194, "tag_loss": 0.0751, "lr": 7.67e-05, "it_per_s": 0.453, "time": "2026-11-06T23:37:22"}
+{"event": "train", "profile": "cerix", "step": 3900, "caption_loss": 0.7255, "tag_loss": 0.0793, "lr": 6.84e-05, "it_per_s": 0.453, "time": "2026-11-06T23:39:16"}
+{"event": "train", "profile": "cerix", "step": 3950, "caption_loss": 0.7158, "tag_loss": 0.0743, "lr": 6.05e-05, "it_per_s": 0.452, "time": "2026-11-06T23:41:10"}
+{"event": "train", "profile": "cerix", "step": 4000, "caption_loss": 0.7068, "tag_loss": 0.0701, "lr": 5.31e-05, "it_per_s": 0.452, "time": "2026-11-06T23:43:01"}
+{"event": "validation", "profile": "cerix", "step": 4000, "trained_steps": 12140, "score": 0.40031, "caption_loss": 0.36301105407809253, "class_loss": 0.07459875632976663, "token_accuracy": 0.8638824439288476, "tag_f1": 0.9123954925481643, "tag_precision": 0.9234731420161884, "tag_recall": 0.9015804597701149, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:43:07"}
+{"event": "train", "profile": "cerix", "step": 4050, "caption_loss": 0.7096, "tag_loss": 0.0725, "lr": 4.62e-05, "it_per_s": 0.451, "time": "2026-11-06T23:44:58"}
+{"event": "train", "profile": "cerix", "step": 4100, "caption_loss": 0.6999, "tag_loss": 0.0665, "lr": 3.99e-05, "it_per_s": 0.451, "time": "2026-11-06T23:46:47"}
+{"event": "train", "profile": "cerix", "step": 4150, "caption_loss": 0.706, "tag_loss": 0.071, "lr": 3.42e-05, "it_per_s": 0.452, "time": "2026-11-06T23:48:36"}
+{"event": "train", "profile": "cerix", "step": 4200, "caption_loss": 0.709, "tag_loss": 0.0703, "lr": 2.93e-05, "it_per_s": 0.45, "time": "2026-11-06T23:50:40"}
+{"event": "train", "profile": "cerix", "step": 4250, "caption_loss": 0.6971, "tag_loss": 0.0703, "lr": 2.5e-05, "it_per_s": 0.45, "time": "2026-11-06T23:52:28"}
+{"event": "validation", "profile": "cerix", "step": 4250, "trained_steps": 12390, "score": 0.39911, "caption_loss": 0.3622089549726234, "class_loss": 0.07380439728155903, "token_accuracy": 0.8638824439288476, "tag_f1": 0.9127272727272728, "tag_precision": 0.9241531664212077, "tag_recall": 0.9015804597701149, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-06T23:52:35"}
+{"event": "train", "profile": "cerix", "step": 4300, "caption_loss": 0.7097, "tag_loss": 0.0742, "lr": 2.14e-05, "it_per_s": 0.45, "time": "2026-11-06T23:54:25"}
+{"event": "train", "profile": "cerix", "step": 4350, "caption_loss": 0.7066, "tag_loss": 0.0715, "lr": 1.86e-05, "it_per_s": 0.45, "time": "2026-11-06T23:56:14"}
+{"event": "train", "profile": "cerix", "step": 4400, "caption_loss": 0.7276, "tag_loss": 0.0764, "lr": 1.66e-05, "it_per_s": 0.447, "time": "2026-11-06T23:58:36"}
+{"event": "train", "profile": "cerix", "step": 4450, "caption_loss": 0.7558, "tag_loss": 0.0884, "lr": 1.54e-05, "it_per_s": 0.447, "time": "2026-11-07T00:00:26"}
+{"event": "train", "profile": "cerix", "step": 4500, "caption_loss": 0.7302, "tag_loss": 0.0741, "lr": 1.5e-05, "it_per_s": 0.447, "time": "2026-11-07T00:02:15"}
+{"event": "validation", "profile": "cerix", "step": 4500, "trained_steps": 12640, "score": 0.39845, "caption_loss": 0.36183707878189497, "class_loss": 0.07321612547183859, "token_accuracy": 0.8638824439288476, "tag_f1": 0.9131225009087605, "tag_precision": 0.9242089771891097, "tag_recall": 0.9022988505747126, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T00:02:21"}
+{"event": "stop", "profile": "cerix", "step": 4500, "best_score": 0.3984451415178143, "minutes": 74.6, "time": "2026-11-07T00:02:22"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 4500, "target_step": 7500, "batch": 6, "accumulation": 2, "lr": 0.0003, "torch": "2.15.0+cu132", "time": "2026-11-07T01:49:28"}
+{"event": "train", "profile": "cerix", "step": 4560, "caption_loss": 0.6798, "tag_loss": 0.0746, "lr": 0.00015, "it_per_s": 0.384, "time": "2026-11-07T01:52:04"}
+{"event": "train", "profile": "cerix", "step": 4620, "caption_loss": 0.6801, "tag_loss": 0.0753, "lr": 0.0003, "it_per_s": 0.432, "time": "2026-11-07T01:54:06"}
+{"event": "train", "profile": "cerix", "step": 4680, "caption_loss": 0.679, "tag_loss": 0.0763, "lr": 0.0002997, "it_per_s": 0.449, "time": "2026-11-07T01:56:08"}
+{"event": "train", "profile": "cerix", "step": 4740, "caption_loss": 0.6753, "tag_loss": 0.0767, "lr": 0.0002988, "it_per_s": 0.46, "time": "2026-11-07T01:58:10"}
+{"event": "train", "profile": "cerix", "step": 4800, "caption_loss": 0.6844, "tag_loss": 0.0739, "lr": 0.0002973, "it_per_s": 0.466, "time": "2026-11-07T02:00:11"}
+{"event": "validation", "profile": "cerix", "step": 4800, "trained_steps": 17440, "score": 0.39691, "caption_loss": 0.3605061145319279, "class_loss": 0.07280427450421213, "token_accuracy": 0.8654292343387471, "tag_f1": 0.9135174418604651, "tag_precision": 0.924264705882353, "tag_recall": 0.9030172413793104, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:00:18"}
+{"event": "train", "profile": "cerix", "step": 4860, "caption_loss": 0.6853, "tag_loss": 0.0753, "lr": 0.0002952, "it_per_s": 0.468, "time": "2026-11-07T02:02:18"}
+{"event": "train", "profile": "cerix", "step": 4920, "caption_loss": 0.6894, "tag_loss": 0.0766, "lr": 0.0002926, "it_per_s": 0.472, "time": "2026-11-07T02:04:18"}
+{"event": "train", "profile": "cerix", "step": 4980, "caption_loss": 0.69, "tag_loss": 0.0747, "lr": 0.0002893, "it_per_s": 0.475, "time": "2026-11-07T02:06:19"}
+{"event": "train", "profile": "cerix", "step": 5040, "caption_loss": 0.6796, "tag_loss": 0.0717, "lr": 0.0002855, "it_per_s": 0.477, "time": "2026-11-07T02:08:20"}
+{"event": "train", "profile": "cerix", "step": 5100, "caption_loss": 0.6904, "tag_loss": 0.0746, "lr": 0.0002812, "it_per_s": 0.477, "time": "2026-11-07T02:10:25"}
+{"event": "validation", "profile": "cerix", "step": 5100, "trained_steps": 17740, "score": 0.3962, "caption_loss": 0.36000139807327164, "class_loss": 0.07239497804093635, "token_accuracy": 0.8646558391337974, "tag_f1": 0.9138495092693566, "tag_precision": 0.9249448123620309, "tag_recall": 0.9030172413793104, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:10:31"}
+{"event": "train", "profile": "cerix", "step": 5160, "caption_loss": 0.6917, "tag_loss": 0.0726, "lr": 0.0002763, "it_per_s": 0.477, "time": "2026-11-07T02:12:30"}
+{"event": "train", "profile": "cerix", "step": 5220, "caption_loss": 0.694, "tag_loss": 0.0751, "lr": 0.000271, "it_per_s": 0.479, "time": "2026-11-07T02:14:30"}
+{"event": "train", "profile": "cerix", "step": 5280, "caption_loss": 0.6824, "tag_loss": 0.0707, "lr": 0.0002651, "it_per_s": 0.481, "time": "2026-11-07T02:16:30"}
+{"event": "train", "profile": "cerix", "step": 5340, "caption_loss": 0.6997, "tag_loss": 0.0733, "lr": 0.0002588, "it_per_s": 0.483, "time": "2026-11-07T02:18:28"}
+{"event": "train", "profile": "cerix", "step": 5400, "caption_loss": 0.7029, "tag_loss": 0.0756, "lr": 0.0002521, "it_per_s": 0.484, "time": "2026-11-07T02:20:26"}
+{"event": "validation", "profile": "cerix", "step": 5400, "trained_steps": 18040, "score": 0.39399, "caption_loss": 0.35814325475729625, "class_loss": 0.07168686047367666, "token_accuracy": 0.8662026295436969, "tag_f1": 0.9139120958953868, "tag_precision": 0.9243203526818515, "tag_recall": 0.9037356321839081, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:20:33"}
+{"event": "train", "profile": "cerix", "step": 5460, "caption_loss": 0.6891, "tag_loss": 0.0726, "lr": 0.000245, "it_per_s": 0.484, "time": "2026-11-07T02:22:30"}
+{"event": "train", "profile": "cerix", "step": 5520, "caption_loss": 0.711, "tag_loss": 0.0764, "lr": 0.0002375, "it_per_s": 0.485, "time": "2026-11-07T02:24:29"}
+{"event": "train", "profile": "cerix", "step": 5580, "caption_loss": 0.719, "tag_loss": 0.0745, "lr": 0.0002296, "it_per_s": 0.486, "time": "2026-11-07T02:26:31"}
+{"event": "train", "profile": "cerix", "step": 5640, "caption_loss": 0.7161, "tag_loss": 0.0761, "lr": 0.0002215, "it_per_s": 0.486, "time": "2026-11-07T02:28:34"}
+{"event": "train", "profile": "cerix", "step": 5700, "caption_loss": 0.7045, "tag_loss": 0.0762, "lr": 0.0002131, "it_per_s": 0.487, "time": "2026-11-07T02:30:34"}
+{"event": "validation", "profile": "cerix", "step": 5700, "trained_steps": 18340, "score": 0.39304, "caption_loss": 0.35744293770491387, "class_loss": 0.07118533945631707, "token_accuracy": 0.8692962103634957, "tag_f1": 0.9160915365056301, "tag_precision": 0.9265246142542248, "tag_recall": 0.9058908045977011, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:30:41"}
+{"event": "train", "profile": "cerix", "step": 5760, "caption_loss": 0.7004, "tag_loss": 0.0756, "lr": 0.0002045, "it_per_s": 0.486, "time": "2026-11-07T02:32:43"}
+{"event": "train", "profile": "cerix", "step": 5820, "caption_loss": 0.6841, "tag_loss": 0.0676, "lr": 0.0001956, "it_per_s": 0.486, "time": "2026-11-07T02:34:45"}
+{"event": "train", "profile": "cerix", "step": 5880, "caption_loss": 0.6992, "tag_loss": 0.0752, "lr": 0.0001867, "it_per_s": 0.485, "time": "2026-11-07T02:36:51"}
+{"event": "train", "profile": "cerix", "step": 5940, "caption_loss": 0.721, "tag_loss": 0.0769, "lr": 0.0001776, "it_per_s": 0.485, "time": "2026-11-07T02:38:58"}
+{"event": "train", "profile": "cerix", "step": 6000, "caption_loss": 0.691, "tag_loss": 0.0697, "lr": 0.0001684, "it_per_s": 0.484, "time": "2026-11-07T02:41:06"}
+{"event": "validation", "profile": "cerix", "step": 6000, "trained_steps": 18640, "score": 0.39154, "caption_loss": 0.35638259274039447, "class_loss": 0.07031089656654446, "token_accuracy": 0.871616395978345, "tag_f1": 0.9166062364031907, "tag_precision": 0.9253294289897511, "tag_recall": 0.9080459770114943, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:41:13"}
+{"event": "train", "profile": "cerix", "step": 6060, "caption_loss": 0.6976, "tag_loss": 0.0692, "lr": 0.0001592, "it_per_s": 0.484, "time": "2026-11-07T02:43:14"}
+{"event": "train", "profile": "cerix", "step": 6120, "caption_loss": 0.694, "tag_loss": 0.0674, "lr": 0.0001499, "it_per_s": 0.483, "time": "2026-11-07T02:45:18"}
+{"event": "train", "profile": "cerix", "step": 6180, "caption_loss": 0.6907, "tag_loss": 0.066, "lr": 0.0001407, "it_per_s": 0.484, "time": "2026-11-07T02:47:21"}
+{"event": "train", "profile": "cerix", "step": 6240, "caption_loss": 0.7048, "tag_loss": 0.0682, "lr": 0.0001316, "it_per_s": 0.484, "time": "2026-11-07T02:49:21"}
+{"event": "train", "profile": "cerix", "step": 6300, "caption_loss": 0.7112, "tag_loss": 0.0722, "lr": 0.0001227, "it_per_s": 0.485, "time": "2026-11-07T02:51:20"}
+{"event": "validation", "profile": "cerix", "step": 6300, "trained_steps": 18940, "score": 0.38995, "caption_loss": 0.3553720593729041, "class_loss": 0.0691468421070055, "token_accuracy": 0.8677494199535963, "tag_f1": 0.9177238129757158, "tag_precision": 0.9261155815654718, "tag_recall": 0.9094827586206896, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T02:51:27"}
+{"event": "train", "profile": "cerix", "step": 6360, "caption_loss": 0.7059, "tag_loss": 0.0686, "lr": 0.0001138, "it_per_s": 0.485, "time": "2026-11-07T02:53:25"}
+{"event": "train", "profile": "cerix", "step": 6420, "caption_loss": 0.7307, "tag_loss": 0.0778, "lr": 0.0001052, "it_per_s": 0.484, "time": "2026-11-07T02:55:32"}
+{"event": "train", "profile": "cerix", "step": 6480, "caption_loss": 0.7388, "tag_loss": 0.0799, "lr": 9.68e-05, "it_per_s": 0.484, "time": "2026-11-07T02:57:38"}
+{"event": "train", "profile": "cerix", "step": 6540, "caption_loss": 0.7035, "tag_loss": 0.0641, "lr": 8.86e-05, "it_per_s": 0.484, "time": "2026-11-07T02:59:43"}
+{"event": "train", "profile": "cerix", "step": 6600, "caption_loss": 0.7036, "tag_loss": 0.0685, "lr": 8.08e-05, "it_per_s": 0.483, "time": "2026-11-07T03:01:54"}
+{"event": "validation", "profile": "cerix", "step": 6600, "trained_steps": 19240, "score": 0.38939, "caption_loss": 0.3552692211236681, "class_loss": 0.06824771453594339, "token_accuracy": 0.8631090487238979, "tag_f1": 0.9181159420289855, "tag_precision": 0.9261695906432749, "tag_recall": 0.9102011494252874, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T03:02:01"}
+{"event": "train", "profile": "cerix", "step": 6660, "caption_loss": 0.7026, "tag_loss": 0.0684, "lr": 7.33e-05, "it_per_s": 0.482, "time": "2026-11-07T03:04:13"}
+{"event": "train", "profile": "cerix", "step": 6720, "caption_loss": 0.7157, "tag_loss": 0.0689, "lr": 6.61e-05, "it_per_s": 0.481, "time": "2026-11-07T03:06:19"}
+{"event": "train", "profile": "cerix", "step": 6780, "caption_loss": 0.7253, "tag_loss": 0.0723, "lr": 5.94e-05, "it_per_s": 0.482, "time": "2026-11-07T03:08:22"}
+{"event": "train", "profile": "cerix", "step": 6840, "caption_loss": 0.7095, "tag_loss": 0.0666, "lr": 5.31e-05, "it_per_s": 0.48, "time": "2026-11-07T03:10:38"}
+{"event": "train", "profile": "cerix", "step": 6900, "caption_loss": 0.7111, "tag_loss": 0.0709, "lr": 4.72e-05, "it_per_s": 0.48, "time": "2026-11-07T03:12:47"}
+{"event": "validation", "profile": "cerix", "step": 6900, "trained_steps": 19540, "score": 0.38881, "caption_loss": 0.3550744362792025, "class_loss": 0.0674784550721618, "token_accuracy": 0.8654292343387471, "tag_f1": 0.9207383279044516, "tag_precision": 0.9277899343544858, "tag_recall": 0.9137931034482759, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T03:12:54"}
+{"event": "train", "profile": "cerix", "step": 6960, "caption_loss": 0.724, "tag_loss": 0.0722, "lr": 4.18e-05, "it_per_s": 0.48, "time": "2026-11-07T03:14:58"}
+{"event": "train", "profile": "cerix", "step": 7020, "caption_loss": 0.7039, "tag_loss": 0.071, "lr": 3.7e-05, "it_per_s": 0.48, "time": "2026-11-07T03:17:01"}
+{"event": "train", "profile": "cerix", "step": 7080, "caption_loss": 0.6967, "tag_loss": 0.0649, "lr": 3.26e-05, "it_per_s": 0.48, "time": "2026-11-07T03:19:01"}
+{"event": "train", "profile": "cerix", "step": 7140, "caption_loss": 0.711, "tag_loss": 0.0696, "lr": 2.88e-05, "it_per_s": 0.48, "time": "2026-11-07T03:21:03"}
+{"event": "train", "profile": "cerix", "step": 7200, "caption_loss": 0.7089, "tag_loss": 0.067, "lr": 2.55e-05, "it_per_s": 0.481, "time": "2026-11-07T03:23:05"}
+{"event": "validation", "profile": "cerix", "step": 7200, "trained_steps": 19840, "score": 0.38753, "caption_loss": 0.3540804539184098, "class_loss": 0.06688943238093935, "token_accuracy": 0.8662026295436969, "tag_f1": 0.9225199131064447, "tag_precision": 0.92992700729927, "tag_recall": 0.9152298850574713, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T03:23:12"}
+{"event": "train", "profile": "cerix", "step": 7260, "caption_loss": 0.6928, "tag_loss": 0.0671, "lr": 2.28e-05, "it_per_s": 0.48, "time": "2026-11-07T03:25:17"}
+{"event": "train", "profile": "cerix", "step": 7320, "caption_loss": 0.6972, "tag_loss": 0.0613, "lr": 2.07e-05, "it_per_s": 0.479, "time": "2026-11-07T03:27:30"}
+{"event": "train", "profile": "cerix", "step": 7380, "caption_loss": 0.7257, "tag_loss": 0.0755, "lr": 1.92e-05, "it_per_s": 0.479, "time": "2026-11-07T03:29:39"}
+{"event": "train", "profile": "cerix", "step": 7440, "caption_loss": 0.6958, "tag_loss": 0.0667, "lr": 1.83e-05, "it_per_s": 0.479, "time": "2026-11-07T03:31:47"}
+{"event": "train", "profile": "cerix", "step": 7500, "caption_loss": 0.6996, "tag_loss": 0.0653, "lr": 1.8e-05, "it_per_s": 0.479, "time": "2026-11-07T03:33:53"}
+{"event": "validation", "profile": "cerix", "step": 7500, "trained_steps": 20140, "score": 0.38658, "caption_loss": 0.35339429372977765, "class_loss": 0.06636992514818564, "token_accuracy": 0.8669760247486465, "tag_f1": 0.9226319595083152, "tag_precision": 0.9286754002911208, "tag_recall": 0.9166666666666666, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T03:34:00"}
+{"event": "stop", "profile": "cerix", "step": 7500, "best_score": 0.38657925630387047, "minutes": 104.5, "time": "2026-11-07T03:34:00"}
+{"event": "start", "profile": "cerix", "params": 10866974, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 7500, "target_step": 10500, "batch": 6, "accumulation": 2, "lr": 0.00025, "torch": "2.15.0+cu132", "time": "2026-11-07T05:40:53"}
+{"event": "train", "profile": "cerix", "step": 7560, "caption_loss": 0.6718, "tag_loss": 0.0691, "lr": 0.000125, "it_per_s": 0.446, "time": "2026-11-07T05:43:08"}
+{"event": "train", "profile": "cerix", "step": 7620, "caption_loss": 0.6664, "tag_loss": 0.0692, "lr": 0.00025, "it_per_s": 0.463, "time": "2026-11-07T05:45:12"}
+{"event": "train", "profile": "cerix", "step": 7680, "caption_loss": 0.6633, "tag_loss": 0.0694, "lr": 0.0002498, "it_per_s": 0.473, "time": "2026-11-07T05:47:14"}
+{"event": "train", "profile": "cerix", "step": 7740, "caption_loss": 0.6647, "tag_loss": 0.0717, "lr": 0.000249, "it_per_s": 0.475, "time": "2026-11-07T05:49:18"}
+{"event": "train", "profile": "cerix", "step": 7800, "caption_loss": 0.6663, "tag_loss": 0.0675, "lr": 0.0002478, "it_per_s": 0.473, "time": "2026-11-07T05:51:27"}
+{"event": "validation", "profile": "cerix", "step": 7800, "trained_steps": 27940, "score": 0.38517, "caption_loss": 0.3521358360178417, "class_loss": 0.06607174613009924, "token_accuracy": 0.8700696055684455, "tag_f1": 0.9230213227322009, "tag_precision": 0.9287272727272727, "tag_recall": 0.9173850574712644, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T05:51:34"}
+{"event": "train", "profile": "cerix", "step": 7860, "caption_loss": 0.6674, "tag_loss": 0.0696, "lr": 0.000246, "it_per_s": 0.468, "time": "2026-11-07T05:53:42"}
+{"event": "train", "profile": "cerix", "step": 7920, "caption_loss": 0.6743, "tag_loss": 0.0714, "lr": 0.0002438, "it_per_s": 0.467, "time": "2026-11-07T05:55:53"}
+{"event": "train", "profile": "cerix", "step": 7980, "caption_loss": 0.6713, "tag_loss": 0.0688, "lr": 0.0002411, "it_per_s": 0.466, "time": "2026-11-07T05:58:04"}
+{"event": "train", "profile": "cerix", "step": 8040, "caption_loss": 0.6674, "tag_loss": 0.0663, "lr": 0.0002379, "it_per_s": 0.467, "time": "2026-11-07T06:00:11"}
+{"event": "train", "profile": "cerix", "step": 8100, "caption_loss": 0.6754, "tag_loss": 0.0691, "lr": 0.0002343, "it_per_s": 0.464, "time": "2026-11-07T06:02:25"}
+{"event": "validation", "profile": "cerix", "step": 8100, "trained_steps": 28240, "score": 0.38401, "caption_loss": 0.35107117481039923, "class_loss": 0.06588683758658924, "token_accuracy": 0.8669760247486465, "tag_f1": 0.9236889692585896, "tag_precision": 0.9300801165331392, "tag_recall": 0.9173850574712644, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:02:32"}
+{"event": "train", "profile": "cerix", "step": 8160, "caption_loss": 0.6743, "tag_loss": 0.0668, "lr": 0.0002303, "it_per_s": 0.462, "time": "2026-11-07T06:04:43"}
+{"event": "train", "profile": "cerix", "step": 8220, "caption_loss": 0.6762, "tag_loss": 0.0698, "lr": 0.0002258, "it_per_s": 0.461, "time": "2026-11-07T06:06:54"}
+{"event": "train", "profile": "cerix", "step": 8280, "caption_loss": 0.6602, "tag_loss": 0.0659, "lr": 0.0002209, "it_per_s": 0.46, "time": "2026-11-07T06:09:08"}
+{"event": "train", "profile": "cerix", "step": 8340, "caption_loss": 0.6811, "tag_loss": 0.0677, "lr": 0.0002157, "it_per_s": 0.459, "time": "2026-11-07T06:11:24"}
+{"event": "train", "profile": "cerix", "step": 8400, "caption_loss": 0.6846, "tag_loss": 0.07, "lr": 0.0002101, "it_per_s": 0.458, "time": "2026-11-07T06:13:37"}
+{"event": "validation", "profile": "cerix", "step": 8400, "trained_steps": 28540, "score": 0.38197, "caption_loss": 0.3492108372321723, "class_loss": 0.06551094068877998, "token_accuracy": 0.871616395978345, "tag_f1": 0.9241877256317691, "tag_precision": 0.9288824383164006, "tag_recall": 0.9195402298850575, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:13:43"}
+{"event": "train", "profile": "cerix", "step": 8460, "caption_loss": 0.6739, "tag_loss": 0.0679, "lr": 0.0002041, "it_per_s": 0.456, "time": "2026-11-07T06:15:56"}
+{"event": "train", "profile": "cerix", "step": 8520, "caption_loss": 0.697, "tag_loss": 0.0726, "lr": 0.0001979, "it_per_s": 0.456, "time": "2026-11-07T06:18:10"}
+{"event": "train", "profile": "cerix", "step": 8580, "caption_loss": 0.7018, "tag_loss": 0.0702, "lr": 0.0001914, "it_per_s": 0.456, "time": "2026-11-07T06:20:24"}
+{"event": "train", "profile": "cerix", "step": 8640, "caption_loss": 0.6976, "tag_loss": 0.071, "lr": 0.0001846, "it_per_s": 0.456, "time": "2026-11-07T06:22:33"}
+{"event": "train", "profile": "cerix", "step": 8700, "caption_loss": 0.6891, "tag_loss": 0.0704, "lr": 0.0001776, "it_per_s": 0.456, "time": "2026-11-07T06:24:42"}
+{"event": "validation", "profile": "cerix", "step": 8700, "trained_steps": 28840, "score": 0.38129, "caption_loss": 0.3486044736952166, "class_loss": 0.06536569499421394, "token_accuracy": 0.8739365815931941, "tag_f1": 0.9242424242424242, "tag_precision": 0.9282608695652174, "tag_recall": 0.9202586206896551, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:24:49"}
+{"event": "train", "profile": "cerix", "step": 8760, "caption_loss": 0.6815, "tag_loss": 0.0705, "lr": 0.0001704, "it_per_s": 0.455, "time": "2026-11-07T06:27:05"}
+{"event": "train", "profile": "cerix", "step": 8820, "caption_loss": 0.6709, "tag_loss": 0.064, "lr": 0.000163, "it_per_s": 0.455, "time": "2026-11-07T06:29:16"}
+{"event": "train", "profile": "cerix", "step": 8880, "caption_loss": 0.6861, "tag_loss": 0.0704, "lr": 0.0001555, "it_per_s": 0.454, "time": "2026-11-07T06:31:30"}
+{"event": "train", "profile": "cerix", "step": 8940, "caption_loss": 0.7026, "tag_loss": 0.0726, "lr": 0.000148, "it_per_s": 0.455, "time": "2026-11-07T06:33:38"}
+{"event": "train", "profile": "cerix", "step": 9000, "caption_loss": 0.6798, "tag_loss": 0.066, "lr": 0.0001403, "it_per_s": 0.456, "time": "2026-11-07T06:35:46"}
+{"event": "validation", "profile": "cerix", "step": 9000, "trained_steps": 29140, "score": 0.38002, "caption_loss": 0.34759121575469853, "class_loss": 0.06485130732086883, "token_accuracy": 0.8754833720030936, "tag_f1": 0.9255127743792732, "tag_precision": 0.9271809661139149, "tag_recall": 0.9238505747126436, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:35:54"}
+{"event": "train", "profile": "cerix", "step": 9060, "caption_loss": 0.6872, "tag_loss": 0.0645, "lr": 0.0001326, "it_per_s": 0.455, "time": "2026-11-07T06:38:05"}
+{"event": "train", "profile": "cerix", "step": 9120, "caption_loss": 0.682, "tag_loss": 0.0634, "lr": 0.0001249, "it_per_s": 0.455, "time": "2026-11-07T06:40:18"}
+{"event": "train", "profile": "cerix", "step": 9180, "caption_loss": 0.6795, "tag_loss": 0.0622, "lr": 0.0001173, "it_per_s": 0.454, "time": "2026-11-07T06:42:33"}
+{"event": "train", "profile": "cerix", "step": 9240, "caption_loss": 0.6871, "tag_loss": 0.0642, "lr": 0.0001097, "it_per_s": 0.454, "time": "2026-11-07T06:44:48"}
+{"event": "train", "profile": "cerix", "step": 9300, "caption_loss": 0.6983, "tag_loss": 0.0685, "lr": 0.0001022, "it_per_s": 0.454, "time": "2026-11-07T06:47:02"}
+{"event": "validation", "profile": "cerix", "step": 9300, "trained_steps": 29440, "score": 0.37736, "caption_loss": 0.34530852215288227, "class_loss": 0.06409660522965178, "token_accuracy": 0.8739365815931941, "tag_f1": 0.9279538904899136, "tag_precision": 0.930635838150289, "tag_recall": 0.9252873563218391, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:47:09"}
+{"event": "train", "profile": "cerix", "step": 9360, "caption_loss": 0.6949, "tag_loss": 0.0652, "lr": 9.49e-05, "it_per_s": 0.453, "time": "2026-11-07T06:49:23"}
+{"event": "train", "profile": "cerix", "step": 9420, "caption_loss": 0.7186, "tag_loss": 0.0744, "lr": 8.77e-05, "it_per_s": 0.453, "time": "2026-11-07T06:51:36"}
+{"event": "train", "profile": "cerix", "step": 9480, "caption_loss": 0.7265, "tag_loss": 0.0764, "lr": 8.06e-05, "it_per_s": 0.453, "time": "2026-11-07T06:53:46"}
+{"event": "train", "profile": "cerix", "step": 9540, "caption_loss": 0.6955, "tag_loss": 0.0609, "lr": 7.39e-05, "it_per_s": 0.452, "time": "2026-11-07T06:56:04"}
+{"event": "train", "profile": "cerix", "step": 9600, "caption_loss": 0.6948, "tag_loss": 0.0659, "lr": 6.73e-05, "it_per_s": 0.452, "time": "2026-11-07T06:58:23"}
+{"event": "validation", "profile": "cerix", "step": 9600, "trained_steps": 29740, "score": 0.37623, "caption_loss": 0.3444596531772835, "class_loss": 0.06354978248990815, "token_accuracy": 0.8723897911832946, "tag_f1": 0.9275675675675674, "tag_precision": 0.93058568329718, "tag_recall": 0.9245689655172413, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T06:58:29"}
+{"event": "train", "profile": "cerix", "step": 9660, "caption_loss": 0.6937, "tag_loss": 0.0649, "lr": 6.11e-05, "it_per_s": 0.451, "time": "2026-11-07T07:00:41"}
+{"event": "train", "profile": "cerix", "step": 9720, "caption_loss": 0.7044, "tag_loss": 0.0657, "lr": 5.51e-05, "it_per_s": 0.451, "time": "2026-11-07T07:02:56"}
+{"event": "train", "profile": "cerix", "step": 9780, "caption_loss": 0.7193, "tag_loss": 0.0693, "lr": 4.95e-05, "it_per_s": 0.451, "time": "2026-11-07T07:05:14"}
+{"event": "train", "profile": "cerix", "step": 9840, "caption_loss": 0.7024, "tag_loss": 0.0643, "lr": 4.42e-05, "it_per_s": 0.451, "time": "2026-11-07T07:07:24"}
+{"event": "train", "profile": "cerix", "step": 9900, "caption_loss": 0.7013, "tag_loss": 0.0678, "lr": 3.94e-05, "it_per_s": 0.451, "time": "2026-11-07T07:09:34"}
+{"event": "validation", "profile": "cerix", "step": 9900, "trained_steps": 30040, "score": 0.37434, "caption_loss": 0.34280221589480087, "class_loss": 0.06308235848087004, "token_accuracy": 0.8754833720030936, "tag_f1": 0.9286743515850144, "tag_precision": 0.9313583815028902, "tag_recall": 0.9260057471264368, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T07:09:41"}
+{"event": "train", "profile": "cerix", "step": 9960, "caption_loss": 0.7149, "tag_loss": 0.0693, "lr": 3.49e-05, "it_per_s": 0.45, "time": "2026-11-07T07:11:59"}
+{"event": "train", "profile": "cerix", "step": 10020, "caption_loss": 0.6958, "tag_loss": 0.0676, "lr": 3.08e-05, "it_per_s": 0.45, "time": "2026-11-07T07:14:15"}
+{"event": "train", "profile": "cerix", "step": 10080, "caption_loss": 0.69, "tag_loss": 0.0621, "lr": 2.72e-05, "it_per_s": 0.45, "time": "2026-11-07T07:16:31"}
+{"event": "train", "profile": "cerix", "step": 10140, "caption_loss": 0.7021, "tag_loss": 0.0663, "lr": 2.4e-05, "it_per_s": 0.45, "time": "2026-11-07T07:18:44"}
+{"event": "train", "profile": "cerix", "step": 10200, "caption_loss": 0.7023, "tag_loss": 0.0638, "lr": 2.13e-05, "it_per_s": 0.45, "time": "2026-11-07T07:20:57"}
+{"event": "validation", "profile": "cerix", "step": 10200, "trained_steps": 30340, "score": 0.37201, "caption_loss": 0.3406362068902036, "class_loss": 0.06274480408635633, "token_accuracy": 0.8747099767981439, "tag_f1": 0.9294964028776977, "tag_precision": 0.930835734870317, "tag_recall": 0.9281609195402298, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T07:21:04"}
+{"event": "train", "profile": "cerix", "step": 10260, "caption_loss": 0.6864, "tag_loss": 0.0643, "lr": 1.9e-05, "it_per_s": 0.45, "time": "2026-11-07T07:23:13"}
+{"event": "train", "profile": "cerix", "step": 10320, "caption_loss": 0.6911, "tag_loss": 0.0585, "lr": 1.73e-05, "it_per_s": 0.45, "time": "2026-11-07T07:25:21"}
+{"event": "train", "profile": "cerix", "step": 10380, "caption_loss": 0.7199, "tag_loss": 0.0723, "lr": 1.6e-05, "it_per_s": 0.45, "time": "2026-11-07T07:27:33"}
+{"event": "train", "profile": "cerix", "step": 10440, "caption_loss": 0.689, "tag_loss": 0.064, "lr": 1.53e-05, "it_per_s": 0.45, "time": "2026-11-07T07:29:41"}
+{"event": "train", "profile": "cerix", "step": 10500, "caption_loss": 0.6948, "tag_loss": 0.0626, "lr": 1.5e-05, "it_per_s": 0.451, "time": "2026-11-07T07:31:51"}
+{"event": "validation", "profile": "cerix", "step": 10500, "trained_steps": 30640, "score": 0.37048, "caption_loss": 0.3392597376977577, "class_loss": 0.06244146289496586, "token_accuracy": 0.8778035576179428, "tag_f1": 0.9291621718806184, "tag_precision": 0.9301655867530597, "tag_recall": 0.9281609195402298, "exact_match": 0.125, "tags_seen": 1392.0, "time": "2026-11-07T07:31:58"}
+{"event": "stop", "profile": "cerix", "step": 10500, "best_score": 0.37048046914524063, "minutes": 111.1, "time": "2026-11-07T07:31:58"}
+{"event": "start", "profile": "cerix", "params": 10882900, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 10500, "target_step": 13000, "batch": 4, "accumulation": 2, "lr": 0.00025, "torch": "2.15.0+cu132", "time": "2026-11-08T16:56:14"}
+{"event": "rebaseline", "profile": "cerix", "best_score": 0.37048, "caption_loss": 0.33926499138852007, "class_loss": 0.0624394860760919, "token_accuracy": 0.8778035576179428, "tag_f1": 0.9291621718806184, "tag_precision": 0.9301655867530597, "tag_recall": 0.9281609195402298, "exact_match": 0.125, "count_head_accuracy": 0.02631578947368421, "count_nouns_scored": 38, "tags_seen": 1392.0, "time": "2026-11-08T16:56:28"}
+{"event": "train", "profile": "cerix", "step": 10550, "caption_loss": 0.6751, "tag_loss": 0.0696, "count_loss": 2.3868, "lr": 0.000125, "it_per_s": 0.386, "time": "2026-11-08T16:58:38"}
+{"event": "start", "profile": "cerix", "params": 10882900, "vocab": 96, "image_size": 144, "data": "synth", "start_step": 10500, "target_step": 13000, "batch": 4, "accumulation": 2, "lr": 0.00025, "torch": "2.15.0+cu132", "time": "2026-11-08T18:16:18"}
+{"event": "rebaseline", "profile": "cerix", "best_score": 0.37048, "caption_loss": 0.33926499138852007, "class_loss": 0.0624394860760919, "token_accuracy": 0.8778035576179428, "tag_f1": 0.9291621718806184, "tag_precision": 0.9301655867530597, "tag_recall": 0.9281609195402298, "exact_match": 0.125, "count_head_accuracy": 0.02631578947368421, "count_nouns_scored": 38, "tags_seen": 1392.0, "time": "2026-11-08T18:16:31"}
