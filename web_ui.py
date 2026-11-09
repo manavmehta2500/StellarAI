@@ -391,8 +391,8 @@ def run():
             except Exception as exc:self._json(500,{'error':f'{type(exc).__name__}: {exc}'})
         def log_message(self,fmt,*args):print('[Stellar UI] '+fmt%args,file=sys.stderr)
     # A stable port keeps browser localStorage history at the same origin across launches.
-    # Preview in sandbox expects 8765; overridden by STELLAR_UI_PORT.
-    port=int(os.getenv('STELLAR_UI_PORT','8765') or 8765)
+    # Bridge uses 8765, UI uses 8766 to avoid conflict — overridden by STELLAR_UI_PORT.
+    port=int(os.getenv('STELLAR_UI_PORT','8766') or 8766)
     # Bind to 0.0.0.0 by default for sandbox preview (loopback still reachable there).
     # Override with STELLAR_UI_HOST=127.0.0.1 if you want strict loopback only.
     host=os.getenv('STELLAR_UI_HOST','0.0.0.0').strip() or '0.0.0.0'
