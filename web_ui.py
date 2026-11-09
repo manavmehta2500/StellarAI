@@ -7,6 +7,7 @@ search query can leave the machine, and only when the user turns web search on.
 from __future__ import annotations
 import base64, json, os, shutil, subprocess, sys, tempfile, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import pathlib
 from pathlib import Path
 from urllib.parse import urlparse
 from assistant import LocalAssistant
