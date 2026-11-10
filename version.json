@@ -1,9 +1,9 @@
 {
-  "version": "5.0.2",
+  "version": "5.0.3",
   "name": "Stellar 5",
   "released": "2026-11-09",
-  "notes": "Patch 5.0.2 — hi no longer shows thinking or web-search links, thinking is subtle and only for complex, no thinking after reply, faster smoother Claude-like streaming.",
+  "notes": "Patch 5.0.3 \u2014 tested many live prompts: smalltalk, maths, facts, jokes and Roblox help no longer trigger web-search spam or gibberish; streaming no longer shows raw unfiltered drafts or thinking after the reply.",
   "min_supported": "5.0.0",
-  "download": "https://github.com/manavmehta2500/StellarAI/releases/tag/v5.0.2",
+  "download": "https://github.com/manavmehta2500/StellarAI/releases/tag/v5.0.3",
   "changelog": "https://github.com/manavmehta2500/StellarAI/blob/main/CHANGELOG.md"
 }
