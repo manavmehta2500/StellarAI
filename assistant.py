@@ -54,33 +54,28 @@ class LocalAssistant:
         is_simple = any(k in ql for k in ['what happened','in 1492','1492','when did','who was','capital of']) and len(ql.split())<20
         is_complex = any(k in ql for k in ['entire game','full game','make a game','create game','generate game','system','architecture','datastore','leaderstats','remoteevent','module','blender','model','color','material','build','entire'])
         comp = "simple factual" if is_simple else ("complex system" if is_complex else "general")
-        # Thinking preamble — natural like Claude/Arena, not meta model talk
-        yield {"type":"thinking_open","text":"Thinking..."}
-        # Natural thinking — what Claude actually thinks, not system internals
+        # Quick greeting bypass — no thinking, no tools, just warm reply like Claude
         q_clean = ql.strip()
         is_greeting = q_clean in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","howdy"] or (len(q_clean.split())<=2 and q_clean in ["hi!","hello!","hey!"])
-        if is_greeting:
-            yield {"type":"thinking","text":"User said hi — simple greeting, no tools needed. Just respond warmly, brief, and ask how I can help."}
-        elif is_simple:
-            yield {"type":"thinking","text":"Straightforward factual question — recall the answer directly, keep it concise, no need for complex reasoning."}
-        elif is_complex:
-            yield {"type":"thinking","text":"This is a more involved request — break down what user wants, consider steps and structure, check if I have relevant offline notes, then craft a clear answer."}
-        else:
-            # General case — think about intent
-            if len(question.split())<5:
-                yield {"type":"thinking","text":"Short message — understand intent, keep reply natural and helpful, don't over-explain."}
-            else:
-                yield {"type":"thinking","text":"Understand what user is asking, pull relevant context, plan a helpful response."}
-        # Only show retrieval thinking when actually useful, not for greetings
-        if not is_greeting and example and score>0.30:
-            yield {"type":"thinking","text":f"Found relevant local notes that might help — will use them if useful."}
-        yield {"type":"thinking_close","text":"Done thinking"}
-        # Quick greeting bypass — don't waste search/retrieval on hi
         if is_greeting:
             greet = "Hey! 👋 I'm Stellar — your local assistant. How can I help today?"
             for chunk in self._stream_text(greet): yield {"type":"token","text":chunk}
             yield {"type":"done","text":""}
             return
+        # Thinking preamble — natural like Claude/Arena, not meta model talk, hidden by default in UI
+        yield {"type":"thinking_open","text":"Thinking..."}
+        if is_simple:
+            yield {"type":"thinking","text":"Straightforward factual question — recall the answer directly, keep it concise."}
+        elif is_complex:
+            yield {"type":"thinking","text":"This is a more involved request — break down what user wants, consider steps and structure, check if I have relevant offline notes."}
+        else:
+            if len(question.split())<5:
+                yield {"type":"thinking","text":"Short message — understand intent, keep reply natural and helpful."}
+            else:
+                yield {"type":"thinking","text":"Understand what user is asking, pull relevant context, plan a helpful response."}
+        if example and score>0.30:
+            yield {"type":"thinking","text":f"Found relevant local notes that might help — will use them if useful."}
+        yield {"type":"thinking_close","text":"Done thinking"}
         # Now produce answer — reuse ask logic but stream tokens
         # For near-duplicate FAQ, stream the curated answer
         if self.model is not None and example and score>=0.58:

@@ -221,18 +221,17 @@ def run():
                         self.wfile.write(line.encode('utf-8'))
                         self.wfile.flush()
                     try:
-                        # Thinking open — natural, not technical, like Claude/Arena
-                        sse('thinking_open', {'text':'Thinking...'})
+                        # For simple greetings, don't show thinking at all — just answer like Claude
                         ql = (question or '').lower().strip()
                         is_greeting = ql in ["hi","hello","hey","hey there","hi there","hiya","yo","sup"] or (ql in ["hi!","hello!","hey!"] )
-                        if is_greeting:
-                            sse('thinking', {'text': "User greeted — keep it short, warm, and ask how I can help. No tools needed."})
-                        elif comp < 0.45:
-                            sse('thinking', {'text': "Straightforward message — understand intent and reply directly, no extra reasoning needed."})
-                        elif comp > 0.75:
-                            sse('thinking', {'text': "This needs a bit more thought — consider the request, check context, plan the response."})
-                        else:
-                            sse('thinking', {'text': "Understand what user wants and craft a helpful answer."})
+                        if not is_greeting:
+                            sse('thinking_open', {'text':'Thinking...'})
+                            if comp < 0.45:
+                                sse('thinking', {'text': "Straightforward message — understand intent and reply directly, no extra reasoning needed."})
+                            elif comp > 0.75:
+                                sse('thinking', {'text': "This needs a bit more thought — consider the request, check context, plan the response."})
+                            else:
+                                sse('thinking', {'text': "Understand what user wants and craft a helpful answer."})
                         # Vision / OCR as tool
                         tesseract=__import__('shutil').which('tesseract')
                         vision_profile='celeron' if profile=='celer' else profile
@@ -264,7 +263,8 @@ def run():
                             context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
                             sse('tool', {'name':'search','status':'done','text':f'Found {len(search_result)} chars from web'})
                             _time.sleep(0.1)
-                        sse('thinking_close', {'text':'Starting generation'})
+                        if not is_greeting:
+                            sse('thinking_close', {'text':'Starting generation'})
                         # Stream tokens from engine.ask_stream
                         full_answer=""
                         for evt in engine.ask_stream(question or 'Please inspect the attached file.', context, max_new_tokens=budget):
