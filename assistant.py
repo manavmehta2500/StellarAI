@@ -176,6 +176,10 @@ class LocalAssistant:
         if buf: yield buf
 
     def ask(self, question:str, context:str='', max_new_tokens:int=1200) -> str:
+        # Quick greeting bypass like ask_stream — no retrieval, no web search spam
+        ql = question.lower().strip()
+        if ql in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","howdy","hi!","hello!","hey!"] or (len(ql.split())<=2 and ql in ["hi!","hello!","hey!"]):
+            return "Hey! 👋 I'm Stellar — your local assistant. How can I help today?"
         example,score=self._nearest(question)
         notes=find_notes(question)[:1400]
         if self.model is not None and example and score>=0.58:
