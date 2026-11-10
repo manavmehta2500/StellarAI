@@ -5,7 +5,7 @@ project context are handled in-process by the bundled models. Only an explicitly
 search query can leave the machine, and only when the user turns web search on.
 """
 from __future__ import annotations
-import base64, json, os, shutil, subprocess, sys, tempfile, threading, webbrowser
+import base64, json, os, re, shutil, subprocess, sys, tempfile, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pathlib
 from pathlib import Path
@@ -221,10 +221,11 @@ def run():
                         self.wfile.write(line.encode('utf-8'))
                         self.wfile.flush()
                     try:
-                        # For simple greetings, don't show thinking at all — just answer like Claude
-                        ql = (question or '').lower().strip()
-                        is_greeting = ql in ["hi","hello","hey","hey there","hi there","hiya","yo","sup"] or (ql in ["hi!","hello!","hey!"] )
-                        if not is_greeting:
+                        # For greetings/simple, don't show thinking at all — like Claude for casual chat
+                        ql = (question or '').lower().strip().rstrip('!?.')
+                        is_greeting = ql in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","howdy","whats up","what's up","sup dude","how are you","how are you?","how r u"] or re.match(r"^(hi|hello|hey|yo|sup)[\s!.,]*$", ql) is not None or re.match(r"^(how are you|whats up|what's up|sup dude).*", ql) is not None
+                        simple = ("1492" in ql) or re.match(r"^\s*what is\s+\d+\s*[\+\*x]\s*\d+", ql) or ql in ["what is 2+2","2+2","2 + 2"]
+                        if not is_greeting and not simple:
                             sse('thinking_open', {'text':'Thinking...'})
                             if comp < 0.45:
                                 sse('thinking', {'text': "Straightforward message — understand intent and reply directly, no extra reasoning needed."})
@@ -254,7 +255,8 @@ def run():
                             context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
                         # Web search as tool — skip for greetings like hi
                         search_result=''
-                        if data.get('web_search') and question and not is_greeting:
+                        _has_local = LocalAssistant._smalltalk_answer(question or '') or LocalAssistant._simple_answer(question or '') or LocalAssistant._curated_answer(question or '')
+                        if data.get('web_search') and question and not is_greeting and not simple and not _has_local:
                             sse('tool', {'name':'search','status':'running','text':f'Searching web for: {question[:60]}...'})
                             search_result=search_web(question)
                             if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):
@@ -263,7 +265,7 @@ def run():
                             context+='\n\nLive search excerpts (retrieved; verify sources):\n'+search_result[:6500]
                             sse('tool', {'name':'search','status':'done','text':f'Found {len(search_result)} chars from web'})
                             _time.sleep(0.1)
-                        if not is_greeting:
+                        if not is_greeting and not simple:
                             sse('thinking_close', {'text':'Starting generation'})
                         # Stream tokens from engine.ask_stream
                         full_answer=""
@@ -368,8 +370,9 @@ def run():
                 if image_notes or ocr_notes:context+='\n\n'+'\n\n'.join(image_notes+ocr_notes)
                 search_result=''
                 # Skip web search for simple greetings
-                _is_greet2 = question.strip().lower() in ["hi","hello","hey","hey there","hi there","hiya","yo","sup","hi!","hello!","hey!"]
-                if data.get('web_search') and question and not _is_greet2:
+                _is_greet2 = LocalAssistant._is_greeting(question) or LocalAssistant._simple_answer(question) is not None
+                _has_local2 = LocalAssistant._smalltalk_answer(question or '') or LocalAssistant._simple_answer(question or '') or LocalAssistant._curated_answer(question or '')
+                if data.get('web_search') and question and not _is_greet2 and not _has_local2:
                     # Only the explicit question is sent to public search; no memory, code, or project context.
                     search_result=search_web(question)
                     if any(k in question.lower() for k in ('roblox','luau','studio','remoteevent','datastore')):
