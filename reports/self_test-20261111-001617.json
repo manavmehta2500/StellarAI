@@ -1,0 +1,247 @@
+{
+  "when": "20261111-001617",
+  "seconds": 0.1,
+  "passed": 34,
+  "total": 34,
+  "failures": [],
+  "results": [
+    {
+      "prompt": "hi",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Hey! \ud83d\udc4b I'm Stellar \u2014 your local assistant. How can I help today?"
+    },
+    {
+      "prompt": "hello",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Hey! \ud83d\udc4b I'm Stellar \u2014 your local assistant. How can I help today?"
+    },
+    {
+      "prompt": "how are you",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "I'm doing well, thanks for asking! Ready to help \u2014 what are you working on?"
+    },
+    {
+      "prompt": "what's up",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Not much \u2014 just here and ready to help. What's up with you?"
+    },
+    {
+      "prompt": "sup dude",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Not much \u2014 just here and ready to help. What's up with you?"
+    },
+    {
+      "prompt": "thanks",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "You're welcome! Let me know if there's anything else."
+    },
+    {
+      "prompt": "bye",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Bye for now! \ud83d\udc4b Come back any time you need help."
+    },
+    {
+      "prompt": "who are you",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "I'm Stellar, your local assistant. I can help with Roblox/Luau coding, debugging, and questions using the notes and models bundled on this machine."
+    },
+    {
+      "prompt": "what can you do",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "I can help with Roblox/Luau scripting, debugging errors, explaining concepts, and checking the bundled offline notes. Try asking about a script, an error, or a system you want to build."
+    },
+    {
+      "prompt": "good morning",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Hey! \ud83d\udc4b I'm Stellar \u2014 your local assistant. How can I help today?"
+    },
+    {
+      "prompt": "test",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Got it \ud83d\udc4d What would you like help with?"
+    },
+    {
+      "prompt": "ok",
+      "kind": "smalltalk",
+      "ok": true,
+      "problems": [],
+      "answer": "Got it \ud83d\udc4d What would you like help with?"
+    },
+    {
+      "prompt": "what is 2+2",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "2 + 2 = 4"
+    },
+    {
+      "prompt": "2+2",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "2 + 2 = 4"
+    },
+    {
+      "prompt": "what is 12 * 3",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "12 \u00d7 3 = 36"
+    },
+    {
+      "prompt": "10 / 4",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "10 / 4 = 2.5"
+    },
+    {
+      "prompt": "what is 7 - 3",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "7 - 3 = 4"
+    },
+    {
+      "prompt": "what happened in 1492",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "In 1492, Christopher Columbus sailed from Spain and reached the Americas, making landfall in the Caribbean."
+    },
+    {
+      "prompt": "what is the capital of France",
+      "kind": "simple",
+      "ok": true,
+      "problems": [],
+      "answer": "Paris is the capital of France."
+    },
+    {
+      "prompt": "tell me a joke",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Why did the Roblox developer go broke? Because he used up all his cache! \ud83d\ude04"
+    },
+    {
+      "prompt": "what is luau",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Luau is Roblox's programming language \u2014 a fast, sandboxed version of Lua 5.1 with optional typing (like `--!strict`), string interpolation, and Roblox-specific APIs. You write it in Scripts, LocalScripts and ModuleScripts inside Roblox Studio."
+    },
+    {
+      "prompt": "how do I make a datastore",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Use DataStoreService from a server Script only:\n\n```lua\nlocal DataStoreService = game:GetService(\"DataStoreService\")\nlocal store = DataStoreService:GetDataStore(\"PlayerData_v1\")\n\nlocal ok, data = pcall(function() return store:GetAsync(\"user_\" .. player.UserId) end)\nif ok then -- use `data or {}` as "
+    },
+    {
+      "prompt": "explain leaderstats",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Create leaderstats from a server Script when a player joins:\n\n```lua\ngame.Players.PlayerAdded:Connect(function(player)\n    local stats = Instance.new(\"Folder\")\n    stats.Name = \"leaderstats\"\n    local coins = Instance.new(\"IntValue\")\n    coins.Name = \"Coins\"\n    coins.Value = 0\n    coins.Parent = st"
+    },
+    {
+      "prompt": "how do I fix a RemoteEvent exploit",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Treat every RemoteEvent argument as untrusted: connect with `OnServerEvent` on the server, check the player, argument types, ranges, cooldowns and distance/state, and keep currency, damage and rewards calculated on the server. Never let the client tell the server the outcome \u2014 only what it wants to "
+    },
+    {
+      "prompt": "make me an entire game",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "A whole game is a big build, so let's do it in pieces that each work:\n\n1. **Core loop** \u2014 what the player does minute to minute\n2. **Map & spawn** \u2014 baseplate, spawn, simple environment\n3. **leaderstats & DataStore** \u2014 server-only stats that save\n4. **Shop/rewards** \u2014 server-validated purchases\n5. *"
+    },
+    {
+      "prompt": "asdfgh",
+      "kind": "open",
+      "ok": true,
+      "problems": [],
+      "answer": "Got it \u2014 could you tell me a bit more about what you'd like help with? For example, a Roblox/Luau script, an error you're seeing, or a system you want to build."
+    },
+    {
+      "prompt": "hello how do I make a datastore",
+      "kind": "curated",
+      "ok": true,
+      "problems": [],
+      "answer": "Use DataStoreService from a server Script only:\n\n```lua\nlocal DataStoreService = game:GetService(\"DataStoreService\")\nlocal store = DataStoreService:GetDataStore(\"PlayerData_v1\")\n\nlocal ok, data = pcall(function() return store:GetAsync(\"user_\" .. player.UserId) end)\nif ok then -- use `data or {}` as "
+    },
+    {
+      "prompt": "hi",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "Hey! \ud83d\udc4b I'm Stellar \u2014 your local assistant. How can I help today?"
+    },
+    {
+      "prompt": "how are you",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "I'm doing well, thanks for asking! Ready to help \u2014 what are you working on?"
+    },
+    {
+      "prompt": "what is 2+2",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "2 + 2 = 4"
+    },
+    {
+      "prompt": "how do I make a datastore",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "Use DataStoreService from a server Script only:\n\n```lua\nlocal DataStoreService = game:GetService(\"DataStoreService\")\nlocal store = DataStoreService:GetDataStore(\"PlayerData_v1\")\n\nlocal ok, data = pcall(function() return store:GetAsync(\"user_\" .. player.UserId) end)\nif ok then -- use `data or {}` as "
+    },
+    {
+      "prompt": "make me an entire game",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "A whole game is a big build, so let's do it in pieces that each work:\n\n1. **Core loop** \u2014 what the player does minute to minute\n2. **Map & spawn** \u2014 baseplate, spawn, simple environment\n3. **leaderstats & DataStore** \u2014 server-only stats that save\n4. **Shop/rewards** \u2014 server-validated purchases\n5. *"
+    },
+    {
+      "prompt": "what happened in 1492",
+      "kind": "stream",
+      "ok": true,
+      "problems": [],
+      "answer": "In 1492, Christopher Columbus sailed from Spain and reached the Americas, making landfall in the Caribbean."
+    },
+    {
+      "prompt": "<ui static>",
+      "kind": "ui",
+      "ok": true,
+      "problems": [],
+      "answer": ""
+    }
+  ]
+}
